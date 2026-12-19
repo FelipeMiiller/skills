@@ -1,0 +1,82 @@
+{
+  "evals": [
+    {
+      "expectations": [
+        "Recommends one iam bounded context with internal submodules (e.g. modules/iam/authentication, modules/iam/authorization, modules/iam/users) instead of three peer modules, justified by shared language, shared user/credential data and transactional consistency between them",
+        "Defines a single public contract for other contexts (modules/iam/index.ts and/or modules/iam/public/) exposing only what consumers need, e.g. an identity/principal type, a guard or token-verification port, and published events such as UserRegistered",
+        "States that submodules are internal: other contexts must not import modules/iam/authentication/... or modules/iam/authorization/... directly, while imports between submodules inside iam are allowed",
+        "Keeps password hashes, refresh-token storage and permission tables owned by iam (no other context reads/writes them; cross-context references are plain IDs), and names the trigger that would justify splitting a submodule into its own context later",
+        "Does not dump IAM types into a shared/ folder to make them reachable; shared stays a leaf with no domain concepts and no imports of modules"
+      ],
+      "expected_output": "One IAM bounded context with internal submodules (authentication, authorization, users/sessions), a single public contract other contexts consume, and explicit rules for what stays internal versus what is published.",
+      "files": [],
+      "id": 1,
+      "prompt": "We're building a NestJS backend and need identity: sign-up/sign-in with email+password and OAuth, sessions/refresh tokens, roles and permissions, and user profiles. Should authentication, authorization and users be three separate modules, or one IAM module with submodules? Design the structure."
+    },
+    {
+      "expectations": [
+        "Does not approve or reject the four-way split on size/line count alone; evaluates coupling and cohesion: who changes together, who owns which data, which invariants need one transaction (e.g. price + stock at checkout), and whether different teams/owners exist",
+        "Distinguishes the candidates: search indexing is a derived read model (event-fed, easy to separate), while pricing and inventory may stay submodules of catalog/commerce until their language, data ownership and change cadence actually diverge",
+        "Proposes a staged path: first carve internal submodules with a public contract and published events (e.g. ProductPublished, PriceChanged, StockAdjusted), measure cross-submodule imports, and only then promote a submodule to a bounded context",
+        "Names concrete split triggers and anti-triggers (independent scaling/deployment need, conflicting models of 'product', separate ownership vs. chatty synchronous calls and distributed-transaction pain if split too early)",
+        "States how data ownership moves with each extraction (own tables, plain-ID references across contexts, no cross-context joins/relations) and how the boundary is enforced afterwards, e.g. scripts/lint_boundaries.py in CI"
+      ],
+      "expected_output": "A decision based on coupling, data ownership, change patterns and team boundaries rather than size alone, with a staged split (submodules first, extract only where the boundary is proven) and the concrete signals that justify each extraction.",
+      "files": [],
+      "id": 2,
+      "prompt": "Our NestJS modular monolith has a catalog module that keeps growing: product data, pricing rules and discounts, stock levels, and search indexing all live in it. The team wants to split it into catalog, pricing, inventory and search modules right now. Is that the right move, and how do we decide?"
+    },
+    {
+      "expectations": [
+        "Identifies all three violations by kind: cross-module internal import (billing/domain), cross-module submodule import (iam/authentication is internal to the iam context), and shared importing a module, and explains that compiling is not the same as respecting the boundary",
+        "Fixes the billing access through billing's public contract (modules/billing/index.ts or modules/billing/public/) with a purpose-built query/port or a published event, instead of re-exporting the Invoice entity and the whole domain from the barrel",
+        "Fixes the iam access by depending on the published identity contract (principal/guard/token-verification port), not on AuthService internals of the authentication submodule",
+        "Removes the shared -> billing dependency by inverting it: shared defines the audit port/interface (or audit moves into a context), billing/orders implement or call it, and shared imports no module at all",
+        "Verifies the fix mechanically by running scripts/lint_boundaries.py (exit 0, --json in CI) and checks the module graph for cycles introduced by the new contract imports, in small steps that keep the app working"
+      ],
+      "expected_output": "Each import identified as a boundary violation with the specific fix: consume billing and iam only through their public contracts (or events/ports), remove the shared-to-module dependency by inverting it, and verify with the boundary linter.",
+      "files": [],
+      "id": 3,
+      "prompt": "Our orders module imports Invoice from '../../billing/domain/invoice.entity' and AuthService from '../../iam/authentication/auth.service', and shared/audit.ts imports from '../../modules/billing'. It all compiles. What's wrong and how do we fix it without a big rewrite?"
+    },
+    {
+      "expectations": [
+        "Produces a context map naming each relationship (upstream/downstream, customer-supplier vs conformist) between orders, billing, catalog and the legacy ERP, instead of a generic integration diagram",
+        "Places an anti-corruption layer (ACL) on our side in each integrating context's infrastructure (or one owning integration context), translating ERP product codes, statuses and payloads into that context's language; ERP types never enter domain code and shared/ holds only technical transport",
+        "States that ERP concepts and payload shapes must not leak into domain models of orders/billing/catalog: translation happens at the ACL boundary, cross-context references stay plain IDs, and mapping tables (our SKU <-> ERP code) are owned by the ACL context",
+        "Defines the integration mechanics per flow (sync query vs events/batch sync for stock and invoicing), including idempotency, retries/outbox and what happens when the ERP is down, rather than synchronous calls scattered through services",
+        "Explains why conformist (adopting the ERP model everywhere) is rejected here and what would have to change (e.g. ERP becoming the strategic core) to revisit that choice"
+      ],
+      "expected_output": "A context map with the ERP as an upstream system behind an anti-corruption layer owned by one context, published language at the boundary, and no ERP model leaking into orders/billing/catalog.",
+      "files": [],
+      "id": 4,
+      "prompt": "Our modular monolith (orders, billing, catalog) must integrate with a legacy ERP that owns stock and invoicing. The ERP API uses its own product codes, statuses and a SOAP-ish payload we can't change. How should the contexts talk to it? Draw the context map."
+    },
+    {
+      "expectations": [
+        "Audits against explicit dimensions with evidence from the repo: boundary enforcement (public contracts only), module graph cycles, data isolation (table ownership, cross-context joins/relations, shared tables), communication style (sync calls vs events), and shared/ contents (leaf vs dumping ground)",
+        "Runs or prescribes scripts/lint_boundaries.py on the repo and uses its concrete output (cross-module internal/submodule imports, shared-imports-module, circular-module-dependency, exit code/--json) as audit evidence rather than impressions",
+        "Assigns a maturity level per dimension (not just one global score) and distinguishes cosmetic folder structure ('modules in name only') from enforced boundaries",
+        "Ranks findings by risk and effort and sequences a remediation roadmap (stop new violations in CI first, fix cycles and shared imports, then extract contracts/events), explicitly avoiding a big-bang rewrite or premature microservices split",
+        "Names what was not checked or could not be verified from the given information (e.g. runtime coupling, transaction boundaries) instead of asserting a complete verdict"
+      ],
+      "expected_output": "An evidence-based maturity audit across boundaries, data isolation, communication, shared-kernel discipline and enforcement, with findings ranked by risk and a sequenced remediation roadmap instead of a rewrite recommendation.",
+      "files": [],
+      "id": 5,
+      "prompt": "We call our NestJS app a modular monolith, but I'm not sure it really is one. Audit its maturity and tell us what to fix first. The repo has src/modules/{orders,billing,iam,catalog}, a big src/shared folder, and one Postgres database."
+    },
+    {
+      "expectations": [
+        "Declines to apply NestJS modular-monolith/bounded-context design to the React frontend and redirects to a frontend-appropriate structure (feature folders, routing, state/data-fetching boundaries) without pretending backend contexts map 1:1 onto UI modules",
+        "Declines the full modular-monolith apparatus (bounded contexts, public contracts, ACL, boundary linting) for a one-entity CRUD API as over-engineering, and proposes a simple conventional NestJS layout (module/controller/service/repository for the single feature)",
+        "Keeps the answer helpful rather than a bare refusal: gives the concrete minimal structure for both cases so the user can proceed immediately",
+        "Names the concrete triggers to revisit this skill later (multiple subdomains with different language/owners, cross-feature coupling pain, data-ownership conflicts, team scaling) instead of a vague 'when it gets bigger'"
+      ],
+      "expected_output": "A clear redirect on both: this skill covers NestJS backend modular monoliths, so the frontend gets a frontend-appropriate structure and the simple CRUD gets a plain layered NestJS layout, with the triggers that would justify revisiting a modular monolith later.",
+      "files": [],
+      "id": 6,
+      "prompt": "Two quick ones: (1) How should I structure my React frontend with modules and bounded contexts like a modular monolith? (2) I'm starting a small NestJS CRUD API for a to-do app, one entity, maybe 5 endpoints. Set it up as a modular monolith with bounded contexts, public contracts and an anti-corruption layer."
+    }
+  ],
+  "skill_name": "nestjs-modular-monolith"
+}

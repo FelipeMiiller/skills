@@ -1,0 +1,21 @@
+# SQL Expert skill — runtime dependencies
+# Required for scripts/sql_helper.py
+
+# SQLAlchemy is the only hard dependency; install the matching driver
+# below for the database you actually use.
+
+SQLAlchemy>=2.0,<3.0
+
+# --- Optional drivers (uncomment the ones you need) ---
+#
+# PostgreSQL
+# psycopg[binary]>=3.1
+#   (or the legacy v2 driver: psycopg2-binary>=2.9)
+#
+# MySQL / MariaDB
+# PyMySQL>=1.1
+#   (or the official Oracle driver: mysql-connector-python>=8.0)
+#
+# SQL Server (only used by DatabaseHelper for dialect detection today;
+# bulk_insert/create_table_from_dict raise NotImplementedError on mssql)
+# pyodbc>=5.0

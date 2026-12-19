@@ -9,6 +9,14 @@
       "description": "Skills that act as tools for building and maintaining other skills",
       "name": "Tools"
     },
+    "architecture": {
+      "description": "Architecture skills: modular monolith design, bounded contexts, and module boundaries",
+      "name": "Architecture"
+    },
+    "database": {
+      "description": "Database skills: PostgreSQL query, schema, index, migration, and operations expertise",
+      "name": "Database"
+    },
     "uncategorized": {
       "name": "Uncategorized",
       "description": "Skills without a specific category"
@@ -94,6 +102,34 @@
       "author": "Felipe Miiller",
       "version": "1.1.0\n  author: Felipe Miiller",
       "contentHash": "00215ab024529f792dfc094ec3453ce808692af0fe7543cdaf8adaac5ef387a5"
+    },
+    {
+      "name": "nestjs-modular-monolith",
+      "description": "Modular monolith specialist for NestJS + DDD + Clean Architecture + selective CQRS backends — module creation, boundary evaluation, and maturity assessment. Use when building a modular monolith backend, designing bounded contexts or a context map, creating a domain module or submodule, evaluating whether to split a module, assessing modularity compliance/maturity, or when the user mentions \"modular monolith\", \"bounded contexts\", \"module boundaries\", \"DDD\", \"CQRS\", \"clean architecture NestJS\", \"modularity maturity\", or \"10 modular principles\". Do NOT use for simple CRUD APIs, frontend work, general NestJS questions without architectural context, microservices-first design, or stack-agnostic evolutionary design.",
+      "category": "architecture",
+      "path": "(architecture)/nestjs-modular-monolith",
+      "files": [
+        "NOTICE.md",
+        "SKILL.md",
+        "evals/evals.json",
+        "references/architecture-patterns.md",
+        "references/authentication.md",
+        "references/coding-standards.md",
+        "references/context-map.md",
+        "references/cross-cutting-packages.md",
+        "references/module-communication.md",
+        "references/package-documentation.md",
+        "references/skill-history-and-tools.md",
+        "references/stack-configuration.md",
+        "references/state-isolation.md",
+        "references/testing-patterns.md",
+        "references/verification-commands.md",
+        "scripts/lint_boundaries.py",
+        "scripts/test_lint_boundaries.py"
+      ],
+      "author": "Felipe Rodrigues - github.com/felipfr",
+      "version": "3.4.0",
+      "contentHash": "95f744e01bce544f76cca453e88d80eba88d7fb052eeb8d4f4394a05bb7203fc"
     },
     {
       "name": "qa-auditor-core",
@@ -213,6 +249,47 @@
       "author": "Felipe Miiller",
       "version": "5.0.1\n  author: Felipe Miiller",
       "contentHash": "4b2d963c0a2a1d219c83dded771a706aa912831ed78a7479bd455d5a9c4456ec"
+    },
+    {
+      "name": "sql-expert",
+      "description": "SQL and PostgreSQL expert: query writing, optimization, schema design, indexes, migrations, and read-only production diagnosis. Use when the user says \\\"slow query\\\", \\\"why is Postgres slow\\\", \\\"design this schema\\\", \\\"add an index\\\", \\\"write a migration\\\", \\\"EXPLAIN this\\\", asks about JSONB, RLS, queues with SKIP LOCKED, full-text search, pgvector/RAG, partitioning, or PgBouncer. Do NOT use for planning a feature end to end (use spec-driven), auditing a delivery (use qa-auditor-core), or frontend E2E tests (use qa-frontend-playwright).",
+      "category": "database",
+      "path": "(database)/sql-expert",
+      "files": [
+        "SKILL.md",
+        "evals/evals.json",
+        "examples/complex_queries.sql",
+        "examples/migrations.sql",
+        "examples/queue_patterns.sql",
+        "examples/schema_examples.sql",
+        "examples/sql_server_examples.sql",
+        "examples/uuid_patterns.sql",
+        "references/advanced-patterns-quickref.md",
+        "references/advanced-patterns.md",
+        "references/best-practices.md",
+        "references/common-pitfalls.md",
+        "references/dialects-and-resources.md",
+        "references/full-text-search.md",
+        "references/indexes-and-migrations.md",
+        "references/indexes-performance.md",
+        "references/json-operations.md",
+        "references/operations-safety.md",
+        "references/postgresql-as-platform.md",
+        "references/query-optimization.md",
+        "references/query-writing.md",
+        "references/schema-design.md",
+        "references/skip-locked-queue-patterns.md",
+        "references/transactions-isolation.md",
+        "references/uuid-primary-keys.md",
+        "requirements.txt",
+        "scripts/pg_diagnose.py",
+        "scripts/sql_helper.py",
+        "scripts/test_pg_diagnose.py",
+        "tests/test_smoke.py"
+      ],
+      "author": "Felipe Miiller",
+      "version": "1.1.0\n  author: Felipe Miiller",
+      "contentHash": "8224e48cb4a5b6549979b32acc628bb21e94cb05e19b5d0cc018a14026cea228"
     }
   ]
 }

@@ -6,5 +6,13 @@
   "(tools)": {
     "description": "Skills that act as tools for building and maintaining other skills",
     "name": "Tools"
+  },
+  "(architecture)": {
+    "description": "Architecture skills: modular monolith design, bounded contexts, and module boundaries",
+    "name": "Architecture"
+  },
+  "(database)": {
+    "description": "Database skills: PostgreSQL query, schema, index, migration, and operations expertise",
+    "name": "Database"
   }
 }
