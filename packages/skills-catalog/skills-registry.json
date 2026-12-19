@@ -1,10 +1,16 @@
 {
   "version": "1.0.0",
   "categories": {
+    "decision-making": {
+      "description": "Skills for critical thinking, structured dissent, and decision quality",
+      "name": "Decision Making"
+    },
     "example": {
+      "description": "Placeholder skills for testing the catalog and installer",
       "name": "Example"
     },
     "tools": {
+      "description": "Skills that act as tools for building and maintaining other skills",
       "name": "Tools"
     },
     "uncategorized": {
@@ -24,6 +30,21 @@
       "author": "Felipe Miiller",
       "version": "0.1.0\n  author: Felipe Miiller",
       "contentHash": "dce3b0ca9d55a2a6095f39ec4c6b10364bcc32924c8ff2a9366136d17935789e"
+    },
+    {
+      "name": "grill-with-docs",
+      "description": "Relentless interview that stress-tests a plan or design in question rounds while building the project's glossary and recording hard decisions as ADRs. Use when the user says \"grill me\", \"grill this plan\", \"stress-test this design\", \"interview me about this\", or wants a design sharpened and documented as it takes shape. Do NOT use for writing a standalone ADR about a decision already made, for general documentation, or for implementation work after the design is settled.",
+      "category": "decision-making",
+      "path": "(decision-making)/grill-with-docs",
+      "files": [
+        "NOTICE.md",
+        "SKILL.md",
+        "references/adr-format.md",
+        "references/glossary-format.md"
+      ],
+      "author": "Felipe Miiller",
+      "version": "1.0.0\n  author: Felipe Miiller",
+      "contentHash": "caa046e5c2c73ca71c45eea65978a5d8db4f7b82ef55f8646c2ef30086211df5"
     },
     {
       "name": "skill-creator",
