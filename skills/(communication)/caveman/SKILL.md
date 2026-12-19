@@ -2,8 +2,8 @@
 name: caveman
 description: "Terse communication mode: cut filler, pleasantries and hedging from chat replies while keeping every technical fact, term, number and negation exact, with lite, full (default), ultra and wenyan intensity levels. Use when the user says \"caveman\", \"caveman mode\", \"talk like caveman\", \"less tokens\", \"be brief\", \"respostas curtas\", or asks for shorter answers without losing accuracy. Do NOT use for delegating or orchestrating work across agents (use coordinator-workflow), for interviewing a decision (use grilling), or for text persisted for other humans, which stays normal prose."
 metadata:
-  version: 1.0.0
-  author: Felipe Miiller
+  version: 1.0.1
+  author: Julius Brussee (original); improvements by Felipe Miiller
 ---
 
 # Caveman

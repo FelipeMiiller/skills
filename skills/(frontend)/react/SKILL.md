@@ -3,7 +3,7 @@ name: react
 description: React 19 framework rules — composition patterns, hooks discipline, rerender/rendering rules, TanStack Query v5 usage, forms, state choices (Zustand client state vs React Query server cache), shadcn/ui, animations, error boundaries. Use when the user asks "como faço esse componente React", "React performance", "esse hook está certo", "rerender demais", or builds/reviews React components, hooks, or client state. Do NOT use for folder organization/data-layer architecture (use frontend-architecture), plain JavaScript/TypeScript language, async, or bundle rules (use javascript-typescript), server-only BFF code (use nextjs-bff), SEO (use nextjs-seo), or E2E tests (use qa-frontend-playwright).
 metadata:
   author: Felipe Miiller
-  version: '1.2.0'
+  version: '1.2.1'
 ---
 
 # React (framework rules)

@@ -3,7 +3,7 @@ name: javascript-typescript
 description: JavaScript/TypeScript language rules — async combinators and waterfalls, bundle/module loading, collections and iteration idioms, browser storage/listeners, strict type modeling (unknown, discriminated unions, satisfies). Use when the user asks "otimiza esse JavaScript", "esse TypeScript está certo", "Promise.all ou allSettled", "any ou unknown", or writes/reviews framework-free JS/TS, async code, imports, or types. Do NOT use for React components/hooks/rerender (use react), folder/data-layer organization (use frontend-architecture), Next server modules (use nextjs-bff), or UI design (use ui-ux-design).
 metadata:
   author: Felipe Miiller
-  version: '1.0.0'
+  version: '1.0.1'
 ---
 
 # JavaScript / TypeScript (language rules)
