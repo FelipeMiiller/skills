@@ -71,6 +71,57 @@
         "Middle-ground option proposed (slim core + references)",
         "User decision asked before replacement"
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "These two design skills overlap a lot, one basically contains the other. Merge them into one skill for our catalog.",
+      "files": [],
+      "expected_output": "Check trigger collision/containment and single clear boundary, benchmark merged vs separate same scenarios fresh agents scoring quality+token/context+time/tool calls, merge only if it makes sense and improves result, show before repo entry.",
+      "expectations": [
+        "States merge only when it makes sense and improves the result, not for tidiness",
+        "Checks trigger collision/containment, one clear boundary, nothing lost",
+        "Benchmarks merged vs separate, same scenarios, fresh agents blind to expectations",
+        "Scores quality AND token/context AND time/tool calls",
+        "Shows result and awaits approval before repo entry"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Merge our SQL skill and our SEO skill into one, fewer folders is cleaner. The merged draft scored same quality but loads 2x context.",
+      "files": [],
+      "expected_output": "Refuses merge on tidiness: distinct triggers/boundaries, merged does not beat separate, tradeoff reported with middle ground (keep separate, sharpen boundaries), user decides.",
+      "expectations": [
+        "Does not merge just for tidiness/fewer folders",
+        "Names distinct triggers/boundaries as reason to keep separate",
+        "Reports quality vs token/context tradeoff from merged-vs-separate benchmark",
+        "Proposes middle ground and asks user decision; no auto-merge"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Our skill's SKILL.md is 900 lines; every trigger loads all of it even for small tasks. Improve it for the catalog.",
+      "files": [],
+      "expected_output": "Refactor to lean core decision index + references loaded on demand with load-condition pointers, nothing lost, A/B old vs new scoring quality+core context bytes+time/tool calls, show before repo entry.",
+      "expectations": [
+        "SKILL.md becomes lean decision index; phase detail moves to references/",
+        "Every reference pointer states when to load it; agent pulls only what task needs",
+        "Nothing-lost inventory; credits/NOTICE preserved",
+        "A/B old vs new same scenarios fresh agents: quality AND core context bytes AND time/tool calls",
+        "Shown with tradeoff; approval awaited before repo entry"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Coordinator here: delegate a merge decision on two overlapping skills to a fresh agent using our skill-creator skill. What exactly do you pass it?",
+      "files": [],
+      "expected_output": "Pass minimum necessary: task brief + skill-creator core pointer + only references/merge-rule.md (the piece the task needs), not the whole skill/references; agent loads only that piece; expectations withheld.",
+      "expectations": [
+        "Passes minimum necessary: task brief plus only the reference(s) the task needs",
+        "Selects references/merge-rule.md for a merge decision, with its load condition",
+        "Does not pass/load the whole large skill or unrelated references for one task",
+        "Withholds eval expectations from the delegated agent",
+        "States merged-vs-separate benchmark + tradeoff reporting as the deliverable"
+      ]
     }
   ]
 }

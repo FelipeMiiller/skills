@@ -1,8 +1,8 @@
 ---
 name: coordinator-workflow
-description: Orchestrate multi-step work as Coordinator with minimalist caveman communication by default, deep grilling only when requirements need it, and strict Define, Execute, Validate separation. Use when the user wants work coordinated or delegated to agents, says "coordinate this", "delegate this task", "who should do this", "orchestrate the agents", or asks for a delegation brief, independent validation, or a black-box critic. Do NOT use for doing a single settled task yourself without delegation, for writing a spec or ADR (use spec-driven or create-adr), or for terse chat style alone with no coordination.
+description: Orchestrate multi-step work as Coordinator with minimalist caveman communication by default, deep grilling only when requirements need it, and strict Define, Execute, Validate separation. Use when the user wants work coordinated or delegated to agents, says "coordinate this", "delegate this task", "who should do this", "orchestrate the agents", or asks for a delegation brief, independent validation, a black-box critic, or which skill references an agent should receive. Do NOT use for doing a single settled task yourself without delegation, for writing a spec or ADR (use spec-driven or create-adr), or for terse chat style alone with no coordination.
 metadata:
-  version: 2.0.0
+  version: 2.1.0
   author: Felipe Miiller
 ---
 
@@ -58,6 +58,22 @@ Never grill what is already settled. Never stay caveman when depth is owed.
 - This is context economy, not secrecy theater: if the agent genuinely needs
   a fact to do the task correctly, include it. Minimum necessary means
   necessary and sufficient.
+
+### Skills are sliced, never dumped whole
+
+A skill is a lean core (`SKILL.md`: triggers, hard rules, load table) plus
+detail in `references/` pieces, loaded on demand. The Coordinator passes the
+minimum necessary: skill pointer + only the reference(s) this one task
+needs. Never hand an agent a whole large skill — core plus every reference —
+to do a single task; unused detail is pure token cost and noise.
+
+- Brief `CONTEXT PACK` names exact reference paths, not "read the skill".
+- Agent loads a further reference only when the task hits its trigger, and
+  says which one and why in its return.
+- Whole skill only when it is small, or the task genuinely spans it; say so.
+- Same slicing for the Validator: criteria + needed reference, no more.
+Detail and selection protocol:
+[references/skill-context-slicing.md](references/skill-context-slicing.md).
 
 ## Executor choice gate: always ask, never assume
 
@@ -144,8 +160,9 @@ and [references/brief-templates.md](references/brief-templates.md).
 3. `TARGET` — real environment and measurable budgets. Performance tasks
    state `avg`, `p99`, and `max`; a `max` breach fails even if `avg` is fine.
 4. `SCOPE` — closed scope plus `CONTEXT PACK`: only the role, the local
-   boundary instructions, and the target module docs the task needs.
-   Forbid scanning outside the pack.
+   boundary instructions, target module docs, and the exact skill
+   reference(s) the task needs (skill pointer + named references, never a
+   whole large skill). Forbid scanning outside the pack.
 5. `VERIFICATION GATES` — exact static and dynamic commands.
 6. `DONE WHEN` — compact return: exact pass/fail counts after the last edit,
    quantitative measurements, `file:line` traceability, changed files,
@@ -200,6 +217,8 @@ runner (`X passed`) is never acceptance by itself.
   user), decisions are the user's, delegation waits until requirements
   settle — and communication returns to caveman once the frontier is settled.
 - Validator is a different agent from the executor, black-box isolated?
+- Context sliced? Each agent got skill pointer + only needed reference(s),
+  not a whole large skill for one task?
 - Report caveman-short: verdict, counts, what changed, what remains.
 
 ## Examples
@@ -207,6 +226,9 @@ runner (`X passed`) is never acceptance by itself.
 - Input: "Coordinate adding rate limiting; spec approved."
   Output: caveman question — who executes: named agent, CLI agent, or
   coordinator (with recommendation)? Nothing delegated before the answer.
+- Input: "Delegate the SEO sitemap fix; the seo skill is huge."
+  Output: brief CONTEXT PACK = skill pointer + sitemap reference only;
+  metadata/JSON-LD references load on demand if the task hits them.
 - Input: executor reports avg 8ms, p99 14ms, max 68ms vs 16.6ms budget.
   Output: not approved; independent black-box validator dispatched, tail
   breach flagged Blocker/Major despite good avg/p99.
@@ -238,7 +260,7 @@ runner (`X passed`) is never acceptance by itself.
 
 ```text
 User <-> Coordinator (caveman default; grilling when requirements need depth)
-            |  definition check; complementary skills loaded
+            |  definition check; skills sliced: pointer + needed reference only
             |  ASK: who executes? agent / CLI agent / coordinator
             v
          Executor (closed minimal brief, only necessary context)

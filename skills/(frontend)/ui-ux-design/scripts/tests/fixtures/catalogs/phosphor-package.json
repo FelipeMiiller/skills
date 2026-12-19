@@ -1,0 +1,7 @@
+{
+"exports": {"./bold/*.svg": "./assets/bold/*.svg", "./duotone/*.svg": "./assets/duotone/*.svg", "./fill/*.svg": "./assets/fill/*.svg", "./light/*.svg": "./assets/light/*.svg", "./regular/*.svg": "./assets/regular/*.svg", "./thin/*.svg": "./assets/thin/*.svg"},
+"license": "MIT",
+"name": "@phosphor-icons/core",
+"retrieved_at": {"user_local": "2026-12-19T15:09:55.389-03:00", "user_timezone": "America/Sao_Paulo", "utc": "2026-12-19T18:09:55.389Z"},
+"version": "2.1.1"
+}

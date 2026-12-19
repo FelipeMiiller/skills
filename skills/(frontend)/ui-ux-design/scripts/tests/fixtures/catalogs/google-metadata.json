@@ -1,0 +1,8 @@
+{
+"excludedFamilies": [],
+"families": [
+{"date_added": "2018-04-09", "designer": "Zeta Studio", "license": "APACHE2", "name": "Zeta Serif"},
+{"date_added": "2020-02-20", "designer": ["Ada Type", "Binh Fonts"], "license": "OFL", "name": "Alpha Sans"}
+],
+"retrieved_at": {"user_local": "2026-12-19T15:09:54.402-03:00", "user_timezone": "America/Sao_Paulo", "utc": "2026-12-19T18:09:54.402Z"}
+}

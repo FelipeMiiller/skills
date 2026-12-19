@@ -1,0 +1,18 @@
+{
+"counts": {"chartTypes": 25, "curatedIcons": 105, "fontPairings": 74, "googleFonts": 1934, "motionPresets": 17, "palettes": 192, "products": 192, "reasoningProfiles": 192, "stackGuidelines": 1271, "stacks": 22, "styles": {"active": 50, "deprecated": 9, "searchable": 79, "supplemental": 29, "total": 88}, "upstreamPhosphorIcons": 1512, "uxGuidelines": 119},
+"pendingCandidates": [
+{"family": "Edu NSW ACT Cursive", "reason": "No exact-family METADATA.pb entry in the official google/fonts repository snapshot"},
+{"family": "Edu NSW ACT Hand Pre", "reason": "No exact-family METADATA.pb entry in the official google/fonts repository snapshot"},
+{"family": "Edu QLD Hand", "reason": "No exact-family METADATA.pb entry in the official google/fonts repository snapshot"},
+{"family": "Edu SA Hand", "reason": "No exact-family METADATA.pb entry in the official google/fonts repository snapshot"},
+{"family": "Edu VIC WA NT Hand", "reason": "No exact-family METADATA.pb entry in the official google/fonts repository snapshot"},
+{"family": "Edu VIC WA NT Hand Pre", "reason": "No exact-family METADATA.pb entry in the official google/fonts repository snapshot"},
+{"family": "Google Sans", "reason": "No exact-family METADATA.pb entry in the official google/fonts repository snapshot"},
+{"family": "Google Sans Flex", "reason": "No exact-family METADATA.pb entry in the official google/fonts repository snapshot"}
+],
+"promotionPolicy": {"changedFamilySetRequiresExplicitApproval": true, "relevanceGateRequired": true, "unlicensedFamiliesExcluded": true},
+"retrieved_at": {"user_local": "2026-12-19T15:10:09.969-03:00", "user_timezone": "America/Sao_Paulo", "utc": "2026-12-19T18:10:09.969Z"},
+"schemaVersion": 1,
+"snapshots": {"google-font-licenses.json": {"sha256": "35688523f2955795caa1a47c53b83099e60c1708461476f9cc3a050cf3b0148a"}, "google-fonts.csv": {"sha256": "1c8c3b2ea1faf6a1012da463756def8b3889db33f2226f0343bb4daa80307d03"}, "icons.csv": {"sha256": "50816c6012030178195a16ee481ebf58b47bd985d70e8ec58886cc83f6eddafc"}, "phosphor-icons-upstream.json": {"sha256": "2399325233b277b5c97a80e6a5e8941154f5d057beee4e7613db87c87d700236"}},
+"verifiedAt": "2026-08-26"
+}

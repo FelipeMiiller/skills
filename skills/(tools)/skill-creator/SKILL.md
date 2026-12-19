@@ -1,8 +1,8 @@
 ---
 name: skill-creator
-description: Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy. Do NOT use for unrelated coding tasks, bug fixes, or implementing a settled design.
+description: Create new skills, modify and improve existing skills, merge skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, merge two skills into one, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy. Do NOT use for unrelated coding tasks, bug fixes, or implementing a settled design.
 metadata:
-  version: 1.1.0
+  version: 1.3.0
   author: Anthropic (original); improvements by Felipe Miiller
 ---
 
@@ -40,6 +40,12 @@ are part of done, not optional polish:
   language the conversation is in.
 - **Category folder** that matches the skill's purpose
   (`skills/(<category>)/<name>/`); a new category only when none fits.
+- **Lean core, detail in references**: SKILL.md is a decision index,
+  not the manual; phase detail lives in `references/` pieces, loaded
+  on demand. A coordinator delegating passes the minimum necessary —
+  the skill pointer plus only the reference(s) that task needs, never
+  a whole large skill for one task. Every pointer states when to load
+  it; core bytes per trigger count in the benchmark.
 - **NOTICE.md credit**: every skill based on someone else's work carries
   author + source + license in `NOTICE.md`. Ideas-only increments from
   other skills are credited too; never copy text without its license.
@@ -55,16 +61,12 @@ are part of done, not optional polish:
 - **Benchmark with fresh agents** that never see the expectations;
   fix real failures, correct impossible expectations, re-run failures.
   Report pass counts honestly, including what was not run.
-- **A/B on every create and update**: improving an existing skill =
-  old vs new; creating a new skill = with-skill vs without-skill
-  baseline. Same scenarios, fresh agents blind to expectations, both
-  arms. Score three axes — result quality
-  (expectations passed), token/context consumption (skill size loaded +
-  run tokens), and time/tool calls. Report the tradeoff and a
-  middle-ground option (e.g. slim core + references) when one exists.
-  **Never auto-replace** when there is a tradeoff: the user decides
-  which axis wins. Only a strict win on all axes may be recommended
-  outright, and still shown before entry.
+- **A/B on every create and update** (improving: old vs new; creating:
+  with vs without), scoring quality + token/context + time/tool calls.
+  Tradeoff = user decides, never auto-replace. Protocol:
+  `references/eval-loop.md` (read before benchmarking).
+- **Merge only when it makes sense and improves the result**, proven by merged-vs-separate benchmark — never for tidiness.
+  Protocol, criteria, tradeoff/middle-ground: read `references/merge-rule.md` before any merge decision.
 - **Show before, approval before entry**: present what was built/changed
   and the validation/benchmark result, and wait for the user's approval
   before putting anything in the repository. Approval covers only the
@@ -125,11 +127,12 @@ skill-name/
 ```
 
 Three loading levels: metadata always in context (~100 words); SKILL.md
-body when triggered (keep it lean — move detail to references with
-clear pointers on when to read each); bundled resources as needed
-(unlimited). Reference files over ~300 lines get a table of contents.
-Multi-domain skills organize references by variant; the agent reads
-only the relevant one.
+body when triggered; bundled resources as needed (unlimited). Detail
+needed only in one phase belongs in `references/`, each pointer naming
+its load condition ("read X before Y"), so an agent — or a coordinator
+delegating to one — loads only the piece the task needs. References
+over ~300 lines get a table of contents; multi-domain skills organize
+references by variant, read only the relevant one.
 
 ### Principle of lack of surprise
 
@@ -183,6 +186,10 @@ Output: source/license credited in NOTICE, ideas rewritten in own words
 unless the license allows copying, A/B benchmark old vs new on the same
 scenarios, diff and scores shown before anything is committed.
 
+**Example 3 — merging overlapping skills:** "Merge these two design
+skills." Output: read `references/merge-rule.md`; merged-vs-separate
+benchmark; merge only if it makes sense and improves the result.
+
 ## Error handling
 
 - **Validator fails**: fix the skill, never the validator, unless the
@@ -195,9 +202,12 @@ scenarios, diff and scores shown before anything is committed.
   repository entry; do not invent provenance.
 - **User declines evals**: proceed, and record that validation is
   qualitative only.
+- **Merged does not beat separate**: keep separate / present tradeoff
+  (`references/merge-rule.md`); never merge on tidiness.
 
 ## Reference files
 
+- `references/merge-rule.md` — merge criteria + merged-vs-separate protocol
 - `references/eval-loop.md` — run/evaluate/improve/blind-compare sequence
 - `references/description-optimization.md` — triggering accuracy loop
 - `references/environments.md` — host adaptations and packaging

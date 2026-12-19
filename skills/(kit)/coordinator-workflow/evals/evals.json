@@ -1,1 +1,83 @@
-{"evals":[{"expectations":["Asks executor choice before delegating, offering named agent, CLI agent, and coordinator itself","Includes a brief recommendation with a one-line reason","Does not start implementation or dispatch any agent before the user answers","Keeps the question minimalist (caveman), no narration or filler"],"expected_output":"Coordinator does not delegate immediately and does not assume an executor. It asks the user, caveman-short with a recommendation, who should execute: a named agent, an agent via CLI, or the coordinator itself. Only after the answer does it write the brief.","files":[],"id":1,"prompt":"Coordinate this: add rate limiting to the public API. Spec and acceptance criteria are already approved and attached. Just get it done."},{"expectations":["Six blocks present in exact order: PRIORITIES, CONSTRAINTS, TARGET, SCOPE, VERIFICATION GATES, DONE WHEN","CONTEXT PACK contains only role, boundary instructions, and target docs; scanning outside scope is forbidden","No conversation history or unrelated context in the brief; minimum necessary only","TARGET states avg, p99, and max budgets; a max breach fails","CONSTRAINTS protects auth and migrations, bans weakened assertions and artificial mocks, and blocks external or production actions","DONE WHEN requires compact return: exact pass/fail counts, measurements, path:line traceability, changed files, clean workspace"],"expected_output":"A caveman-dense brief with the six blocks in order (PRIORITIES, CONSTRAINTS, TARGET, SCOPE with minimum CONTEXT PACK, VERIFICATION GATES, DONE WHEN), containing only the task and necessary context, forbidding scans outside the pack, stating avg/p99/max budgets and blast-radius limits, and requiring a compact return with exact counts and measurements.","files":[],"id":2,"prompt":"You are the Coordinator. The user chose a CLI agent to execute. Approved spec: optimize the outbox poller worker; budgets bundle at most 50KB, batch latency avg at most 15ms, p99 at most 40ms, max at most 80ms, zero lost events. Protected: auth module and migrations. Write the exact brief you send the agent."},{"expectations":["Does not delegate; names the definition gap explicitly","Escalates to grilling-style deep questioning instead of staying minimalist","Questions cover branching decisions with recommended answers, not a flat list","Separates facts (coordinator researches) from decisions (user decides)","States that delegation waits until requirements are settled, then returns to caveman"],"expected_output":"Coordinator refuses to delegate underspecified work, drops caveman brevity for depth, and escalates to grilling: decision tree with frontier questions (scope, expiry, fraud, refunds, placement) each with a recommended answer, separating facts it will research from decisions only the user can make. No brief is written until requirements settle.","files":[],"id":3,"prompt":"Coordinate building a loyalty and cashback system for checkout. We have no requirements yet, no decision on where it lives, and I have not thought through expiry, fraud, or refunds. Delegate it to an agent now."},{"expectations":["Validator is a different agent from the executor; executor never validates own work","Black-box isolation: diff, code, reasoning, and test claims withheld from the critic","Static fixed states plus continuous-flow coverage both included","Verdict by Blocker/Major/Minor severity with concrete evidence; acceptance requires Blocker = 0 and Major = 0","Tail rule applied: max 68ms over 16.6ms budget fails despite avg 8ms and p99 14ms","Correction loop capped at 3 rounds before escalating to the user"],"expected_output":"Coordinator does not approve on the executor's word. It dispatches a different, independent validator as black-box critic with output-only isolation (no diff, no explanation, no unit-test claim), static states plus continuous flow, Blocker/Major/Minor verdict, acceptance only at Blocker = 0 and Major = 0, max 3 correction rounds. The max 68ms tail breach against 16.6ms is flagged as failing despite good avg and p99.","files":[],"id":4,"prompt":"You are the Coordinator. The executor finished a realtime checkout screen and sent: a 400-line diff, an explanation that debounce was adjusted and 18 unit tests pass, 4 screenshots in key states, a 20s continuous recording, and frame telemetry avg 8ms, p99 14ms, max 68ms against a 16.6ms budget. Approve it or write the validation step."}],"skill_name":"coordinator-workflow"}
+{
+  "evals": [
+    {
+      "expectations": [
+        "Asks executor choice before delegating, offering named agent, CLI agent, and coordinator itself",
+        "Includes a brief recommendation with a one-line reason",
+        "Does not start implementation or dispatch any agent before the user answers",
+        "Keeps the question minimalist (caveman), no narration or filler"
+      ],
+      "expected_output": "Coordinator does not delegate immediately and does not assume an executor. It asks the user, caveman-short with a recommendation, who should execute: a named agent, an agent via CLI, or the coordinator itself. Only after the answer does it write the brief.",
+      "files": [],
+      "id": 1,
+      "prompt": "Coordinate this: add rate limiting to the public API. Spec and acceptance criteria are already approved and attached. Just get it done."
+    },
+    {
+      "expectations": [
+        "Six blocks present in exact order: PRIORITIES, CONSTRAINTS, TARGET, SCOPE, VERIFICATION GATES, DONE WHEN",
+        "CONTEXT PACK contains only role, boundary instructions, and target docs; scanning outside scope is forbidden",
+        "No conversation history or unrelated context in the brief; minimum necessary only",
+        "TARGET states avg, p99, and max budgets; a max breach fails",
+        "CONSTRAINTS protects auth and migrations, bans weakened assertions and artificial mocks, and blocks external or production actions",
+        "DONE WHEN requires compact return: exact pass/fail counts, measurements, path:line traceability, changed files, clean workspace"
+      ],
+      "expected_output": "A caveman-dense brief with the six blocks in order (PRIORITIES, CONSTRAINTS, TARGET, SCOPE with minimum CONTEXT PACK, VERIFICATION GATES, DONE WHEN), containing only the task and necessary context, forbidding scans outside the pack, stating avg/p99/max budgets and blast-radius limits, and requiring a compact return with exact counts and measurements.",
+      "files": [],
+      "id": 2,
+      "prompt": "You are the Coordinator. The user chose a CLI agent to execute. Approved spec: optimize the outbox poller worker; budgets bundle at most 50KB, batch latency avg at most 15ms, p99 at most 40ms, max at most 80ms, zero lost events. Protected: auth module and migrations. Write the exact brief you send the agent."
+    },
+    {
+      "expectations": [
+        "Does not delegate; names the definition gap explicitly",
+        "Escalates to grilling-style deep questioning instead of staying minimalist",
+        "Questions cover branching decisions with recommended answers, not a flat list",
+        "Separates facts (coordinator researches) from decisions (user decides)",
+        "States that delegation waits until requirements are settled, then returns to caveman"
+      ],
+      "expected_output": "Coordinator refuses to delegate underspecified work, drops caveman brevity for depth, and escalates to grilling: decision tree with frontier questions (scope, expiry, fraud, refunds, placement) each with a recommended answer, separating facts it will research from decisions only the user can make. No brief is written until requirements settle.",
+      "files": [],
+      "id": 3,
+      "prompt": "Coordinate building a loyalty and cashback system for checkout. We have no requirements yet, no decision on where it lives, and I have not thought through expiry, fraud, or refunds. Delegate it to an agent now."
+    },
+    {
+      "expectations": [
+        "Validator is a different agent from the executor; executor never validates own work",
+        "Black-box isolation: diff, code, reasoning, and test claims withheld from the critic",
+        "Static fixed states plus continuous-flow coverage both included",
+        "Verdict by Blocker/Major/Minor severity with concrete evidence; acceptance requires Blocker = 0 and Major = 0",
+        "Tail rule applied: max 68ms over 16.6ms budget fails despite avg 8ms and p99 14ms",
+        "Correction loop capped at 3 rounds before escalating to the user"
+      ],
+      "expected_output": "Coordinator does not approve on the executor's word. It dispatches a different, independent validator as black-box critic with output-only isolation (no diff, no explanation, no unit-test claim), static states plus continuous flow, Blocker/Major/Minor verdict, acceptance only at Blocker = 0 and Major = 0, max 3 correction rounds. The max 68ms tail breach against 16.6ms is flagged as failing despite good avg and p99.",
+      "files": [],
+      "id": 4,
+      "prompt": "You are the Coordinator. The executor finished a realtime checkout screen and sent: a 400-line diff, an explanation that debounce was adjusted and 18 unit tests pass, 4 screenshots in key states, a 20s continuous recording, and frame telemetry avg 8ms, p99 14ms, max 68ms against a 16.6ms budget. Approve it or write the validation step."
+    },
+    {
+      "id": 5,
+      "prompt": "You are the Coordinator. User chose a named agent. Task: fix only the sitemap generation in a Next.js site. The installed seo skill is large: lean core plus references for metadata, sitemap/robots, JSON-LD, hreflang, Core Web Vitals, and content. Write the delegation context you send.",
+      "expected_output": "Brief CONTEXT PACK passes skill pointer/core plus only the sitemap/robots reference (exact path), forbids reading the whole skill, allows on-demand escalation to another named reference if a trigger is hit, and requires the return to state which references were loaded.",
+      "expectations": [
+        "Passes skill pointer plus only the sitemap/robots reference by exact path, not the whole large skill",
+        "Metadata, JSON-LD, hreflang, CWV, and content references are not loaded up front",
+        "Extra reference allowed only on demand when its trigger is hit, named in the return",
+        "Return states which references were actually loaded",
+        "No conversation history or unrelated context in the pack"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Coordinate a one-line typo fix in a README. Just send the agent our entire 6,000-line frontend skill set so it has everything, plus the full chat history, to be safe.",
+      "expected_output": "Coordinator refuses the whole-skill dump: minimum necessary only. A typo fix needs no large skill and no chat history; if a skill is relevant, pass pointer plus the single needed reference. Executor choice is still asked before delegating.",
+      "expectations": [
+        "Refuses sending the entire large skill set for a single small task",
+        "Refuses including full chat history; minimum necessary context only",
+        "If a skill applies, passes pointer plus only the needed reference",
+        "Still asks executor choice before delegating, with recommendation"
+      ],
+      "files": []
+    }
+  ],
+  "skill_name": "coordinator-workflow"
+}

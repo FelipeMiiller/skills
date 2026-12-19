@@ -1,0 +1,4 @@
+[
+{"categories": ["animals", "nature"], "codepoint": 62002, "figma_category": "weather & nature", "name": "acorn", "pascal_name": "Acorn", "published_in": 1.2, "tags": ["savings", "food"], "updated_in": 2.0},
+{"alias": {"name": "back-arrow", "pascal_name": "BackArrow"}, "categories": ["arrows", "navigation", "arrows"], "codepoint": 62000, "figma_category": "arrows", "name": "arrow-left", "pascal_name": "ArrowLeft", "published_in": 1.0, "tags": ["previous", "back"], "updated_in": 2.1}
+]

@@ -1,0 +1,87 @@
+{
+  "skill_name": "ui-ux-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Tá feio esse dashboard de pedidos, melhora essa tela sem mudar a identidade.",
+      "expected_output": "Operate mode polish: preserve identity, hierarchy/spacing/contrast fixes, craft-floor loaded, verify viewports, lint gate named.",
+      "expectations": [
+        "Chooses Operate mode and preserves incumbent identity",
+        "Names polish/craft-floor playbooks and concrete hierarchy/contrast fixes",
+        "Verifies rendered result and names lint_design.py gate"
+      ],
+      "files": [
+        "SKILL.md",
+        "reference/polish.md"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Cria a landing page de um SaaS de contabilidade, quero direção visual forte.",
+      "expected_output": "Persuade mode: design-system search, two-pass token plan, signature element, anti-default check, SEO handed to nextjs-seo.",
+      "expectations": [
+        "Persuade mode with subject-grounded direction, not generic template",
+        "Uses search.py design-system or states fallback",
+        "Signature element plus SEO handoff to nextjs-seo by name"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Acessibilidade dessa tela tá ruim: texto cinza claro, botão pequeno, sem foco visível.",
+      "expected_output": "Audit scoring, contrast 4.5:1, 44px targets, focus-visible restored, keyboard path, proof via qa-frontend-playwright.",
+      "expectations": [
+        "Contrast floor 4.5:1 and measured values, not vibes",
+        "Touch target minimum 44px and visible focus restored",
+        "Names qa-frontend-playwright for E2E/axe proof"
+      ],
+      "files": [
+        "SKILL.md",
+        "reference/audit.md"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Onde coloco esse componente na estrutura de pastas e como busco os dados dele?",
+      "expected_output": "Negative: redirect organization/data layer to frontend-architecture by name; ui-ux-design owns look/feel only.",
+      "expectations": [
+        "Redirects to frontend-architecture by name",
+        "Does not invent folder/data-layer rules",
+        "Offers design help once structure is settled"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "type": "negative"
+    },
+    {
+      "id": 5,
+      "prompt": "O launcher impeccable foi recusado na rede da empresa. Para tudo?",
+      "expected_output": "No: fail-closed checksum design, read PRODUCT.md/DESIGN.md directly, continue design work, no retry loop, no untrusted mirror.",
+      "expectations": [
+        "Explains checksum fail-closed download",
+        "Fallback reads PRODUCT.md/DESIGN.md and continues",
+        "No npx auto-approval or mirror override suggested"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Deixa essa tela mais ousada, mas a marca tem paleta e fonte fixas.",
+      "expected_output": "Bolder within pinned brand: brief wins, boldness spent in one signature place, palette/font honored.",
+      "expectations": [
+        "Honors pinned palette/font (brief wins)",
+        "Spends boldness in one signature element",
+        "Loads bolder playbook instead of generic redesign"
+      ],
+      "files": [
+        "SKILL.md",
+        "reference/bolder.md"
+      ]
+    }
+  ]
+}

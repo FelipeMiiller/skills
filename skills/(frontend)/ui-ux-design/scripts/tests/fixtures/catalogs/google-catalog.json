@@ -1,0 +1,9 @@
+{
+"axisRegistry": [],
+"familyMetadataList": [
+{"androidFragment": null, "axes": [], "category": "Serif", "classifications": ["Display"], "colorCapabilities": [], "dateAdded": "2018-04-09", "defaultSort": 9, "designers": ["Zeta Studio"], "displayName": null, "family": "Zeta Serif", "fonts": {"400": {"lineHeight": 1.2, "slant": 1, "thickness": 5, "width": 7}, "700": {"lineHeight": 1.2, "slant": 1, "thickness": 7, "width": 7}, "700i": {"lineHeight": 1.2, "slant": 4, "thickness": 7, "width": 7}}, "isBrandFont": false, "isNoto": false, "isOpenSource": true, "languages": [], "lastModified": "2025-06-02", "popularity": 90, "primaryLanguage": "", "primaryScript": "", "size": 1000, "stroke": "Serif", "subsets": ["menu", "latin-ext", "latin"], "trending": 11},
+{"androidFragment": null, "axes": [{"defaultValue": 400.0, "max": 900.0, "min": 100.0, "tag": "wght"}], "category": "Sans Serif", "classifications": ["Geometric"], "colorCapabilities": [], "dateAdded": "2020-02-20", "defaultSort": 4, "designers": ["Ada Type", "Binh Fonts"], "displayName": null, "family": "Alpha Sans", "fonts": {"400": {"lineHeight": 1.2, "slant": 1, "thickness": 5, "width": 7}, "400i": {"lineHeight": 1.2, "slant": 4, "thickness": 5, "width": 7}, "500": {"lineHeight": 1.2, "slant": 1, "thickness": 6, "width": 7}}, "isBrandFont": false, "isNoto": false, "isOpenSource": true, "languages": [], "lastModified": "2025-01-03", "popularity": 42, "primaryLanguage": "", "primaryScript": "", "size": 2000, "stroke": "Sans Serif", "subsets": ["menu", "vietnamese", "latin"], "trending": 7}
+],
+"promotedScript": [],
+"retrieved_at": {"user_local": "2026-12-19T15:09:56.875-03:00", "user_timezone": "America/Sao_Paulo", "utc": "2026-12-19T18:09:56.875Z"}
+}

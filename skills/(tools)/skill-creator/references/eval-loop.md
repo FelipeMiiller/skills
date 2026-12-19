@@ -171,3 +171,17 @@ For situations where you want a more rigorous comparison between two versions of
 This is optional, requires subagents, and most users won't need it. The human review loop is usually sufficient.
 
 ---
+
+## A/B tradeoff protocol (catalog rule)
+
+Every create and update is A/B benchmarked: improving an existing skill
+= old vs new; creating a new skill = with-skill vs without-skill
+baseline. Same scenarios, fresh agents blind to expectations, both
+arms. Score three axes — result quality (expectations passed),
+token/context consumption (core skill bytes loaded per trigger +
+references actually read + run tokens when captured), and time/tool
+calls. Report the tradeoff and a middle-ground option (e.g. slim core
++ references loaded on demand) when one exists. Never auto-replace
+when there is a tradeoff: the user decides which axis wins. Only a
+strict win on all axes may be recommended outright, and still shown
+before repository entry. Never invent run-token numbers not captured.

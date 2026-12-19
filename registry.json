@@ -22,8 +22,12 @@
       "name": "Backend"
     },
     "frontend": {
-      "description": "Frontend skills: React client-side composition, hooks, performance, forms, state, Next.js BFF server modules, and Next.js SEO",
+      "description": "Frontend skills: React client-side composition, hooks, performance, forms, state, Next.js BFF server modules, Next.js SEO, and UI/UX design",
       "name": "Frontend"
+    },
+    "communication": {
+      "description": "Communication skills: terse, high-signal agent communication",
+      "name": "Communication"
     }
   },
   "skills": [
@@ -44,6 +48,12 @@
       "category": "backend",
       "description": "NestJS backend expert (default Express adapter) — DI, request lifecycle, errors, validation, security, performance, microservices, build/runtime ESM-CJS pragmas, integration/E2E testing, and complete Swagger/OpenAPI documentation. Use when the user asks \"como faço X no NestJS\", \"NestJS best practices\", \"NestJS review\", \"build quebrou ERR_MODULE_NOT_FOUND\", \"criar testes backend\", \"completar o Swagger\", or implements/reviews any NestJS feature, DTO, controller, or test. Do NOT use for modular monolith / bounded context architecture design (use nestjs-modular-monolith), PostgreSQL schema/query/migration design (use sql-expert), feature specification before code (use spec-driven), final audit (use qa-auditor-core), or frontend/Next.js work.",
       "path": "skills/(backend)/nestjs-expert"
+    },
+    {
+      "name": "caveman",
+      "category": "communication",
+      "description": "Terse communication mode: cut filler, pleasantries and hedging from chat replies while keeping every technical fact, term, number and negation exact, with lite, full (default), ultra and wenyan intensity levels. Use when the user says \\\"caveman\\\", \\\"caveman mode\\\", \\\"talk like caveman\\\", \\\"less tokens\\\", \\\"be brief\\\", \\\"respostas curtas\\\", or asks for shorter answers without losing accuracy. Do NOT use for delegating or orchestrating work across agents (use coordinator-workflow), for interviewing a decision (use grilling), or for text persisted for other humans, which stays normal prose.",
+      "path": "skills/(communication)/caveman"
     },
     {
       "name": "sql-expert",
@@ -70,6 +80,12 @@
       "path": "skills/(frontend)/react"
     },
     {
+      "name": "ui-ux-design",
+      "category": "frontend",
+      "description": "UI/UX design direction and craft — visual identity, layout, typography, color, motion, accessibility (WCAG 2.2), design-system search, critique/audit/polish playbooks. Use when the user asks \"deixa bonito\", \"tá feio\", \"melhora essa tela\", \"design dessa landing\", \"acessibilidade dessa tela\", or wants a screen designed, redesigned, critiqued, or polished. Do NOT use for React library/performance rules (use react), folder/data-layer organization (use frontend-architecture), SEO metadata (use nextjs-seo), E2E/visual-regression proof (use qa-frontend-playwright), or consolidating project docs (use living-docs).",
+      "path": "skills/(frontend)/ui-ux-design"
+    },
+    {
       "name": "agent-workspace-manager",
       "category": "kit",
       "description": "Create, sync, migrate, and audit a repository's agent workspace — `.agents/` (or `.agent/`), the `agentes.yaml` manifest, `rules/`, `roles/`, the installed skills catalog, and lean `AGENTS.md` boundaries — keeping disk, manifest, and boundaries in agreement. Use when starting a project, after adding/removing/updating skills, rules, roles, or submodules, when migrating an existing agent setup or monorepo, or when deciding where local `AGENTS.md` files belong without bloating context. Do NOT use for writing domain documentation (use living-docs), orchestrating a delivery (use coordinator-workflow), or authoring a single skill's content (use skill-creator).",
@@ -78,7 +94,7 @@
     {
       "name": "coordinator-workflow",
       "category": "kit",
-      "description": "Orchestrate multi-step work as Coordinator with minimalist caveman communication by default, deep grilling only when requirements need it, and strict Define, Execute, Validate separation. Use when the user wants work coordinated or delegated to agents, says \"coordinate this\", \"delegate this task\", \"who should do this\", \"orchestrate the agents\", or asks for a delegation brief, independent validation, or a black-box critic. Do NOT use for doing a single settled task yourself without delegation, for writing a spec or ADR (use spec-driven or create-adr), or for terse chat style alone with no coordination.",
+      "description": "Orchestrate multi-step work as Coordinator with minimalist caveman communication by default, deep grilling only when requirements need it, and strict Define, Execute, Validate separation. Use when the user wants work coordinated or delegated to agents, says \"coordinate this\", \"delegate this task\", \"who should do this\", \"orchestrate the agents\", or asks for a delegation brief, independent validation, a black-box critic, or which skill references an agent should receive. Do NOT use for doing a single settled task yourself without delegation, for writing a spec or ADR (use spec-driven or create-adr), or for terse chat style alone with no coordination.",
       "path": "skills/(kit)/coordinator-workflow"
     },
     {
@@ -126,7 +142,7 @@
     {
       "name": "skill-creator",
       "category": "tools",
-      "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy. Do NOT use for unrelated coding tasks, bug fixes, or implementing a settled design.",
+      "description": "Create new skills, modify and improve existing skills, merge skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, merge two skills into one, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy. Do NOT use for unrelated coding tasks, bug fixes, or implementing a settled design.",
       "path": "skills/(tools)/skill-creator"
     }
   ]

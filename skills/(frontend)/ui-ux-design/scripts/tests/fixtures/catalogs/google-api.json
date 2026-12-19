@@ -1,0 +1,8 @@
+{
+"items": [
+{"category": "serif", "family": "Zeta Serif", "files": {"700": "https://fonts.gstatic.com/zeta-700.ttf", "700italic": "https://fonts.gstatic.com/zeta-700-italic.ttf", "regular": "https://fonts.gstatic.com/zeta-regular.ttf"}, "kind": "webfonts#webfont", "lastModified": "2025-06-02", "subsets": ["latin-ext", "latin"], "variants": ["700italic", "regular", "700"], "version": "v2"},
+{"axes": [{"end": 900, "start": 100, "tag": "wght"}], "category": "sans-serif", "family": "Alpha Sans", "files": {"500": "https://fonts.gstatic.com/alpha-500.ttf", "italic": "https://fonts.gstatic.com/alpha-italic.ttf", "regular": "https://fonts.gstatic.com/alpha-regular.ttf"}, "kind": "webfonts#webfont", "lastModified": "2025-01-03", "subsets": ["vietnamese", "latin", "latin"], "variants": ["regular", "italic", "500"], "version": "v4"}
+],
+"kind": "webfonts#webfontList",
+"retrieved_at": {"user_local": "2026-12-19T15:09:59.745-03:00", "user_timezone": "America/Sao_Paulo", "utc": "2026-12-19T18:09:59.745Z"}
+}
