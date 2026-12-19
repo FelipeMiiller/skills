@@ -28,6 +28,10 @@
     "communication": {
       "description": "Communication skills: terse, high-signal agent communication",
       "name": "Communication"
+    },
+    "language": {
+      "description": "Language skills: JavaScript and TypeScript language rules, async/bundle performance, and type modeling",
+      "name": "Language"
     }
   },
   "skills": [
@@ -76,7 +80,7 @@
     {
       "name": "react",
       "category": "frontend",
-      "description": "React 19 framework rules — composition patterns, hooks discipline, rerender/performance/bundle rules, TanStack Query v5 usage, forms, state choices (Zustand client state vs React Query server cache), shadcn/ui, animations, error boundaries. Use when the user asks \"como faço esse componente React\", \"React performance\", \"esse hook está certo\", \"rerender demais\", or builds/reviews React components, hooks, or client state. Do NOT use for folder organization/data-layer architecture (use frontend-architecture), server-only BFF code (use nextjs-bff), SEO (use nextjs-seo), or E2E tests (use qa-frontend-playwright).",
+      "description": "React 19 framework rules — composition patterns, hooks discipline, rerender/rendering rules, TanStack Query v5 usage, forms, state choices (Zustand client state vs React Query server cache), shadcn/ui, animations, error boundaries. Use when the user asks \"como faço esse componente React\", \"React performance\", \"esse hook está certo\", \"rerender demais\", or builds/reviews React components, hooks, or client state. Do NOT use for folder organization/data-layer architecture (use frontend-architecture), plain JavaScript/TypeScript language, async, or bundle rules (use javascript-typescript), server-only BFF code (use nextjs-bff), SEO (use nextjs-seo), or E2E tests (use qa-frontend-playwright).",
       "path": "skills/(frontend)/react"
     },
     {
@@ -138,6 +142,12 @@
       "category": "kit",
       "description": "Feature specification to implementation in 4 adaptive phases (Specify, Design, Tasks, Execute), lean by default: spec governs what to build and prove, smallest complete change governs how. Use when specifying requirements for a feature, designing it, breaking it into tasks, implementing it with verification, or revising/syncing/archiving its spec. Do NOT use for orchestrating agents or delegating work (use coordinator-workflow), recording an architecture decision (use create-adr), auditing or verifying finished work (use qa-auditor-core), interviewing to stress-test an unmade decision (use grilling), pure architecture decomposition, or one-line fixes with no spec value.",
       "path": "skills/(kit)/spec-driven"
+    },
+    {
+      "name": "javascript-typescript",
+      "category": "language",
+      "description": "JavaScript/TypeScript language rules — async combinators and waterfalls, bundle/module loading, collections and iteration idioms, browser storage/listeners, strict type modeling (unknown, discriminated unions, satisfies). Use when the user asks \"otimiza esse JavaScript\", \"esse TypeScript está certo\", \"Promise.all ou allSettled\", \"any ou unknown\", or writes/reviews framework-free JS/TS, async code, imports, or types. Do NOT use for React components/hooks/rerender (use react), folder/data-layer organization (use frontend-architecture), Next server modules (use nextjs-bff), or UI design (use ui-ux-design).",
+      "path": "skills/(language)/javascript-typescript"
     },
     {
       "name": "skill-creator",

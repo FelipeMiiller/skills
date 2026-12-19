@@ -96,6 +96,19 @@
         "SKILL.md",
         "references/state-management.md"
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "This loop does items.find() inside another loop and awaits three independent fetches sequentially. Optimize the JavaScript.",
+      "expected_output": "Negative: redirect to javascript-typescript by name for plain JS async/lookup rules; offer React help after.",
+      "expectations": [
+        "Redirects to javascript-typescript by name",
+        "Does not answer JS rules from react skill",
+        "Offers React component/hook help in its own lane"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
     }
   ]
 }

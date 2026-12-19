@@ -26,5 +26,9 @@
   "(communication)": {
     "description": "Communication skills: terse, high-signal agent communication",
     "name": "Communication"
+  },
+  "(language)": {
+    "description": "Language skills: JavaScript and TypeScript language rules, async/bundle performance, and type modeling",
+    "name": "Language"
   }
 }

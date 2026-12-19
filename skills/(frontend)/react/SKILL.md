@@ -1,9 +1,9 @@
 ---
 name: react
-description: React 19 framework rules — composition patterns, hooks discipline, rerender/performance/bundle rules, TanStack Query v5 usage, forms, state choices (Zustand client state vs React Query server cache), shadcn/ui, animations, error boundaries. Use when the user asks "como faço esse componente React", "React performance", "esse hook está certo", "rerender demais", or builds/reviews React components, hooks, or client state. Do NOT use for folder organization/data-layer architecture (use frontend-architecture), server-only BFF code (use nextjs-bff), SEO (use nextjs-seo), or E2E tests (use qa-frontend-playwright).
+description: React 19 framework rules — composition patterns, hooks discipline, rerender/rendering rules, TanStack Query v5 usage, forms, state choices (Zustand client state vs React Query server cache), shadcn/ui, animations, error boundaries. Use when the user asks "como faço esse componente React", "React performance", "esse hook está certo", "rerender demais", or builds/reviews React components, hooks, or client state. Do NOT use for folder organization/data-layer architecture (use frontend-architecture), plain JavaScript/TypeScript language, async, or bundle rules (use javascript-typescript), server-only BFF code (use nextjs-bff), SEO (use nextjs-seo), or E2E tests (use qa-frontend-playwright).
 metadata:
   author: Felipe Miiller
-  version: '1.1.0'
+  version: '1.2.0'
 ---
 
 # React (framework rules)
@@ -12,7 +12,9 @@ This skill is **the library**: how React must work so it stays correct and
 fast. Do not invent patterns against the library — composition, hooks, and
 rendering rules here exist because breaking them costs performance.
 Organization (where files live, service/hook layers, fetch wrapper) belongs
-to `frontend-architecture`; this skill assumes that structure.
+to `frontend-architecture`; this skill assumes that structure. Plain
+language rules (JS/TS idioms, async combinators, bundle/module loading)
+belong to `javascript-typescript` — load only the piece a task needs.
 
 ## Cross-cutting rules
 
@@ -47,7 +49,8 @@ to `frontend-architecture`; this skill assumes that structure.
 | Need | Load |
 |---|---|
 | Composition, compound components | `rules/_index.md` (comp-*) + `references/components.md` |
-| Rerender/performance/bundle audit | `rules/_index.md` by impact + `references/performance.md` |
+| Rerender/rendering audit | `rules/_index.md` by impact + `references/performance.md` |
+| JS/TS idiom, async waterfall, bundle/module loading | `javascript-typescript` (load its one needed reference) |
 | Hooks patterns | `references/hooks.md` |
 | TanStack Query v5 | `references/react-query.md` |
 | Forms + Zod | `references/forms.md` |
@@ -72,6 +75,7 @@ once that decision is made (e.g. "once frontend-architecture decides the
 placement, I can build the component/hook inside it").
 
 - Where files live, services/hooks layers, fetch wrapper -> `frontend-architecture`
+- JavaScript/TypeScript language, async, bundle/module rules -> `javascript-typescript`
 - Route Handlers, server modules, server actions -> `nextjs-bff`
 - Metadata/sitemap/JSON-LD -> `nextjs-seo`
 - E2E/integration tests of the real flow -> `qa-frontend-playwright`

@@ -1,5 +1,9 @@
 # Rules Index
 
+> JavaScript/TypeScript, async-combinator, and bundle/module rules moved
+> to `javascript-typescript` (split 2026-12-19); load that skill's one
+> needed reference instead of this index for those.
+>
 > Lane classification: `server-*` and `async-api-routes` are **server/BFF
 > rules kept as pointers** — apply via `nextjs-bff` /
 > `frontend-architecture`, not as a React client lane. Registry rules
@@ -13,15 +17,11 @@
 ### Async — Eliminating Waterfalls
 | Rule | File | Description |
 |------|-------|-------------|
-| `async-parallel` | [async-parallel.md](async-parallel.md) | Promise.all for independent operations |
-| `async-dependencies` | [async-dependencies.md](async-dependencies.md) | Partial deps with chained promises |
 | `async-api-routes` | [async-api-routes.md](async-api-routes.md) | Start promises early in API routes |
 
 ### Bundle — Size Optimization
 | Rule | File | Description |
 |------|-------|-------------|
-| `bundle-barrel-imports` | [bundle-barrel-imports.md](bundle-barrel-imports.md) | Direct imports over barrel files |
-| `bundle-dynamic-imports` | [bundle-dynamic-imports.md](bundle-dynamic-imports.md) | Lazy-load heavy components |
 
 ### Server — pointer lane (`nextjs-bff` / `frontend-architecture`)
 | Rule | File | Description |
@@ -41,15 +41,11 @@
 ### Async
 | Rule | File | Description |
 |------|-------|-------------|
-| `async-defer-await` | [async-defer-await.md](async-defer-await.md) | Move await into branch where needed |
 | `async-suspense-boundaries` | [async-suspense-boundaries.md](async-suspense-boundaries.md) | Strategic Suspense boundaries |
-| `async-cheap-condition` | [async-cheap-condition.md](async-cheap-condition.md) | Check cheap conditions before async |
 
 ### Bundle
 | Rule | File | Description |
 |------|-------|-------------|
-| `bundle-analyzable-paths` | [bundle-analyzable-paths.md](bundle-analyzable-paths.md) | Explicit paths for bundler optimization |
-| `bundle-conditional` | [bundle-conditional.md](bundle-conditional.md) | Load modules only when feature activated |
 
 ### Server — pointer lane (`nextjs-bff` / `frontend-architecture`)
 | Rule | File | Description |
@@ -74,13 +70,10 @@
 ### Async
 | Rule | File |
 |------|------|
-| `async-cheap-condition` | [async-cheap-condition.md](async-cheap-condition.md) |
 
 ### Bundle
 | Rule | File |
 |------|------|
-| `bundle-defer-third-party` | [bundle-defer-third-party.md](bundle-defer-third-party.md) |
-| `bundle-preload` | [bundle-preload.md](bundle-preload.md) |
 
 ### Server — pointer lane (`nextjs-bff` / `frontend-architecture`)
 | Rule | File |
@@ -97,8 +90,6 @@
 | Rule | File |
 |------|------|
 | `client-event-listeners` | [client-event-listeners.md](client-event-listeners.md) |
-| `client-passive-event-listeners` | [client-passive-event-listeners.md](client-passive-event-listeners.md) |
-| `client-localstorage-schema` | [client-localstorage-schema.md](client-localstorage-schema.md) |
 
 ### Re-render
 | Rule | File |
@@ -115,25 +106,13 @@
 ### Rendering
 | Rule | File |
 |------|------|
-| `rendering-content-visibility` | [rendering-content-visibility.md](rendering-content-visibility.md) |
 | `rendering-hoist-jsx` | [rendering-hoist-jsx.md](rendering-hoist-jsx.md) |
 | `rendering-conditional-render` | [rendering-conditional-render.md](rendering-conditional-render.md) |
 | `rendering-usetransition-loading` | [rendering-usetransition-loading.md](rendering-usetransition-loading.md) |
-| `rendering-script-defer-async` | [rendering-script-defer-async.md](rendering-script-defer-async.md) |
-| `rendering-resource-hints` | [rendering-resource-hints.md](rendering-resource-hints.md) |
 
 ### JavaScript
 | Rule | File |
 |------|------|
-| `js-batch-dom-css` | [js-batch-dom-css.md](js-batch-dom-css.md) |
-| `js-combine-iterations` | [js-combine-iterations.md](js-combine-iterations.md) |
-| `js-hoist-regexp` | [js-hoist-regexp.md](js-hoist-regexp.md) |
-| `js-set-map-lookups` | [js-set-map-lookups.md](js-set-map-lookups.md) |
-| `js-cache-function-results` | [js-cache-function-results.md](js-cache-function-results.md) |
-| `js-cache-storage` | [js-cache-storage.md](js-cache-storage.md) |
-| `js-index-maps` | [js-index-maps.md](js-index-maps.md) |
-| `js-min-max-loop` | [js-min-max-loop.md](js-min-max-loop.md) |
-| `js-length-check-first` | [js-length-check-first.md](js-length-check-first.md) |
 
 ---
 
@@ -151,11 +130,6 @@
 ### JavaScript
 | Rule | File |
 |------|------|
-| `js-early-exit` | [js-early-exit.md](js-early-exit.md) |
-| `js-flatmap-filter` | [js-flatmap-filter.md](js-flatmap-filter.md) |
-| `js-tosorted-immutable` | [js-tosorted-immutable.md](js-tosorted-immutable.md) |
-| `js-request-idle-callback` | [js-request-idle-callback.md](js-request-idle-callback.md) |
-| `js-cache-property-access` | [js-cache-property-access.md](js-cache-property-access.md) |
 
 ### Re-render
 | Rule | File |

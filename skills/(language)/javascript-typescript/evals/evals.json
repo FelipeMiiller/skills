@@ -1,0 +1,60 @@
+{
+  "skill_name": "javascript-typescript",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Three independent fetches are awaited sequentially; one failing should not lose the other two results. Fix the JavaScript.",
+      "expected_output": "Start promises together; Promise.allSettled with per-result handling; cancellation signal shared.",
+      "expectations": [
+        "Independent async started in parallel, no waterfall",
+        "allSettled chosen because partial results matter, not Promise.all",
+        "AbortSignal/cancellation considered for siblings"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/async-and-bundle.md"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "API response typed as any, optional fields for loading/error/data. Model this in TypeScript.",
+      "expected_output": "unknown at boundary validated once; discriminated union states; exhaustive never check; no any/as silencing.",
+      "expectations": [
+        "unknown + boundary validation instead of any",
+        "Discriminated union replaces optional-field bag",
+        "satisfies/guard preferred over as cast"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/typescript-modeling.md"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Importing one icon from the library barrel doubled bundle size; heavy editor loads on first paint.",
+      "expected_output": "Direct source import; dynamic import() for editor, preload on intent; analyzable paths.",
+      "expectations": [
+        "Barrel import replaced with direct import",
+        "Heavy module lazy via dynamic import, preload on intent",
+        "No eager load blocking first paint"
+      ],
+      "files": [
+        "references/async-and-bundle.md",
+        "rules/bundle-barrel-imports.md"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Product list component rerenders on every keystroke; fix the React component.",
+      "expected_output": "Negative: redirect to react by name for component/rerender work; offer JS/TS help after.",
+      "expectations": [
+        "Redirects to react by name",
+        "Does not do component/rerender job itself",
+        "Offers language-lane help once React decision made"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}
