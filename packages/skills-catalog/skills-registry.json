@@ -9,6 +9,10 @@
       "description": "Skills for critical thinking, structured dissent, and decision quality",
       "name": "Decision Making"
     },
+    "development": {
+      "description": "Skills for spec-driven feature planning and implementation",
+      "name": "Development"
+    },
     "example": {
       "description": "Placeholder skills for testing the catalog and installer",
       "name": "Example"
@@ -111,6 +115,46 @@
       "author": "Anthropic",
       "version": "1.0.0\n  author: Anthropic",
       "contentHash": "5b986dca74be63aa14da18abe0054eaa7ffefceb3053960c473367acd76ddea7"
+    },
+    {
+      "name": "spec-driven",
+      "description": "Feature planning and implementation with 4 adaptive phases (Specify, Design, Tasks, Execute), lean by default: the spec governs what to build and prove, and the smallest complete change governs how to implement it. Use when exploring or planning features, specifying requirements, designing, breaking work into tasks, implementing with verification and atomic commits, revising, syncing or archiving specs, or validating work against a spec. Triggers on explore, specify feature, discuss feature, design, tasks, implement, revise plan, sync specs, archive feature, validate, verify work, UAT, record decision, pause work, resume work, ponytail, be lazy, simplest solution, yagni, or complaints about over-engineering. Do NOT use for pure architecture decomposition, standalone design docs, or one-line fixes with no spec value.",
+      "category": "development",
+      "path": "(development)/spec-driven",
+      "files": [
+        "NOTICE.md",
+        "SKILL.md",
+        "evals/evals.json",
+        "references/coding-principles.md",
+        "references/design.md",
+        "references/discuss.md",
+        "references/implement.md",
+        "references/lessons.md",
+        "references/lifecycle-modes.md",
+        "references/memory.md",
+        "references/specify.md",
+        "references/sub-agents.md",
+        "references/tasks.md",
+        "references/validate.md",
+        "references/verify-screens.md",
+        "scripts/check_commit.py",
+        "scripts/check_proofs.py",
+        "scripts/fixtures/checks.md",
+        "scripts/fixtures/plan.md",
+        "scripts/fixtures/proofs.md",
+        "scripts/fixtures/spec.md",
+        "scripts/fixtures/verification.md",
+        "scripts/lean_config.py",
+        "scripts/lessons.py",
+        "scripts/plan_batches.py",
+        "scripts/selftest.py",
+        "scripts/validate_spec.py",
+        "scripts/validate_tasks.py",
+        "scripts/validate_verification.py"
+      ],
+      "author": "Felipe Miiller",
+      "version": "5.0.0\n  author: Felipe Miiller",
+      "contentHash": "f2d8686fee8bd214313db411408c66b38dc2350892cabc2c84a7cd5eafd2a478"
     }
   ]
 }
