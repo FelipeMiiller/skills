@@ -1,25 +1,13 @@
 {
   "version": "1.0.0",
   "categories": {
-    "architecture": {
-      "description": "Skills for recording architectural decisions and domain language",
-      "name": "Architecture"
-    },
-    "decision-making": {
-      "description": "Skills for critical thinking, structured dissent, and decision quality",
-      "name": "Decision Making"
-    },
-    "development": {
-      "description": "Skills for spec-driven feature planning and implementation",
-      "name": "Development"
-    },
     "example": {
       "description": "Placeholder skills for testing the catalog and installer",
       "name": "Example"
     },
-    "quality": {
-      "description": "Skills for independent QA auditing, integration/E2E testing, and final delivery verification",
-      "name": "Quality"
+    "kit": {
+      "description": "The coordinated delivery kit: coordinator-workflow with its dependencies spec-driven, create-adr, grilling, qa-auditor-core, and living-docs",
+      "name": "Kit"
     },
     "tools": {
       "description": "Skills that act as tools for building and maintaining other skills",
@@ -32,10 +20,26 @@
   },
   "skills": [
     {
+      "name": "coordinator-workflow",
+      "description": "Orchestrate multi-step work as Coordinator with minimalist caveman communication by default, deep grilling only when requirements need it, and strict Define, Execute, Validate separation. Use when the user wants work coordinated or delegated to agents, says \"coordinate this\", \"delegate this task\", \"who should do this\", \"orchestrate the agents\", or asks for a delegation brief, independent validation, or a black-box critic. Do NOT use for doing a single settled task yourself without delegation, for writing a spec or ADR (use spec-driven or create-adr), or for terse chat style alone with no coordination.",
+      "category": "kit",
+      "path": "(kit)/coordinator-workflow",
+      "files": [
+        "SKILL.md",
+        "evals/evals.json",
+        "references/brief-templates.md",
+        "references/delegation-contract.md",
+        "references/validation.md"
+      ],
+      "author": "Felipe Miiller",
+      "version": "2.0.0\n  author: Felipe Miiller",
+      "contentHash": "4820b53ba3d4cd82406d6ac32460d131f39db9a909b640f32c76ca6831f2e6db"
+    },
+    {
       "name": "create-adr",
       "description": "Records significant architectural decisions as Architecture Decision Records (ADRs) and maintains the project's domain glossary alongside them. Use when the user says \"write an ADR\", \"document this decision\", \"record why we chose X\", \"add an architecture decision record\", or wants project terminology pinned down in a glossary. Do NOT use when the decision has not been made yet (use grilling to stress-test it first), for implementation planning, or for general documentation.",
-      "category": "architecture",
-      "path": "(architecture)/create-adr",
+      "category": "kit",
+      "path": "(kit)/create-adr",
       "files": [
         "NOTICE.md",
         "SKILL.md",
@@ -61,8 +65,8 @@
     {
       "name": "grilling",
       "description": "Relentless interview that stress-tests a plan, decision, or idea in structured question rounds until nothing is left silently assumed. Use when the user says \"grill me\", \"grill this plan\", \"stress-test this idea\", \"interview me about this\", or wants their thinking challenged before committing. Do NOT use for recording a decision already made (use create-adr), for writing documentation, or for implementation work once the design is settled.",
-      "category": "decision-making",
-      "path": "(decision-making)/grilling",
+      "category": "kit",
+      "path": "(kit)/grilling",
       "files": [
         "NOTICE.md",
         "SKILL.md"
@@ -72,10 +76,25 @@
       "contentHash": "9fc2add88f30f2ce2cd36d09f9f89b1ea6600855260f0ed2b9453629af3cc464"
     },
     {
+      "name": "living-docs",
+      "description": "Consolidate finished ADRs and specs into living documentation — a fractal tree of README.md files, modular docs, and Mermaid diagrams that describe the code as delivered. Use when a feature, module, or task set is done and the user says \"update the docs\", \"consolidate the documentation\", \"living docs\", or asks to turn completed specs/ADRs into permanent documentation. Do NOT use for writing a spec or ADR (use spec-driven or create-adr), for planning work not yet delivered, or for deleting specs/ADRs without explicit user confirmation.",
+      "category": "kit",
+      "path": "(kit)/living-docs",
+      "files": [
+        "SKILL.md",
+        "evals/evals.json",
+        "references/fractal-readme-templates.md",
+        "scripts/lint-docs.py"
+      ],
+      "author": "Felipe Miiller",
+      "version": "1.0.0\n  author: Felipe Miiller",
+      "contentHash": "d7af2a067c154bdc5f7911aaf65900b49c98ec7e2a0e34f328634d678d8c372c"
+    },
+    {
       "name": "qa-auditor-core",
       "description": "Independent senior QA and business auditor, stack-agnostic, integration and end-to-end first. Use when the user says audit this module, test this flow, write integration or E2E tests, check business rules, hunt security or concurrency holes (IDOR, multi-tenant leakage, race conditions, at-least-once idempotency, poison pills, double submit), detect documentation drift, review code written by another agent or developer, or close out a delivery: final audit, verify against the spec, is this ready to ship, re-run the gates and proofs after spec-driven Execute. Do NOT use for planning or implementing features (use spec-driven), recording a decision (use create-adr), deciding what to build (use grilling), or generating or updating project documentation.",
-      "category": "quality",
-      "path": "(quality)/qa-auditor-core",
+      "category": "kit",
+      "path": "(kit)/qa-auditor-core",
       "files": [
         "NOTICE.md",
         "SKILL.md",
@@ -119,8 +138,8 @@
     {
       "name": "spec-driven",
       "description": "Feature planning and implementation with 4 adaptive phases (Specify, Design, Tasks, Execute), lean by default: the spec governs what to build and prove, and the smallest complete change governs how to implement it. Use when exploring or planning features, specifying requirements, designing, breaking work into tasks, implementing with verification and atomic commits, revising, syncing or archiving specs, or validating work against a spec. Triggers on explore, specify feature, discuss feature, design, tasks, implement, revise plan, sync specs, archive feature, validate, verify work, UAT, record decision, pause work, resume work, ponytail, be lazy, simplest solution, yagni, or complaints about over-engineering. Do NOT use for pure architecture decomposition, standalone design docs, or one-line fixes with no spec value.",
-      "category": "development",
-      "path": "(development)/spec-driven",
+      "category": "kit",
+      "path": "(kit)/spec-driven",
       "files": [
         "NOTICE.md",
         "SKILL.md",
