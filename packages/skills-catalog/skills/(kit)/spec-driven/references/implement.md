@@ -294,8 +294,8 @@ When the last task of the feature is committed, the orchestrator - never a batch
 **After the LAST task:** walk the screens and save the pictures (step 9), then close the feature (step 10): `check_proofs.py`, the Verifier beside the screens sub-agent, one pass of fixes, the script again, and `validate_verification.py` exiting 0.
 
 **Post-Verification Documentation Trigger (step 11, mandatory once `validate_verification.py` exits 0):**
-1. Search available skills (or the marketplace if none is installed) for a documentation creation/update skill matching the change (e.g., API docs/OpenAPI, ADR, README/changelog, or living specs).
-2. Load that skill and create or update the project documentation (`.specs/specs/`, `README.md`, `docs/`, API contracts) to match the verified implementation.
+1. Hand off to the `living-docs` skill by name (kit neighbor; only if it is not installed, search available skills/marketplace or ask the user).
+2. `living-docs` consolidates the finished spec/ADRs into the living documentation (README tree, `docs/`, API contracts) matching the verified implementation, with an absorption ledger; sync `.specs/specs/` in the same pass.
 3. Only after documentation is updated (or confirmed not applicable) declare the feature done or archive it.
 
 ---

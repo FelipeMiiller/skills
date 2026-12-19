@@ -2,7 +2,7 @@
 name: create-adr
 description: Records significant architectural decisions as Architecture Decision Records (ADRs) and maintains the project's domain glossary alongside them. Use when the user says "write an ADR", "document this decision", "record why we chose X", "add an architecture decision record", or wants project terminology pinned down in a glossary. Do NOT use when the decision has not been made yet (use grilling to stress-test it first), for implementation planning, or for general documentation.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   author: Felipe Miiller
 ---
 
@@ -110,6 +110,15 @@ one. File names are `NNNN-kebab-case-decision-title.md`.
    both documents: `Supersedes` here, and update only the status line
    of the old ADR to `Superseded by ADR-NNNN` with a link. Link related
    ADRs, tickets, and documents.
+7. **Hand off to `living-docs` at delivery closeout.** An ADR is an
+   ephemeral execution artifact: when the delivery it guided is done,
+   the `living-docs` skill (kit neighbor, called by name) folds its
+   rationale into the living docs' Decisions and Trade-offs — with zero
+   ADR citations there — and its absorption ledger decides whether the
+   ADR is fully absorbed. Never delete the ADR yourself; removal waits
+   for the ledger plus explicit user confirmation. Conversely, when
+   `living-docs` reports code contradicting an accepted ADR, it comes
+   back here for a superseding ADR.
 
 ## ADR quality bar
 

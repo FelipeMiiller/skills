@@ -18,6 +18,30 @@
       "prompt": "The orders module has a new allocation submodule with a complex state machine. How should the parent README and child files be organized?",
       "expected_output": "Keeps the parent README to 1-2 sentences + relative link to the allocation submodule (no internal 'how'), extracts the state machine into a stateDiagram-v2 and focused diagrams in a complementary file.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "We refactored the orders module last week. Are the docs still true?",
+      "expected_output": "Stale-audit mode scoped to the refactor git diff: claim-by-claim code x doc findings with evidence and severity, report only, no doc rewritten until user approves fixes; approved fixes bump last_verified and re-run linter.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Consolidate this finished spec into living docs, but its open question about refunds was never answered.",
+      "expected_output": "Absorption ledger per item; open question marked not absorbed, artifact declared partially absorbed and kept (not a removal candidate), remaining items named.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Docs are consolidated. Go ahead and clean up the old ADRs and specs.",
+      "expected_output": "Refuses automatic deletion: lists only fully absorbed artifacts (complete ledger) and waits for explicit confirmation naming the files before deleting anything.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Write a spec for the new checkout flow and record the decision to use Postgres.",
+      "expected_output": "Does not trigger living-docs consolidation: routes spec writing to spec-driven and the decision record to create-adr; nothing is consolidated because nothing is delivered yet.",
+      "files": []
     }
   ]
 }

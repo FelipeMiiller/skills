@@ -3,7 +3,7 @@ name: spec-driven
 description: "Feature planning and implementation with 4 adaptive phases (Specify, Design, Tasks, Execute), lean by default: the spec governs what to build and prove, and the smallest complete change governs how to implement it. Use when exploring or planning features, specifying requirements, designing, breaking work into tasks, implementing with verification and atomic commits, revising, syncing or archiving specs, or validating work against a spec. Triggers on explore, specify feature, discuss feature, design, tasks, implement, revise plan, sync specs, archive feature, validate, verify work, UAT, record decision, pause work, resume work, ponytail, be lazy, simplest solution, yagni, or complaints about over-engineering. Do NOT use for pure architecture decomposition, standalone design docs, or one-line fixes with no spec value."
 license: CC-BY-4.0
 metadata:
-  version: 5.0.0
+  version: 5.0.1
   author: Felipe Miiller
 ---
 
@@ -56,7 +56,7 @@ Levels change how hard scope and implementation are challenged. They never chang
 6. **Where rules run.** Every rule that changes what a user sees - including filtering, searching, sorting and counting - runs in a layer the repo's tests reach.
 7. **Blast radius:** approving a spec or tasks authorizes local implementation and local commits only. `git push`, force-push, deploy, production DB changes, and other remote or destructive operations need an explicit go-ahead for that action.
 8. **Smallest complete change, never cut the proof.** Implement each task with the least new code that fully satisfies it (ladder in [design.md](references/design.md) and [implement.md](references/implement.md)). Never cut validation at trust boundaries, error handling that prevents data loss, security, accessibility, tests, or anything the approved spec asks for. A deliberate shortcut with a known limit gets a code comment: `shortcut: <the limit>, <when to upgrade>`. End each task report with one or two lines: what was skipped or not checked, and any risk the user must know.
-9. **Documentation after verification (mandatory):** once `validate_verification.py <feature>` exits `0` (spec completely tested and valid), **always trigger documentation creation/update** before closing: search for an installed documentation skill (e.g., `decision-and-adr`, `swagger-complete`, or a project docs/README skill — or search the marketplace / ask the user if none fits) and update living specs (`.specs/specs/`), `README.md`, API contracts, or `docs/` to reflect the verified behavior. See [lifecycle-modes.md](references/lifecycle-modes.md#5-post-verification-documentation-trigger).
+9. **Documentation after verification (mandatory):** once `validate_verification.py <feature>` exits `0` (spec completely tested and valid), **always hand off to the `living-docs` skill by name** before closing: it consolidates the finished spec/ADRs into the living README tree (real delivered behavior, Decisions and Trade-offs, absorption ledger, zero spec/ADR references in living docs) and lists fully absorbed artifacts for removal only with explicit user confirmation. Sync living specs (`.specs/specs/`) as part of that pass. Only if `living-docs` is not installed, fall back to searching for a documentation skill or asking the user. See [lifecycle-modes.md](references/lifecycle-modes.md#5-post-verification-documentation-trigger).
 
 **Deterministic gates run before human review - not from memory.** A non-zero exit means STOP and fix:
 
@@ -70,7 +70,7 @@ Levels change how hard scope and implementation are challenged. They never chang
 | Before each commit | `check_commit.py --message "<msg>"` - it also prints what follows the last task |
 | After the last task, and after the fix | `check_proofs.py <feature>` - writes `proofs.md` |
 | Before declaring the feature done | `validate_verification.py <feature>` - proofs green at `HEAD`, clean tree, a `## Checks` row judging each check, findings closed, pictures judged in round 1 or 2, walk logged, both approvals written |
-| After `validate_verification.py` exits 0 | Trigger documentation creation/update: load a documentation skill (or search/ask for one) and update living specs / `README.md` / `docs/` |
+| After `validate_verification.py` exits 0 | Hand off to `living-docs` by name: consolidate into the living README tree, sync living specs, absorption ledger before closing |
 | After editing a script or a template | `selftest.py` |
 
 Skip a script only when no code-execution tool is available; then perform the same checks by reading the artifact.

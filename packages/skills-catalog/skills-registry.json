@@ -47,8 +47,8 @@
         "references/glossary-format.md"
       ],
       "author": "Felipe Miiller",
-      "version": "1.0.0\n  author: Felipe Miiller",
-      "contentHash": "f3eb52bc4d9e4e04d87d01b13c09578566e9b5a98625aa08b7711f022cfa0a3f"
+      "version": "1.0.1\n  author: Felipe Miiller",
+      "contentHash": "ed654374dc57a3d4724500eed904c4c155f4d0bff50bfcdae2697d7d48459498"
     },
     {
       "name": "example",
@@ -77,18 +77,19 @@
     },
     {
       "name": "living-docs",
-      "description": "Consolidate finished ADRs and specs into living documentation — a fractal tree of README.md files, modular docs, and Mermaid diagrams that describe the code as delivered. Use when a feature, module, or task set is done and the user says \"update the docs\", \"consolidate the documentation\", \"living docs\", or asks to turn completed specs/ADRs into permanent documentation. Do NOT use for writing a spec or ADR (use spec-driven or create-adr), for planning work not yet delivered, or for deleting specs/ADRs without explicit user confirmation.",
+      "description": "Consolidate finished ADRs and specs into living documentation — a fractal tree of README.md files, modular docs, and Mermaid diagrams that describe the code as delivered — and audit existing docs for staleness against the code. Use when a feature, module, or task set is done and the user says \"update the docs\", \"consolidate the documentation\", \"living docs\", \"are the docs stale\", \"audit the documentation\", or asks to turn completed specs/ADRs into permanent documentation. Do NOT use for writing a spec or ADR (use spec-driven or create-adr), for planning work not yet delivered, or for deleting specs/ADRs without explicit user confirmation.",
       "category": "kit",
       "path": "(kit)/living-docs",
       "files": [
         "SKILL.md",
         "evals/evals.json",
         "references/fractal-readme-templates.md",
-        "scripts/lint-docs.py"
+        "scripts/lint-docs.py",
+        "scripts/test_lint_docs.py"
       ],
       "author": "Felipe Miiller",
-      "version": "1.0.0\n  author: Felipe Miiller",
-      "contentHash": "d7af2a067c154bdc5f7911aaf65900b49c98ec7e2a0e34f328634d678d8c372c"
+      "version": "1.1.0\n  author: Felipe Miiller",
+      "contentHash": "0466def8129b63e46330524e939139f09a7497542c06cae7aadf7c734087788c"
     },
     {
       "name": "qa-auditor-core",
@@ -172,8 +173,8 @@
         "scripts/validate_verification.py"
       ],
       "author": "Felipe Miiller",
-      "version": "5.0.0\n  author: Felipe Miiller",
-      "contentHash": "f2d8686fee8bd214313db411408c66b38dc2350892cabc2c84a7cd5eafd2a478"
+      "version": "5.0.1\n  author: Felipe Miiller",
+      "contentHash": "9b61baaf0df10c2b76c462f8eda8b1134b63261d6a390e651fab2cedfff8f50c"
     }
   ]
 }

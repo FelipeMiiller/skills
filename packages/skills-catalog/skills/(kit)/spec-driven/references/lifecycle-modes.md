@@ -60,8 +60,8 @@ Retire finished features out of `.specs/features/` once verified, keeping active
 
 When `validate_verification.py <feature>` exits `0` (all tests pass, proofs are green, and the Verifier report is `PASS`), **documentation is mandatory before closing or archiving**:
 
-1. **Discover documentation skills**: Check installed skills (and the marketplace if needed) for a documentation creation or update skill suited to the feature (e.g., API/Swagger docs, ADRs, component/module docs, or general documentation).
+1. **Hand off to `living-docs` by name**: it is the kit's documentation skill — do not go shopping for a generic docs skill or the marketplace while it is installed. Only if `living-docs` is absent, search installed skills/marketplace or ask the user.
 2. **Apply & sync**:
-   - Load the matching documentation skill and create/update the relevant docs (`README.md`, `docs/`, API contracts, or ADRs).
+   - `living-docs` consolidates the finished spec/ADRs into the living README tree (`README.md`, `docs/`, API contracts), preserving Decisions and Trade-offs with zero spec/ADR references, and produces the absorption ledger; fully absorbed artifacts are removal candidates only with explicit user confirmation.
    - If using living specs (`.specs/specs/`), sync the feature's spec deltas into `.specs/specs/<capability>/spec.md`.
 3. **Verify alignment**: Ensure documented endpoints, behaviors, and examples match the verified `HEAD` before closing the feature.
