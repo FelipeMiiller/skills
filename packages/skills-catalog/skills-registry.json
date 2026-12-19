@@ -1,12 +1,8 @@
 {
   "version": "1.0.0",
   "categories": {
-    "example": {
-      "description": "Placeholder skills for testing the catalog and installer",
-      "name": "Example"
-    },
     "kit": {
-      "description": "The coordinated delivery kit: coordinator-workflow with its dependencies spec-driven, create-adr, grilling, qa-auditor-core, and living-docs",
+      "description": "The coordinated delivery kit: coordinator-workflow and its dependencies spec-driven, create-adr, grilling, qa-auditor-core, qa-frontend-playwright, shortcut-debt, living-docs, and agent-workspace-manager",
       "name": "Kit"
     },
     "tools": {
@@ -19,6 +15,22 @@
     }
   },
   "skills": [
+    {
+      "name": "agent-workspace-manager",
+      "description": "Create, sync, migrate, and audit a repository's agent workspace — `.agents/` (or `.agent/`), the `agentes.yaml` manifest, `rules/`, `roles/`, the installed skills catalog, and lean `AGENTS.md` boundaries — keeping disk, manifest, and boundaries in agreement. Use when starting a project, after adding/removing/updating skills, rules, roles, or submodules, when migrating an existing agent setup or monorepo, or when deciding where local `AGENTS.md` files belong without bloating context. Do NOT use for writing domain documentation (use living-docs), orchestrating a delivery (use coordinator-workflow), or authoring a single skill's content (use skill-creator).",
+      "category": "kit",
+      "path": "(kit)/agent-workspace-manager",
+      "files": [
+        "SKILL.md",
+        "evals/evals.json",
+        "references/agentes-yaml-template.md",
+        "scripts/sync-check.py",
+        "scripts/test_sync_check.py"
+      ],
+      "author": "Felipe Miiller",
+      "version": "1.0.0\n  author: Felipe Miiller",
+      "contentHash": "bfe4069bedc21a42cf6117b3e4792d10be9bb78a55d44244f454770c27372093"
+    },
     {
       "name": "coordinator-workflow",
       "description": "Orchestrate multi-step work as Coordinator with minimalist caveman communication by default, deep grilling only when requirements need it, and strict Define, Execute, Validate separation. Use when the user wants work coordinated or delegated to agents, says \"coordinate this\", \"delegate this task\", \"who should do this\", \"orchestrate the agents\", or asks for a delegation brief, independent validation, or a black-box critic. Do NOT use for doing a single settled task yourself without delegation, for writing a spec or ADR (use spec-driven or create-adr), or for terse chat style alone with no coordination.",
@@ -33,7 +45,7 @@
       ],
       "author": "Felipe Miiller",
       "version": "2.0.0\n  author: Felipe Miiller",
-      "contentHash": "4820b53ba3d4cd82406d6ac32460d131f39db9a909b640f32c76ca6831f2e6db"
+      "contentHash": "45f0b67b3dd022dabd548be4fd1c7a0a6a4d7a4b11cb7872b00f375e7aa6bd1a"
     },
     {
       "name": "create-adr",
@@ -43,37 +55,29 @@
       "files": [
         "NOTICE.md",
         "SKILL.md",
+        "evals/evals.json",
         "references/adr-format.md",
-        "references/glossary-format.md"
+        "references/glossary-format.md",
+        "scripts/lint-adr.py",
+        "scripts/test_lint_adr.py"
       ],
       "author": "Felipe Miiller",
       "version": "1.0.1\n  author: Felipe Miiller",
-      "contentHash": "ed654374dc57a3d4724500eed904c4c155f4d0bff50bfcdae2697d7d48459498"
-    },
-    {
-      "name": "example",
-      "description": "Sample skill by Felipe Miiller. Use when testing the catalog and installer. Do NOT use for real work — delete it and add your own skills here.",
-      "category": "example",
-      "path": "(example)/example",
-      "files": [
-        "SKILL.md"
-      ],
-      "author": "Felipe Miiller",
-      "version": "0.1.0\n  author: Felipe Miiller",
-      "contentHash": "dce3b0ca9d55a2a6095f39ec4c6b10364bcc32924c8ff2a9366136d17935789e"
+      "contentHash": "6cc2e5e107dedc999cb8f64871bf892fd9eb1aed4d9ef81512e7d6c68003a85b"
     },
     {
       "name": "grilling",
-      "description": "Relentless interview that stress-tests a plan, decision, or idea in structured question rounds until nothing is left silently assumed. Use when the user says \"grill me\", \"grill this plan\", \"stress-test this idea\", \"interview me about this\", or wants their thinking challenged before committing. Do NOT use for recording a decision already made (use create-adr), for writing documentation, or for implementation work once the design is settled.",
+      "description": "Relentless interview that stress-tests a plan, decision, or idea in structured question rounds until nothing is left silently assumed. Use when the user says \"grill me\", \"grill this plan\", \"stress-test this idea\", \"interview me about this\", or wants their thinking challenged before committing. Do NOT use for recording a decision already made (use create-adr), for writing documentation, or for a settled design or implementation work (use spec-driven).",
       "category": "kit",
       "path": "(kit)/grilling",
       "files": [
         "NOTICE.md",
-        "SKILL.md"
+        "SKILL.md",
+        "evals/evals.json"
       ],
       "author": "Felipe Miiller",
       "version": "1.0.0\n  author: Felipe Miiller",
-      "contentHash": "9fc2add88f30f2ce2cd36d09f9f89b1ea6600855260f0ed2b9453629af3cc464"
+      "contentHash": "51c245789efaed2478be23a54fb336d743b13e7c6136d6db27b2ed5999b08922"
     },
     {
       "name": "living-docs",
@@ -89,7 +93,7 @@
       ],
       "author": "Felipe Miiller",
       "version": "1.1.0\n  author: Felipe Miiller",
-      "contentHash": "0466def8129b63e46330524e939139f09a7497542c06cae7aadf7c734087788c"
+      "contentHash": "00215ab024529f792dfc094ec3453ce808692af0fe7543cdaf8adaac5ef387a5"
     },
     {
       "name": "qa-auditor-core",
@@ -105,7 +109,7 @@
       ],
       "author": "Felipe Miiller",
       "version": "2.0.0\n  author: Felipe Miiller",
-      "contentHash": "b44d471d08b7538044bd2981382a39844887bb47d456cf7fe4c784420981fc18"
+      "contentHash": "04b355b18eb5f30fe9cbd07617d7d43db7f95a1e964a000336eeccdb0db354de"
     },
     {
       "name": "qa-frontend-playwright",
@@ -117,11 +121,13 @@
         "evals/evals.json",
         "references/global-setup-seed.md",
         "references/playwright-surface.md",
-        "references/react-nextjs.md"
+        "references/react-nextjs.md",
+        "scripts/lint-specs.py",
+        "scripts/test_lint_specs.py"
       ],
       "author": "Felipe Miiller",
       "version": "1.1.0\n  author: Felipe Miiller",
-      "contentHash": "a5d1f7efedc7a866aad9d6999d8cd5c55e9bc8069eab6591eae102e1665b1446"
+      "contentHash": "4e68e7caf76aa50aa2421ee3f1a23e4f01882b2d983405aec41a9e61186deeb7"
     },
     {
       "name": "shortcut-debt",
@@ -131,11 +137,13 @@
       "files": [
         "NOTICE.md",
         "SKILL.md",
-        "evals/evals.json"
+        "evals/evals.json",
+        "scripts/lint-shortcuts.py",
+        "scripts/test_lint_shortcuts.py"
       ],
       "author": "Felipe Miiller",
       "version": "1.0.0\n  author: Felipe Miiller",
-      "contentHash": "d20f4c490cf9b5c60470e8f982353387be687b72def4798c2ac8a527e01895b3"
+      "contentHash": "65b21ece0ead89fc5567bff4fd3d845edbb1aebb57713c93629ff6f4182f724e"
     },
     {
       "name": "skill-creator",
@@ -168,7 +176,7 @@
     },
     {
       "name": "spec-driven",
-      "description": "Feature planning and implementation with 4 adaptive phases (Specify, Design, Tasks, Execute), lean by default: the spec governs what to build and prove, and the smallest complete change governs how to implement it. Use when exploring or planning features, specifying requirements, designing, breaking work into tasks, implementing with verification and atomic commits, revising, syncing or archiving specs, or validating work against a spec. Triggers on explore, specify feature, discuss feature, design, tasks, implement, revise plan, sync specs, archive feature, validate, verify work, UAT, record decision, pause work, resume work, ponytail, be lazy, simplest solution, yagni, or complaints about over-engineering. Do NOT use for pure architecture decomposition, standalone design docs, or one-line fixes with no spec value.",
+      "description": "Feature specification to implementation in 4 adaptive phases (Specify, Design, Tasks, Execute), lean by default: spec governs what to build and prove, smallest complete change governs how. Use when specifying requirements for a feature, designing it, breaking it into tasks, implementing it with verification, or revising/syncing/archiving its spec. Do NOT use for orchestrating agents or delegating work (use coordinator-workflow), recording an architecture decision (use create-adr), auditing or verifying finished work (use qa-auditor-core), interviewing to stress-test an unmade decision (use grilling), pure architecture decomposition, or one-line fixes with no spec value.",
       "category": "kit",
       "path": "(kit)/spec-driven",
       "files": [
@@ -204,7 +212,7 @@
       ],
       "author": "Felipe Miiller",
       "version": "5.0.1\n  author: Felipe Miiller",
-      "contentHash": "9b61baaf0df10c2b76c462f8eda8b1134b63261d6a390e651fab2cedfff8f50c"
+      "contentHash": "4b2d963c0a2a1d219c83dded771a706aa912831ed78a7479bd455d5a9c4456ec"
     }
   ]
 }
