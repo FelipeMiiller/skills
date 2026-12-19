@@ -1,6 +1,10 @@
 {
   "version": "1.0.0",
   "categories": {
+    "architecture": {
+      "description": "Skills for recording architectural decisions and domain language",
+      "name": "Architecture"
+    },
     "decision-making": {
       "description": "Skills for critical thinking, structured dissent, and decision quality",
       "name": "Decision Making"
@@ -20,6 +24,21 @@
   },
   "skills": [
     {
+      "name": "create-adr",
+      "description": "Records significant architectural decisions as Architecture Decision Records (ADRs) and maintains the project's domain glossary alongside them. Use when the user says \"write an ADR\", \"document this decision\", \"record why we chose X\", \"add an architecture decision record\", or wants project terminology pinned down in a glossary. Do NOT use when the decision has not been made yet (use grilling to stress-test it first), for implementation planning, or for general documentation.",
+      "category": "architecture",
+      "path": "(architecture)/create-adr",
+      "files": [
+        "NOTICE.md",
+        "SKILL.md",
+        "references/adr-format.md",
+        "references/glossary-format.md"
+      ],
+      "author": "Felipe Miiller",
+      "version": "1.0.0\n  author: Felipe Miiller",
+      "contentHash": "f3eb52bc4d9e4e04d87d01b13c09578566e9b5a98625aa08b7711f022cfa0a3f"
+    },
+    {
       "name": "example",
       "description": "Sample skill by Felipe Miiller. Use when testing the catalog and installer. Do NOT use for real work — delete it and add your own skills here.",
       "category": "example",
@@ -32,19 +51,17 @@
       "contentHash": "dce3b0ca9d55a2a6095f39ec4c6b10364bcc32924c8ff2a9366136d17935789e"
     },
     {
-      "name": "grill-with-docs",
-      "description": "Relentless interview that stress-tests a plan or design in question rounds while building the project's glossary and recording hard decisions as ADRs. Use when the user says \"grill me\", \"grill this plan\", \"stress-test this design\", \"interview me about this\", or wants a design sharpened and documented as it takes shape. Do NOT use for writing a standalone ADR about a decision already made, for general documentation, or for implementation work after the design is settled.",
+      "name": "grilling",
+      "description": "Relentless interview that stress-tests a plan, decision, or idea in structured question rounds until nothing is left silently assumed. Use when the user says \"grill me\", \"grill this plan\", \"stress-test this idea\", \"interview me about this\", or wants their thinking challenged before committing. Do NOT use for recording a decision already made (use create-adr), for writing documentation, or for implementation work once the design is settled.",
       "category": "decision-making",
-      "path": "(decision-making)/grill-with-docs",
+      "path": "(decision-making)/grilling",
       "files": [
         "NOTICE.md",
-        "SKILL.md",
-        "references/adr-format.md",
-        "references/glossary-format.md"
+        "SKILL.md"
       ],
       "author": "Felipe Miiller",
       "version": "1.0.0\n  author: Felipe Miiller",
-      "contentHash": "caa046e5c2c73ca71c45eea65978a5d8db4f7b82ef55f8646c2ef30086211df5"
+      "contentHash": "9fc2add88f30f2ce2cd36d09f9f89b1ea6600855260f0ed2b9453629af3cc464"
     },
     {
       "name": "skill-creator",
