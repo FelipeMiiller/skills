@@ -62,3 +62,4 @@ out
 .nx/polygraph
 .nx/self-healing
 .nx/migrate-runs
+__pycache__/
