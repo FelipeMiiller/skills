@@ -18,5 +18,9 @@
   "(backend)": {
     "description": "Backend skills: NestJS expertise, build/runtime pragmas, integration/E2E testing, and Swagger/OpenAPI documentation",
     "name": "Backend"
+  },
+  "(frontend)": {
+    "description": "Frontend skills: React client-side composition, hooks, performance, forms, and state",
+    "name": "Frontend"
   }
 }

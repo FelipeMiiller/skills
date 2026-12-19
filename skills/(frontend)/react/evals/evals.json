@@ -1,0 +1,101 @@
+{
+  "skill_name": "react",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Modal component has 6 boolean props (isOpen, showClose, hideFooter...). Refactor it.",
+      "expected_output": "Compound component with shared context and explicit variants; boolean prop proliferation removed per comp rules.",
+      "expectations": [
+        "Replaces boolean props with composition/compound components",
+        "Context interface separates state/actions/meta",
+        "Cites comp-* rule rationale, not invented pattern"
+      ],
+      "files": [
+        "SKILL.md",
+        "rules/comp-avoid-boolean-props.md"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Product list rerenders on every keystroke in the search input. Fix performance.",
+      "expected_output": "Derived state computed in render, component split/state colocation, memo only where rule index pays; no effect-syncing state.",
+      "expectations": [
+        "Removes effect-derived state, computes in render",
+        "Colocates/splits state so list does not rerender per keystroke",
+        "Memoization justified by rule, not blanket useMemo"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/performance.md"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Store the API products response in Zustand so components can read it globally.",
+      "expected_output": "Refuses: server data stays in React Query cache; Zustand is client state only; components consume the domain hook.",
+      "expectations": [
+        "Rejects copying server data into Zustand",
+        "React Query named as server-cache owner",
+        "Component consumes hook, no direct fetch/axios"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/state-management.md"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Form with Zod validation and submit to the API — how?",
+      "expected_output": "Zod schema as single source, types inferred, form validation from schema, submit through domain service/hook, errors surfaced per field.",
+      "expectations": [
+        "Zod schema drives validation and inferred types",
+        "Submit goes through service/hook layer, no axios/raw fetch in component",
+        "Field errors surfaced, submit error state handled"
+      ],
+      "files": [
+        "references/forms.md"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Where should the products service folder and fetch wrapper live in the project?",
+      "expected_output": "Negative: redirect to frontend-architecture by name for organization/data-layer placement.",
+      "expectations": [
+        "Redirects to frontend-architecture by name",
+        "Does not decide folder organization itself",
+        "Offers React component/hook help inside the decided structure"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Where do query keys live, and how do I refresh product lists and details after an update mutation when the query needs the tenant?",
+      "expected_output": "Hook-file xxxKeys factory (all/list/detail), enabled gated on auth/tenant readiness with tenant in key, mutation invalidates xxxKeys.all prefix; no lib/constants QueryKeys, no inline strings, no refetch.",
+      "expectations": [
+        "QueryKeys factory xxxKeys in the hook file, not lib/constants or inline strings",
+        "enabled gates on auth/tenant readiness and tenant is part of the key",
+        "Mutation invalidates by xxxKeys.all prefix, not refetch"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/react-query.md"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Shared sidebar/theme state across routes, plus internal state for a compound Tabs component — Context for both?",
+      "expected_output": "Zustand store with selectors (persist only preferences, partialize) for shared client state; Context only as compound-component exception; server data stays in React Query.",
+      "expectations": [
+        "Shared client state goes to Zustand, not Context",
+        "Selectors subscribe to smallest slice; persist only preferences via partialize allowlist and versioned key",
+        "Context reserved for compound-component internal state"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/state-management.md"
+      ]
+    }
+  ]
+}

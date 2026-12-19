@@ -20,6 +20,10 @@
     "backend": {
       "description": "Backend skills: NestJS expertise, build/runtime pragmas, integration/E2E testing, and Swagger/OpenAPI documentation",
       "name": "Backend"
+    },
+    "frontend": {
+      "description": "Frontend skills: React client-side composition, hooks, performance, forms, and state",
+      "name": "Frontend"
     }
   },
   "skills": [
@@ -40,6 +44,12 @@
       "category": "database",
       "description": "SQL and PostgreSQL expert: query writing, optimization, schema design, indexes, migrations, and read-only production diagnosis. Use when the user says \\\"slow query\\\", \\\"why is Postgres slow\\\", \\\"design this schema\\\", \\\"add an index\\\", \\\"write a migration\\\", \\\"EXPLAIN this\\\", asks about JSONB, RLS, queues with SKIP LOCKED, full-text search, pgvector/RAG, partitioning, or PgBouncer. Do NOT use for planning a feature end to end (use spec-driven), auditing a delivery (use qa-auditor-core), or frontend E2E tests (use qa-frontend-playwright).",
       "path": "skills/(database)/sql-expert"
+    },
+    {
+      "name": "react",
+      "category": "frontend",
+      "description": "React 19 framework rules — composition patterns, hooks discipline, rerender/performance/bundle rules, TanStack Query v5 usage, forms, state choices (Zustand client state vs React Query server cache), shadcn/ui, animations, error boundaries. Use when the user asks \"como faço esse componente React\", \"React performance\", \"esse hook está certo\", \"rerender demais\", or builds/reviews React components, hooks, or client state. Do NOT use for folder organization/data-layer architecture, server-only BFF code, SEO, or E2E tests (use qa-frontend-playwright).",
+      "path": "skills/(frontend)/react"
     },
     {
       "name": "agent-workspace-manager",
