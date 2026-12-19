@@ -13,6 +13,10 @@
       "description": "Placeholder skills for testing the catalog and installer",
       "name": "Example"
     },
+    "quality": {
+      "description": "Skills for independent QA auditing, integration/E2E testing, and final delivery verification",
+      "name": "Quality"
+    },
     "tools": {
       "description": "Skills that act as tools for building and maintaining other skills",
       "name": "Tools"
@@ -62,6 +66,22 @@
       "author": "Felipe Miiller",
       "version": "1.0.0\n  author: Felipe Miiller",
       "contentHash": "9fc2add88f30f2ce2cd36d09f9f89b1ea6600855260f0ed2b9453629af3cc464"
+    },
+    {
+      "name": "qa-auditor-core",
+      "description": "Independent senior QA and business auditor, stack-agnostic, integration and end-to-end first. Use when the user says audit this module, test this flow, write integration or E2E tests, check business rules, hunt security or concurrency holes (IDOR, multi-tenant leakage, race conditions, at-least-once idempotency, poison pills, double submit), detect documentation drift, review code written by another agent or developer, or close out a delivery: final audit, verify against the spec, is this ready to ship, re-run the gates and proofs after spec-driven Execute. Do NOT use for planning or implementing features (use spec-driven), recording a decision (use create-adr), deciding what to build (use grilling), or generating or updating project documentation.",
+      "category": "quality",
+      "path": "(quality)/qa-auditor-core",
+      "files": [
+        "NOTICE.md",
+        "SKILL.md",
+        "evals/evals.json",
+        "references/audit-report-template.md",
+        "references/failure-hypotheses-matrix.md"
+      ],
+      "author": "Felipe Miiller",
+      "version": "2.0.0\n  author: Felipe Miiller",
+      "contentHash": "33a9597ed2ade5c871fa6543b1ce4dca16bc49d399b0ae976fbdd844bc78e25c"
     },
     {
       "name": "skill-creator",
