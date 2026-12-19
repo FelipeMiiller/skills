@@ -1,0 +1,41 @@
+{
+  "evals": [
+    {
+      "expected_output": "Test uses storageState auth (no manual login), role/label locators, no waitForTimeout, double-click with request count or disabled-button assertion, page.reload() persistence proof against the real API, and hydration/console error listener. No mocking of the integrated API.",
+      "files": [],
+      "id": 1,
+      "prompt": "Write a Playwright E2E test for the checkout flow in our Next.js app: the user confirms the order and we must prove a double click does not create two orders, and that the order is still there after reloading the page. The backend is real."
+    },
+    {
+      "expected_output": "Adds globalSetup in .mts that re-applies the essential system seed before the suite, keeps test data isolated per worker/test (serial only with a named shared constraint), trace/screenshot/video artifacts configured, and explains the truncation cause instead of mocking the API.",
+      "files": [],
+      "id": 2,
+      "prompt": "Our Playwright suite started failing with HTTP 500 on signup after the backend Jest tests ran. The frontend is Vite ESM and the API needs default IAM roles seeded. Fix the setup."
+    },
+    {
+      "expected_output": "Uses page.route() only to inject the 500 (real backend otherwise), asserts readable error banner/toast, spinner off, cart state coherent, and auth-guard block (403 or redirect without restricted-content flash) for the non-admin role.",
+      "files": [],
+      "id": 3,
+      "prompt": "Add an E2E test proving the admin screen shows a clear error and keeps the cart intact when the save API returns 500, and that a non-admin user is blocked from the route."
+    },
+    {
+      "id": 4,
+      "prompt": "Our Playwright suite runs with workers: 1 because tests share one tenant and step on each other's products. CI takes 40 minutes. Make it parallel safely and shard it in CI.",
+      "expected_output": "Ephemeral tenant/user per worker via worker-scoped fixtures, per-test API factory arrange with teardown, lock only around any truly shared resource, fullyParallel, CI sharding with blob reporter merged into one HTML report, and an IDOR proof that tenant B cannot access tenant A's record. No test depends on another test's data.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "The checkout E2E test fails about 3 times in 30 CI runs and passes on retry. A healing tool offered to loosen the total assertion so it stops failing. Fix the flakiness properly.",
+      "expected_output": "Refuses to weaken the assertion (healer guardrail), quarantines with owner and deadline since it exceeds 2 flakes in 30 CI runs, finds the root race, fixes with web-first assertions or expect.poll, retries CI-only, and proves stability with --repeat-each=10 (shuffled seed if order is suspected) before un-quarantining.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Add accessibility, visual and mobile coverage to the critical checkout flow of our PWA without making the suite flaky or slow.",
+      "expected_output": "Axe scan on the critical flow with zero serious/critical violations and justified exceptions only, keyboard-only completion with visible focus, ARIA snapshot on a key screen, selective toHaveScreenshot with masked dynamic regions, deliberate threshold and reviewed baseline updates, mobile device project with touch/viewport, browser matrix widened by suite maturity recorded in project context.",
+      "files": []
+    }
+  ],
+  "skill_name": "qa-frontend-playwright"
+}

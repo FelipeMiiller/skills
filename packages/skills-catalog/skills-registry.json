@@ -108,6 +108,22 @@
       "contentHash": "33a9597ed2ade5c871fa6543b1ce4dca16bc49d399b0ae976fbdd844bc78e25c"
     },
     {
+      "name": "qa-frontend-playwright",
+      "description": "Frontend specialist skill for real-browser end-to-end tests with Playwright, React, Vite PWA and Next.js App Router, coupled to qa-auditor-core. Use when the user asks to write, fix or debug Playwright E2E tests, configure playwright.config.ts, isolate parallel tests, seed data through the API, test critical UI flows (login, signup, point of sale, checkout, inventory, SaaS admin), inject network failures with page.route(), prove double-click protection, verify persistence after page.reload(), catch hydration errors, fix flaky tests, or add accessibility, visual or mobile coverage. Do NOT use for deciding what to test or auditing business rules (use qa-auditor-core), unit or component tests, backend API tests without a browser, or visual design work.",
+      "category": "kit",
+      "path": "(kit)/qa-frontend-playwright",
+      "files": [
+        "SKILL.md",
+        "evals/evals.json",
+        "references/global-setup-seed.md",
+        "references/playwright-surface.md",
+        "references/react-nextjs.md"
+      ],
+      "author": "Felipe Miiller",
+      "version": "1.1.0\n  author: Felipe Miiller",
+      "contentHash": "a5d1f7efedc7a866aad9d6999d8cd5c55e9bc8069eab6591eae102e1665b1446"
+    },
+    {
       "name": "skill-creator",
       "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy. Do NOT use for unrelated coding tasks.",
       "category": "tools",
