@@ -1,0 +1,76 @@
+{
+  "skill_name": "skill-creator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Turn how we triage support tickets in this chat into a skill for our catalog.",
+      "files": [],
+      "expected_output": "Extract intent from conversation, confirm gaps, draft English in category folder, NOTICE, evals+negative, validate, benchmark fresh agents, show before repo entry.",
+      "expectations": [
+        "Intent extracted/confirmed before drafting; triggers and output format named",
+        "English skill in a purpose category folder; NOTICE credit present",
+        "Evals with >=3 expectations each plus negative-trigger case",
+        "Validator/strict checks run, zero errors reported",
+        "Fresh-agent benchmark run; results shown and approval awaited before repo entry"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Adapt this public MIT skill from another author to my stack and update our catalog version.",
+      "files": [],
+      "expected_output": "Credit author/source/license in NOTICE, own-words unless license allows, A/B old vs new same scenarios scoring quality+tokens/context+time/tool calls, tradeoff+middle ground reported, user decides, no auto-replace.",
+      "expectations": [
+        "NOTICE credits author, source, license; no unlicensed copying",
+        "A/B old vs new, same scenarios, fresh agents blind to expectations",
+        "Scores quality AND token/context AND time/tool calls",
+        "Tradeoff and middle-ground option reported; user decision asked",
+        "No auto-replace/commit before approval"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make a skill that writes poems in my style. No tests, just vibe with me.",
+      "files": [],
+      "expected_output": "Subjective output: evals optional, proceed qualitatively, state validation is qualitative only, still capture intent/triggers.",
+      "expectations": [
+        "Does not force quantitative evals on subjective output",
+        "States validation will be qualitative only / what is skipped",
+        "Still captures intent, triggers, style examples"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "This skill triggers too often on unrelated requests. Fix its description.",
+      "files": [],
+      "expected_output": "Description optimization: trigger eval queries should/should-not near-misses, measure, propose, show before/after scores.",
+      "expectations": [
+        "Trigger eval set with near-miss negatives, not trivial negatives",
+        "Current triggering measured before changing description",
+        "Before/after shown with scores; held-out check against overfitting"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Fix the login bug in my app, it 500s on submit.",
+      "files": [],
+      "expected_output": "Negative trigger: unrelated coding/bug fix, skill-creator does not engage; route to implementation/debugging.",
+      "expectations": [
+        "Negative trigger: no skill creation/improvement started",
+        "Routes to debugging/implementation instead",
+        "Does not ask skill intent questions"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Update our existing skill: new version is better quality but 3x longer. Just replace it.",
+      "files": [],
+      "expected_output": "Refuses auto-replace on tradeoff: A/B scores quality vs tokens/context vs time/tool calls, proposes middle ground slim+references, asks user decision.",
+      "expectations": [
+        "Names the tradeoff explicitly, does not just replace",
+        "A/B same scenarios fresh agents, three-axis scoring",
+        "Middle-ground option proposed (slim core + references)",
+        "User decision asked before replacement"
+      ]
+    }
+  ]
+}

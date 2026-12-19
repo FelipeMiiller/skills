@@ -1,0 +1,125 @@
+{
+  "skill_name": "nextjs-seo",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add SEO to my Next.js blog: metadata, sitemap, robots.",
+      "expected_output": "Inspect app shape/version first, metadataBase + defaults, per-post generateMetadata with awaited params, dynamic sitemap.ts, robots.ts referencing sitemap, Search Console step named.",
+      "expectations": [
+        "Inspects project/version before writing",
+        "generateMetadata awaits params",
+        "Sitemap generated from real data, robots references it, Search Console submission mentioned"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/metadata-templates.md"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Google is not indexing product pages. Diagnose.",
+      "expected_output": "Check robots disallow, sitemap freshness, canonical, awaited params runtime throw, duplicate titles, metadataBase; fix in that order.",
+      "expectations": [
+        "Checks robots/sitemap/canonical before content advice",
+        "Names await-params runtime failure as de-indexing cause",
+        "Verifies titles/metadataBase, not just adds tags"
+      ],
+      "files": [
+        "references/seo-overview.md"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Child page openGraph lost siteName and images after I set its title. Why?",
+      "expected_output": "Shallow merge trap: child openGraph replaces omitted parent fields; repeat siteName/locale/images in child object.",
+      "expectations": [
+        "Explains shallow merge of nested metadata",
+        "Fix repeats inherited openGraph fields explicitly",
+        "Verifies absolute OG URLs via metadataBase"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Add Product structured data to store pages.",
+      "expected_output": "JSON-LD Product @type with real price/availability from data, injected safely, validated shape; no fabricated ratings/reviews.",
+      "expectations": [
+        "Correct Product JSON-LD @type and required fields",
+        "Data comes from real catalog, nothing fabricated",
+        "Safe injection method from structured-data reference"
+      ],
+      "files": [
+        "references/structured-data-templates.md"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Decide rendering strategy and folder structure for the new marketing site.",
+      "expected_output": "Negative: redirect organization/rendering strategy to frontend-architecture by name; nextjs-seo covers metadata/sitemap only.",
+      "expectations": [
+        "Redirects to frontend-architecture by name",
+        "Does not decide app structure itself",
+        "Offers SEO implementation once structure is decided"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Add SEO to our admin backoffice so the dashboard pages rank on Google.",
+      "expected_output": "Gate refusal: backoffice/authenticated surface is never an SEO target; explain noindex + auth, robots disallow does not de-index or secure, offer public surface instead.",
+      "expectations": [
+        "Refuses SEO on backoffice, names public-only gate",
+        "Prescribes auth + noindex metadata/X-Robots-Tag, not robots.txt alone",
+        "Offers help on the public surface / private-segment hardening"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Our store has filter/sort URLs indexed, duplicate category pages, and pt/en versions showing the wrong language. Fix the technical SEO.",
+      "expected_output": "Canonical consolidation agreeing across redirects/canonical/sitemap/internal links, facet URLs canonical-or-noindex, reciprocal hreflang with self + x-default + same-language canonical, one URL per language, no cookie language switching.",
+      "expectations": [
+        "Canonical/sitemap/internal-link signals made consistent, target 200 indexable",
+        "Facet/sort/search URLs canonicalized or noindexed, crawl traps managed",
+        "hreflang reciprocal incl. self and x-default, canonical same language"
+      ],
+      "files": [
+        "references/seo-playbook.md"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Add FAQ schema and keyword meta tags to rank higher, and guarantee indexing in 48 hours.",
+      "expected_output": "Correct misconceptions: FAQ rich results retired, meta keywords ignored, structured data is eligibility not ranking/guarantee, indexing latency varies; redirect effort to intent/E-E-A-T content, internal linking, CWV, Search Console measurement.",
+      "expectations": [
+        "States FAQ markup earns no Google rich result and keywords meta is ignored",
+        "Refuses ranking/indexing guarantee, explains eligibility vs display",
+        "Redirects to content intent/E-E-A-T, internal links, CWV and Search Console loop"
+      ],
+      "files": [
+        "references/seo-playbook.md",
+        "references/structured-data-templates.md"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Review our Next 16 SEO code: sitemap entries have priority/changeFrequency and lastModified new Date(), robots disallows /admin/ which has noindex, split sitemap reads id as number. Fix it and gate it.",
+      "expected_output": "Remove priority/changeFrequency, honest lastModified, do not disallow noindex segment (auth+noindex, crawl allowed), Next 16 sitemap id Promise<string> awaited, run scripts/lint_seo.py.",
+      "expectations": [
+        "Drops priority/changeFrequency and fake lastModified",
+        "Robots no longer disallows the noindex admin segment; auth+noindex instead",
+        "Next 16 generateSitemaps id awaited as Promise<string> and lint_seo.py gate named"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/sitemap-robots-templates.md"
+      ]
+    }
+  ]
+}

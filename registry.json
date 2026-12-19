@@ -22,7 +22,7 @@
       "name": "Backend"
     },
     "frontend": {
-      "description": "Frontend skills: React client-side composition, hooks, performance, forms, state, and Next.js BFF server modules",
+      "description": "Frontend skills: React client-side composition, hooks, performance, forms, state, Next.js BFF server modules, and Next.js SEO",
       "name": "Frontend"
     }
   },
@@ -30,7 +30,7 @@
     {
       "name": "frontend-architecture",
       "category": "architecture",
-      "description": "Frontend organization architecture — folder ownership, routes vs layouts, data layers (native fetch + Zod domain services, React Query hooks, pure business), state tiers, centralized config (env, per-backend + front route registries), shells/providers/dialogs, one Vite + Next.js organization, Next variant. Use when a component calls a service directly or duplicates a queryKey, code must move out of routes/ or app/, a Next monorepo needs turbopack/transpilePackages, or the app is multi-tenant, PWA/backoffice, needs loading/error boundaries, a Server-or-Client decision, parallel/intercepting routes, a [locale] i18n segment, or deciding where server code lives; also \"where should this component live\", \"should this be a hook or a service\", \"como organizo o front\". Do NOT use for React library/performance rules (use react), server-only BFF modules (use nextjs-bff), SEO metadata, backend boundaries (use nestjs-modular-monolith), or E2E tests (use qa-frontend-playwright).",
+      "description": "Frontend organization architecture — folder ownership, routes vs layouts, data layers (native fetch + Zod domain services, React Query hooks, pure business), state tiers, centralized config (env, per-backend + front route registries), shells/providers/dialogs, one Vite + Next.js organization, Next variant. Use when a component calls a service directly or duplicates a queryKey, code must move out of routes/ or app/, a Next monorepo needs turbopack/transpilePackages, or the app is multi-tenant, PWA/backoffice, needs loading/error boundaries, a Server-or-Client decision, parallel/intercepting routes, a [locale] i18n segment, or deciding where server code lives; also \"where should this component live\", \"should this be a hook or a service\", \"como organizo o front\". Do NOT use for React library/performance rules (use react), server-only BFF modules (use nextjs-bff), SEO metadata (use nextjs-seo), backend boundaries (use nestjs-modular-monolith), or E2E tests (use qa-frontend-playwright).",
       "path": "skills/(architecture)/frontend-architecture"
     },
     {
@@ -54,13 +54,19 @@
     {
       "name": "nextjs-bff",
       "category": "frontend",
-      "description": "Backend-for-Frontend on Next.js App Router — server-only modules under src/server/{modules,infra,common}, Route Handler to Controller to Service layers, Drizzle data access, auth/session (Passport/OAuth), middleware guards (tenant guard, rate limit), server actions with revalidate, mail adapters, external API adapters behind a route registry. Use when the user asks \"criar endpoint no Next\", \"BFF\", \"route handler\", \"server action\", \"módulo server-only\", \"rate limit\", \"login OAuth/Passport\", \"enviar e-mail no server\", \"tenant guard\", \"revalidatePath/Tag\", or builds/reviews Next.js server-side code. Do NOT use for UI/hooks/client state (use react), frontend folder organization (use frontend-architecture), a standalone NestJS backend or bounded-context design (use nestjs-expert / nestjs-modular-monolith), SEO, or PostgreSQL schema depth (use sql-expert).",
+      "description": "Backend-for-Frontend on Next.js App Router — server-only modules under src/server/{modules,infra,common}, Route Handler to Controller to Service layers, Drizzle data access, auth/session (Passport/OAuth), middleware guards (tenant guard, rate limit), server actions with revalidate, mail adapters, external API adapters behind a route registry. Use when the user asks \"criar endpoint no Next\", \"BFF\", \"route handler\", \"server action\", \"módulo server-only\", \"rate limit\", \"login OAuth/Passport\", \"enviar e-mail no server\", \"tenant guard\", \"revalidatePath/Tag\", or builds/reviews Next.js server-side code. Do NOT use for UI/hooks/client state (use react), frontend folder organization (use frontend-architecture), a standalone NestJS backend or bounded-context design (use nestjs-expert / nestjs-modular-monolith), SEO (use nextjs-seo), or PostgreSQL schema depth (use sql-expert).",
       "path": "skills/(frontend)/nextjs-bff"
+    },
+    {
+      "name": "nextjs-seo",
+      "category": "frontend",
+      "description": "Technical SEO for public Next.js App Router surfaces — Metadata API, Open Graph/Twitter, sitemap.ts, robots.ts, canonical/hreflang, JSON-LD, content intent/E-E-A-T, internal linking, Core Web Vitals, accessibility, Search Console measurement. Use when the user asks \"add SEO to my Next.js project\", \"make my site rank on Google\", \"why isn't Google indexing my pages\", \"adicionar SEO\", \"não está indexando\", \"aparecer no Google\", or mentions metadata/sitemap/robots/Open Graph/dados estruturados/Search Console/canonical duplicado in a Next.js context. Do NOT use for backoffice/admin/authenticated app SEO (gate below), app organization/rendering strategy (use frontend-architecture), UI components (use react), server modules (use nextjs-bff), or non-Next.js SEO.",
+      "path": "skills/(frontend)/nextjs-seo"
     },
     {
       "name": "react",
       "category": "frontend",
-      "description": "React 19 framework rules — composition patterns, hooks discipline, rerender/performance/bundle rules, TanStack Query v5 usage, forms, state choices (Zustand client state vs React Query server cache), shadcn/ui, animations, error boundaries. Use when the user asks \"como faço esse componente React\", \"React performance\", \"esse hook está certo\", \"rerender demais\", or builds/reviews React components, hooks, or client state. Do NOT use for folder organization/data-layer architecture (use frontend-architecture), server-only BFF code (use nextjs-bff), SEO, or E2E tests (use qa-frontend-playwright).",
+      "description": "React 19 framework rules — composition patterns, hooks discipline, rerender/performance/bundle rules, TanStack Query v5 usage, forms, state choices (Zustand client state vs React Query server cache), shadcn/ui, animations, error boundaries. Use when the user asks \"como faço esse componente React\", \"React performance\", \"esse hook está certo\", \"rerender demais\", or builds/reviews React components, hooks, or client state. Do NOT use for folder organization/data-layer architecture (use frontend-architecture), server-only BFF code (use nextjs-bff), SEO (use nextjs-seo), or E2E tests (use qa-frontend-playwright).",
       "path": "skills/(frontend)/react"
     },
     {
@@ -120,7 +126,7 @@
     {
       "name": "skill-creator",
       "category": "tools",
-      "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy. Do NOT use for unrelated coding tasks.",
+      "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy. Do NOT use for unrelated coding tasks, bug fixes, or implementing a settled design.",
       "path": "skills/(tools)/skill-creator"
     }
   ]

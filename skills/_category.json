@@ -20,7 +20,7 @@
     "name": "Backend"
   },
   "(frontend)": {
-    "description": "Frontend skills: React client-side composition, hooks, performance, forms, state, and Next.js BFF server modules",
+    "description": "Frontend skills: React client-side composition, hooks, performance, forms, state, Next.js BFF server modules, and Next.js SEO",
     "name": "Frontend"
   }
 }

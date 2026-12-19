@@ -1,6 +1,14 @@
 # Notice
 
-This skill comes from Anthropic's skills repository
+Based on Anthropic's skill-creator from the skills repository
 (https://github.com/anthropics/skills), licensed under the Apache
-License 2.0 — see `LICENSE.txt` in this folder. Frontmatter metadata was
-adapted for this catalog; the skill content is Anthropic's.
+License 2.0 — see `LICENSE.txt` in this folder.
+
+Improvements by Felipe Miiller (2026-12-19) in this catalog version: SKILL.md slimmed with detail moved
+to references (eval loop, description optimization, environments),
+host-neutral wording, repository ritual added (English, category,
+NOTICE credit, validation, deterministic lint, evals with expectations,
+fresh-agent benchmark, A/B old-vs-new tradeoff scoring, show-before
+approval), and own evals added. Bundled scripts/agents/viewer are
+Anthropic's, unchanged; `scripts/run_loop.py` and `scripts/run_eval.py`
+require the `claude` CLI.
