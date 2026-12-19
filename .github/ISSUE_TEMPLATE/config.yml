@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 How contributions work
+    url: https://github.com/FelipeMiiller/skills/blob/main/CONTRIBUTING.md#-how-contributions-work
+    about: Issue-first flow, who can open pull requests, and how contributors are credited.
+  - name: 💬 Felipe Miiller
+    url: https://felipemiiller.com
+    about: Community behind this catalog.

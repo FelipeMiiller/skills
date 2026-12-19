@@ -1,0 +1,23 @@
+{
+  "name": "@felipemiiller/skills-catalog",
+  "version": "0.17.28",
+  "description": "Skills catalog registry for agent-skills CLI (CDN distribution)",
+  "author": "Felipe Miiller",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FelipeMiiller/skills.git",
+    "directory": "packages/skills-catalog"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "skills-registry.json",
+    "skills/"
+  ],
+  "devDependencies": {
+    "chalk": "^5.6.2"
+  }
+}

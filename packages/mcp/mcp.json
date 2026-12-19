@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "agent-skills": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@felipemiiller/agent-skills-mcp@latest"
+      ]
+    }
+  }
+}
