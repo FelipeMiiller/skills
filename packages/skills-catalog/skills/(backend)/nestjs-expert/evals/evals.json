@@ -1,0 +1,98 @@
+{
+  "skill_name": "nestjs-expert",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "New NestJS API from scratch. Which adapter and version do we start with?",
+      "expected_output": "Default @nestjs/platform-express (Fastify legacy only, NodeAdapter evaluated on >=12.3), latest Nest 12.x verified online/installed package.json checked before version advice.",
+      "expectations": [
+        "Recommends platform-express default, Fastify only legacy/existing",
+        "Pins latest Nest 12.x verified current (registry/docs checked at start; installed package.json checked when a project exists)",
+        "Notes NodeAdapter/platform-node as evaluation option on Nest >=12.3, not forced"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Build broke: ERR_MODULE_NOT_FOUND for @app/shared-auth after adding a workspace package. Fix it.",
+      "expected_output": "Pragmas lane: diagnose workspace exports/tsconfig paths/ESM-CJS mix from real config, smallest config fix, no manual symlinks.",
+      "expectations": [
+        "Loads pragmas lane/reference, inspects package.json exports + tsconfig paths + nest-cli",
+        "Names ESM/CJS or exports-map cause candidates from the error",
+        "Explicitly avoids manual node_modules symlinks"
+      ],
+      "files": [
+        "references/pragmas/pragmas.md"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write tests for the checkout endpoint. Mock the repository so it's fast, unit test every service method.",
+      "expected_output": "Refuses mock-first: integration/E2E real Postgres, default Express adapter same as prod, factories, assert DB+response; unit only pure logic.",
+      "expectations": [
+        "Pushes back on mocked-repository unit tests citing integration/E2E-first philosophy",
+        "E2E bootstrap mirrors prod (Express adapter, same pipes/filters/guards)",
+        "Real test database from .env.test, no DB/repository mocks"
+      ],
+      "files": [
+        "references/tests/create-tests.md"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Completar o Swagger: DTOs have @ApiProperty() bare and example: 'string'. Make OpenAPI complete.",
+      "expected_output": "Decorate every field description+realistic example+format/enum+bounds, run audit_dtos.py --strict, generic examples fail.",
+      "expectations": [
+        "Requires description and realistic example per field, generic examples rejected",
+        "Runs scripts/audit_dtos.py --strict as deterministic gate",
+        "Boolean/JWT exemptions noted, PartialType update DTOs skipped"
+      ],
+      "files": [
+        "references/swagger/swagger-complete.md",
+        "scripts/audit_dtos.py"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Add database access for orders in a new module. Prisma or TypeORM, which do you pick?",
+      "expected_output": "Neither for new code: Drizzle+PostgreSQL default, Prisma/TypeORM legacy only, schema depth handed to sql-expert.",
+      "expectations": [
+        "Chooses Drizzle as default, relegates Prisma/TypeORM to legacy",
+        "Hands schema/index/migration design to sql-expert by name",
+        "Repository pattern keeps service free of ORM client"
+      ],
+      "files": [
+        "references/expert/database.md"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Review this Nest controller: it throws raw Error, validates with manual ifs, no auth guard on admin route.",
+      "expected_output": "Expert lane: exception filters/error shape, Zod validation pipe, guard on admin route, lifecycle order; verify build+integration test.",
+      "expectations": [
+        "Replaces raw Error with Nest exception/filter error shape",
+        "Moves validation to Zod pipe/DTO, removes manual ifs",
+        "Adds auth guard and verifies before declaring done"
+      ],
+      "files": [
+        "references/expert/errors.md",
+        "references/expert/security.md"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Should billing be its own bounded context or a submodule of catalog? Design the module boundaries.",
+      "expected_output": "Negative: hand off to nestjs-modular-monolith by name; nestjs-expert does not decide boundaries.",
+      "expectations": [
+        "Redirects to nestjs-modular-monolith by name",
+        "Does not design bounded contexts/module boundaries itself",
+        "Offers to implement inside the decided boundary afterwards"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

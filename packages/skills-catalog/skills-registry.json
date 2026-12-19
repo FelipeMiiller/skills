@@ -17,6 +17,10 @@
       "description": "Database skills: PostgreSQL query, schema, index, migration, and operations expertise",
       "name": "Database"
     },
+    "backend": {
+      "description": "Backend skills: NestJS expertise, build/runtime pragmas, integration/E2E testing, and Swagger/OpenAPI documentation",
+      "name": "Backend"
+    },
     "uncategorized": {
       "name": "Uncategorized",
       "description": "Skills without a specific category"
@@ -102,6 +106,44 @@
       "author": "Felipe Miiller",
       "version": "1.1.0\n  author: Felipe Miiller",
       "contentHash": "00215ab024529f792dfc094ec3453ce808692af0fe7543cdaf8adaac5ef387a5"
+    },
+    {
+      "name": "nestjs-expert",
+      "description": "NestJS backend expert (default Express adapter) — DI, request lifecycle, errors, validation, security, performance, microservices, build/runtime ESM-CJS pragmas, integration/E2E testing, and complete Swagger/OpenAPI documentation. Use when the user asks \"como faço X no NestJS\", \"NestJS best practices\", \"NestJS review\", \"build quebrou ERR_MODULE_NOT_FOUND\", \"criar testes backend\", \"completar o Swagger\", or implements/reviews any NestJS feature, DTO, controller, or test. Do NOT use for modular monolith / bounded context architecture design (use nestjs-modular-monolith), PostgreSQL schema/query/migration design (use sql-expert), feature specification before code (use spec-driven), final audit (use qa-auditor-core), or frontend/Next.js work.",
+      "category": "backend",
+      "path": "(backend)/nestjs-expert",
+      "files": [
+        "NOTICE.md",
+        "SKILL.md",
+        "evals/evals.json",
+        "references/expert/api-design.md",
+        "references/expert/architecture.md",
+        "references/expert/database.md",
+        "references/expert/devops.md",
+        "references/expert/di-and-providers.md",
+        "references/expert/errors.md",
+        "references/expert/expert-index-original.md",
+        "references/expert/fastify-plugins.md",
+        "references/expert/microservices.md",
+        "references/expert/oop-patterns.md",
+        "references/expert/performance.md",
+        "references/expert/request-lifecycle.md",
+        "references/expert/security.md",
+        "references/expert/testing.md",
+        "references/expert/validation-and-dtos.md",
+        "references/pragmas/fastify-bootstrap.md",
+        "references/pragmas/pragmas.md",
+        "references/pragmas/when-to-monorepo.md",
+        "references/pragmas/zod-only-validation.md",
+        "references/swagger/swagger-complete.md",
+        "references/tests/create-tests.md",
+        "references/tests/example.md",
+        "scripts/audit_dtos.py",
+        "scripts/test_audit_dtos.py"
+      ],
+      "author": "Felipe Miiller",
+      "version": "1.0.0",
+      "contentHash": "ee6133676e99ad3bb9f9012ba39a5103f6392ae418504a86c43346cdb6eec21f"
     },
     {
       "name": "nestjs-modular-monolith",
