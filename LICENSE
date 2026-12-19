@@ -1,7 +1,6 @@
 MIT License
 
 Copyright (c) 2026 Felipe Miiller
-Copyright (c) 2026 Tech Leads Club (original code)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -21,7 +20,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
 ---
 
-**Note on Dual Licensing:**
-While the software source code in this repository is licensed under the MIT License as stated above, the content of the agent skills (the `SKILL.md` files) created by the repository maintainers is licensed under the Creative Commons Attribution 4.0 International License (CC-BY-4.0) unless otherwise specified in individual skill files. Please see the README.md for more details on attribution and licensing boundaries.
+Individual skills may carry their own license and attribution in a
+`NOTICE.md` (and, where applicable, a `LICENSE.txt`) inside the skill
+folder. Those notices govern that skill and must be kept when copying it.

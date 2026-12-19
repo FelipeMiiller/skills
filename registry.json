@@ -1,0 +1,105 @@
+{
+  "version": "1.0.0",
+  "categories": {
+    "kit": {
+      "description": "The coordinated delivery kit: coordinator-workflow and its dependencies spec-driven, create-adr, grilling, qa-auditor-core, qa-frontend-playwright, shortcut-debt, living-docs, and agent-workspace-manager",
+      "name": "Kit"
+    },
+    "tools": {
+      "description": "Skills that act as tools for building and maintaining other skills",
+      "name": "Tools"
+    },
+    "architecture": {
+      "description": "Architecture skills: modular monolith design, bounded contexts, and module boundaries",
+      "name": "Architecture"
+    },
+    "database": {
+      "description": "Database skills: PostgreSQL query, schema, index, migration, and operations expertise",
+      "name": "Database"
+    },
+    "backend": {
+      "description": "Backend skills: NestJS expertise, build/runtime pragmas, integration/E2E testing, and Swagger/OpenAPI documentation",
+      "name": "Backend"
+    }
+  },
+  "skills": [
+    {
+      "name": "nestjs-modular-monolith",
+      "category": "architecture",
+      "description": "Modular monolith specialist for NestJS + DDD + Clean Architecture + selective CQRS backends — module creation, boundary evaluation, and maturity assessment. Use when building a modular monolith backend, designing bounded contexts or a context map, creating a domain module or submodule, evaluating whether to split a module, assessing modularity compliance/maturity, or when the user mentions \"modular monolith\", \"bounded contexts\", \"module boundaries\", \"DDD\", \"CQRS\", \"clean architecture NestJS\", \"modularity maturity\", or \"10 modular principles\". Do NOT use for simple CRUD APIs, frontend work, general NestJS questions without architectural context, microservices-first design, or stack-agnostic evolutionary design.",
+      "path": "skills/(architecture)/nestjs-modular-monolith"
+    },
+    {
+      "name": "nestjs-expert",
+      "category": "backend",
+      "description": "NestJS backend expert (default Express adapter) — DI, request lifecycle, errors, validation, security, performance, microservices, build/runtime ESM-CJS pragmas, integration/E2E testing, and complete Swagger/OpenAPI documentation. Use when the user asks \"como faço X no NestJS\", \"NestJS best practices\", \"NestJS review\", \"build quebrou ERR_MODULE_NOT_FOUND\", \"criar testes backend\", \"completar o Swagger\", or implements/reviews any NestJS feature, DTO, controller, or test. Do NOT use for modular monolith / bounded context architecture design (use nestjs-modular-monolith), PostgreSQL schema/query/migration design (use sql-expert), feature specification before code (use spec-driven), final audit (use qa-auditor-core), or frontend/Next.js work.",
+      "path": "skills/(backend)/nestjs-expert"
+    },
+    {
+      "name": "sql-expert",
+      "category": "database",
+      "description": "SQL and PostgreSQL expert: query writing, optimization, schema design, indexes, migrations, and read-only production diagnosis. Use when the user says \\\"slow query\\\", \\\"why is Postgres slow\\\", \\\"design this schema\\\", \\\"add an index\\\", \\\"write a migration\\\", \\\"EXPLAIN this\\\", asks about JSONB, RLS, queues with SKIP LOCKED, full-text search, pgvector/RAG, partitioning, or PgBouncer. Do NOT use for planning a feature end to end (use spec-driven), auditing a delivery (use qa-auditor-core), or frontend E2E tests (use qa-frontend-playwright).",
+      "path": "skills/(database)/sql-expert"
+    },
+    {
+      "name": "agent-workspace-manager",
+      "category": "kit",
+      "description": "Create, sync, migrate, and audit a repository's agent workspace — `.agents/` (or `.agent/`), the `agentes.yaml` manifest, `rules/`, `roles/`, the installed skills catalog, and lean `AGENTS.md` boundaries — keeping disk, manifest, and boundaries in agreement. Use when starting a project, after adding/removing/updating skills, rules, roles, or submodules, when migrating an existing agent setup or monorepo, or when deciding where local `AGENTS.md` files belong without bloating context. Do NOT use for writing domain documentation (use living-docs), orchestrating a delivery (use coordinator-workflow), or authoring a single skill's content (use skill-creator).",
+      "path": "skills/(kit)/agent-workspace-manager"
+    },
+    {
+      "name": "coordinator-workflow",
+      "category": "kit",
+      "description": "Orchestrate multi-step work as Coordinator with minimalist caveman communication by default, deep grilling only when requirements need it, and strict Define, Execute, Validate separation. Use when the user wants work coordinated or delegated to agents, says \"coordinate this\", \"delegate this task\", \"who should do this\", \"orchestrate the agents\", or asks for a delegation brief, independent validation, or a black-box critic. Do NOT use for doing a single settled task yourself without delegation, for writing a spec or ADR (use spec-driven or create-adr), or for terse chat style alone with no coordination.",
+      "path": "skills/(kit)/coordinator-workflow"
+    },
+    {
+      "name": "create-adr",
+      "category": "kit",
+      "description": "Records significant architectural decisions as Architecture Decision Records (ADRs) and maintains the project's domain glossary alongside them. Use when the user says \"write an ADR\", \"document this decision\", \"record why we chose X\", \"add an architecture decision record\", or wants project terminology pinned down in a glossary. Do NOT use when the decision has not been made yet (use grilling to stress-test it first), for implementation planning, or for general documentation.",
+      "path": "skills/(kit)/create-adr"
+    },
+    {
+      "name": "grilling",
+      "category": "kit",
+      "description": "Relentless interview that stress-tests a plan, decision, or idea in structured question rounds until nothing is left silently assumed. Use when the user says \"grill me\", \"grill this plan\", \"stress-test this idea\", \"interview me about this\", or wants their thinking challenged before committing. Do NOT use for recording a decision already made (use create-adr), for writing documentation, or for a settled design or implementation work (use spec-driven).",
+      "path": "skills/(kit)/grilling"
+    },
+    {
+      "name": "living-docs",
+      "category": "kit",
+      "description": "Consolidate finished ADRs and specs into living documentation — a fractal tree of README.md files, modular docs, and Mermaid diagrams that describe the code as delivered — and audit existing docs for staleness against the code. Use when a feature, module, or task set is done and the user says \"update the docs\", \"consolidate the documentation\", \"living docs\", \"are the docs stale\", \"audit the documentation\", or asks to turn completed specs/ADRs into permanent documentation. Do NOT use for writing a spec or ADR (use spec-driven or create-adr), for planning work not yet delivered, or for deleting specs/ADRs without explicit user confirmation.",
+      "path": "skills/(kit)/living-docs"
+    },
+    {
+      "name": "qa-auditor-core",
+      "category": "kit",
+      "description": "Independent senior QA and business auditor, stack-agnostic, integration and end-to-end first. Use when the user says audit this module, test this flow, write integration or E2E tests, check business rules, hunt security or concurrency holes (IDOR, multi-tenant leakage, race conditions, at-least-once idempotency, poison pills, double submit), detect documentation drift, review code written by another agent or developer, or close out a delivery: final audit, verify against the spec, is this ready to ship, re-run the gates and proofs after spec-driven Execute. Do NOT use for planning or implementing features (use spec-driven), recording a decision (use create-adr), deciding what to build (use grilling), or generating or updating project documentation.",
+      "path": "skills/(kit)/qa-auditor-core"
+    },
+    {
+      "name": "qa-frontend-playwright",
+      "category": "kit",
+      "description": "Frontend specialist skill for real-browser end-to-end tests with Playwright, React, Vite PWA and Next.js App Router, coupled to qa-auditor-core. Use when the user asks to write, fix or debug Playwright E2E tests, configure playwright.config.ts, isolate parallel tests, seed data through the API, test critical UI flows (login, signup, point of sale, checkout, inventory, SaaS admin), inject network failures with page.route(), prove double-click protection, verify persistence after page.reload(), catch hydration errors, fix flaky tests, or add accessibility, visual or mobile coverage. Do NOT use for deciding what to test or auditing business rules (use qa-auditor-core), unit or component tests, backend API tests without a browser, or visual design work.",
+      "path": "skills/(kit)/qa-frontend-playwright"
+    },
+    {
+      "name": "shortcut-debt",
+      "category": "kit",
+      "description": "One-shot ledger of every deliberate shortcut marked in code: scan shortcut: and legacy ponytail: comments, report each with its ceiling and upgrade trigger, flag no-trigger rot risk. Use when the user says list the shortcuts, shortcut debt, ponytail debt, what did we defer, what shortcuts are in this repo, or asks which simplifications are waiting to be revisited. Do NOT use for a full delivery audit or verdict (use qa-auditor-core closeout), implementing or planning work (use spec-driven), or fixing the shortcuts themselves.",
+      "path": "skills/(kit)/shortcut-debt"
+    },
+    {
+      "name": "spec-driven",
+      "category": "kit",
+      "description": "Feature specification to implementation in 4 adaptive phases (Specify, Design, Tasks, Execute), lean by default: spec governs what to build and prove, smallest complete change governs how. Use when specifying requirements for a feature, designing it, breaking it into tasks, implementing it with verification, or revising/syncing/archiving its spec. Do NOT use for orchestrating agents or delegating work (use coordinator-workflow), recording an architecture decision (use create-adr), auditing or verifying finished work (use qa-auditor-core), interviewing to stress-test an unmade decision (use grilling), pure architecture decomposition, or one-line fixes with no spec value.",
+      "path": "skills/(kit)/spec-driven"
+    },
+    {
+      "name": "skill-creator",
+      "category": "tools",
+      "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy. Do NOT use for unrelated coding tasks.",
+      "path": "skills/(tools)/skill-creator"
+    }
+  ]
+}
