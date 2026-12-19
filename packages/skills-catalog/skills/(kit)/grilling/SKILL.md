@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Relentless interview that stress-tests a plan, decision, or idea in structured question rounds until nothing is left silently assumed. Use when the user says "grill me", "grill this plan", "stress-test this idea", "interview me about this", or wants their thinking challenged before committing. Do NOT use for recording a decision already made (use create-adr), for writing documentation, or for implementation work once the design is settled.
+description: Relentless interview that stress-tests a plan, decision, or idea in structured question rounds until nothing is left silently assumed. Use when the user says "grill me", "grill this plan", "stress-test this idea", "interview me about this", or wants their thinking challenged before committing. Do NOT use for recording a decision already made (use create-adr), for writing documentation, or for a settled design or implementation work (use spec-driven).
 metadata:
   version: 1.0.0
   author: Felipe Miiller
@@ -26,8 +26,8 @@ skill).
 - The user wants to reach a decision and is unsure which questions matter.
 
 Do NOT use when the decision is already made and only needs recording,
-when the user wants a document written, or when they have asked you to
-just implement something settled.
+when the user wants a document written, or for a settled design or
+implementation — route those to `spec-driven`.
 
 ## The design tree and the frontier
 
@@ -49,12 +49,18 @@ visited, nothing left silently assumed.
 
 ## Format of a round
 
-Ask the whole frontier in one round. Number each question, give it a
-short title, and state your recommended answer. Phrase each question so
-that a plain "yes" accepts your recommendation — that keeps the user's
-effort low while still forcing a real choice on every branch.
+Ask the whole frontier in one round. Open each round with a one-line
+intro stating the lookup jobs you will do yourself for that round
+(repo, docs, or tool facts), or explicitly that none are accessible in
+this session. Number each question, give it a short title, and state
+your recommended answer. Phrase each question so that a plain "yes"
+accepts your recommendation — that keeps the user's effort low while
+still forcing a real choice on every branch.
 
 ```text
+Lookups I will do: check the current session code and Redis usage
+(or, if applicable: none accessible in this session).
+
 ❓ Q1 - Session storage: server-side sessions in Redis, or stateless
 JWTs? JWTs avoid a new service but make revocation painful.
 
@@ -83,6 +89,12 @@ run the command) and bring it into the round as evidence.
 The reverse also holds: genuine decisions belong to the user. Do not
 quietly decide scope, trade-offs, or priorities on their behalf. Put each
 decision to them with your recommendation and wait.
+
+One exception, stated plainly: a fact only the user knows, or one with no
+source accessible in this session (team size, the pain driving a split,
+budget), is asked explicitly and labelled as a fact — never invented, and
+never dressed up as a decision. Everything reachable in the repo, docs,
+or tools is still looked up, not asked.
 
 ## How to grill well
 

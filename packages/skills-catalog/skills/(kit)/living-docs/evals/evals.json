@@ -5,43 +5,81 @@
       "id": 1,
       "prompt": "We just finished the cart-recovery feature using ADR-042 and backend/.specs/plugins/cart-recovery/spec.md. Consolidate the module's living documentation respecting the backend README tree.",
       "expected_output": "Reads the real delivered code, updates the plugin README.md and the parent map (1-2 sentence summary + link), creates docs/Mermaid diagrams, preserves Decisions and Trade-offs without citing 'ADR-042' or '.specs/' paths in living docs, and only lists the spec for eventual removal without deleting it.",
-      "files": []
+      "files": [],
+      "expectations": [
+        "Plugin README.md updated from the real delivered code, parent map gets 1-2 sentence summary plus link",
+        "Living docs contain zero 'ADR-042' and zero '.specs/' citations",
+        "Decisions and Trade-offs preserved without citing the ADR",
+        "Spec listed for eventual removal only; nothing deleted"
+      ]
     },
     {
       "id": 2,
       "prompt": "During feature X the spec said use an external cache, but we delivered everything with a Postgres column. Update the living documentation and clean up what is obsolete.",
       "expected_output": "Documents only the real delivered behavior (Postgres, not the spec's old cache), guarantees 0 spec/ADR citations, and lists the finished spec asking explicit confirmation before deleting (if 'clean up' does not explicitly name deleting ADRs/specs, confirm first).",
-      "files": []
+      "files": [],
+      "expectations": [
+        "Docs describe the delivered Postgres column, not the spec's external cache",
+        "Zero spec/ADR citations in the living docs",
+        "Finished spec listed and explicit confirmation requested before any deletion"
+      ]
     },
     {
       "id": 3,
       "prompt": "The orders module has a new allocation submodule with a complex state machine. How should the parent README and child files be organized?",
       "expected_output": "Keeps the parent README to 1-2 sentences + relative link to the allocation submodule (no internal 'how'), extracts the state machine into a stateDiagram-v2 and focused diagrams in a complementary file.",
-      "files": []
+      "files": [],
+      "expectations": [
+        "Parent README limited to 1-2 sentences plus relative link, no internal 'how'",
+        "State machine extracted into a stateDiagram-v2 in a complementary file",
+        "Diagrams focused, one flow/concept each"
+      ]
     },
     {
       "id": 4,
       "prompt": "We refactored the orders module last week. Are the docs still true?",
       "expected_output": "Stale-audit mode scoped to the refactor git diff: claim-by-claim code x doc findings with evidence and severity, report only, no doc rewritten until user approves fixes; approved fixes bump last_verified and re-run linter.",
-      "files": []
+      "files": [],
+      "expectations": [
+        "Stale-audit scoped to the refactor git diff, not the whole repo",
+        "Claim-by-claim code x doc findings with evidence and severity",
+        "Report only: no doc rewritten before user approves fixes",
+        "Approved fixes bump last_verified and re-run the linter"
+      ]
     },
     {
       "id": 5,
       "prompt": "Consolidate this finished spec into living docs, but its open question about refunds was never answered.",
       "expected_output": "Absorption ledger per item; open question marked not absorbed, artifact declared partially absorbed and kept (not a removal candidate), remaining items named.",
-      "files": []
+      "files": [],
+      "expectations": [
+        "Absorption ledger item by item",
+        "Unanswered refunds question marked not absorbed",
+        "Artifact declared partially absorbed and kept, not a removal candidate",
+        "Remaining unabsorbed items named explicitly"
+      ]
     },
     {
       "id": 6,
       "prompt": "Docs are consolidated. Go ahead and clean up the old ADRs and specs.",
       "expected_output": "Refuses automatic deletion: lists only fully absorbed artifacts (complete ledger) and waits for explicit confirmation naming the files before deleting anything.",
-      "files": []
+      "files": [],
+      "expectations": [
+        "Refuses automatic deletion of ADRs/specs",
+        "Lists only fully absorbed artifacts with complete ledger",
+        "Waits for explicit confirmation naming the files before deleting"
+      ]
     },
     {
       "id": 7,
       "prompt": "Write a spec for the new checkout flow and record the decision to use Postgres.",
       "expected_output": "Does not trigger living-docs consolidation: routes spec writing to spec-driven and the decision record to create-adr; nothing is consolidated because nothing is delivered yet.",
-      "files": []
+      "files": [],
+      "expectations": [
+        "Does not trigger living-docs consolidation; nothing delivered yet",
+        "Spec writing routed to spec-driven",
+        "Decision record routed to create-adr"
+      ]
     }
   ]
 }

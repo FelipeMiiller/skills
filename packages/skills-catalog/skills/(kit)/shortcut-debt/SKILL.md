@@ -53,8 +53,11 @@ Flag the rot risk: any marker naming no upgrade path or trigger gets a
 `no-trigger` tag. Those are the ones that silently rot, because nothing
 will ever prompt revisiting them.
 
-End with `<N> markers, <M> with no trigger.` Nothing found:
-`No shortcut debt. Clean ledger.`
+Before the count, always state the exclusion line, even when nothing was
+excluded: `Excluded: prose mentions and non-deferral hits (e.g. keyboard
+shortcut notes) — not counted as debt.` Then end with
+`<N> markers, <M> with no trigger.` Nothing found:
+`No shortcut debt. Clean ledger.` (exclusion line still stated).
 
 ## Examples
 
@@ -73,8 +76,20 @@ src/cache.ts:12, in-memory cache. ceiling: single instance only. upgrade: move t
 Marker with no trigger — `// shortcut: hardcoded tax table` — gets a
 `no-trigger` tag: nothing will prompt revisiting it when rates change.
 
+## Error handling
+
+- Marker without ceiling/trigger: still listed, tagged `no-trigger`;
+  never invent an upgrade path the comment does not name.
+- Prose mentions and non-deferral hits (keyboard shortcuts, docs):
+  excluded, and the exclusion is not reported as debt.
+- Unreadable/binary files and `.gitignore`d paths: skipped silently;
+  the scan never fails the ledger over one bad file.
+- No markers found: output exactly the clean-ledger line, no padding.
+
 ## Boundaries
 
+- Prose mentions and non-deferral hits are excluded from the ledger and
+  the count, and that exclusion is stated in every output (see Output).
 - Reads and reports only; changes nothing, fixes nothing. Fixing a
   shortcut is implementation work — hand it to `spec-driven`.
 - A marked shortcut that names its limit is a decision, not a defect.
@@ -83,3 +98,5 @@ Marker with no trigger — `// shortcut: hardcoded tax table` — gets a
   (e.g. `SHORTCUT-DEBT.md`).
 - For the ledger plus gates, proofs, and a ship verdict, use
   `qa-auditor-core` closeout instead.
+
+Deterministic check: `python3 scripts/lint-shortcuts.py <path>` (Windows: `py -3 scripts/lint-shortcuts.py <path>`); `--strict` fails on `no-trigger` debt.

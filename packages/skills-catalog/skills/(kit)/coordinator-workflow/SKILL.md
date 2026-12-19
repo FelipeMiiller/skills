@@ -191,6 +191,36 @@ runner (`X passed`) is never acceptance by itself.
   independent validation, then reports to the user caveman-short: verdict,
   counts, what changed, what remains.
 
+## Final checklist (before every reply)
+
+- Executor settled by the user for this task, or asked (agent / CLI agent /
+  coordinator, with recommendation)? Nothing delegated before the answer.
+- Definition gap? Do not delegate. If escalating to grilling, state it
+  explicitly in the reply: facts are mine to research (never asked of the
+  user), decisions are the user's, delegation waits until requirements
+  settle — and communication returns to caveman once the frontier is settled.
+- Validator is a different agent from the executor, black-box isolated?
+- Report caveman-short: verdict, counts, what changed, what remains.
+
+## Examples
+
+- Input: "Coordinate adding rate limiting; spec approved."
+  Output: caveman question — who executes: named agent, CLI agent, or
+  coordinator (with recommendation)? Nothing delegated before the answer.
+- Input: executor reports avg 8ms, p99 14ms, max 68ms vs 16.6ms budget.
+  Output: not approved; independent black-box validator dispatched, tail
+  breach flagged Blocker/Major despite good avg/p99.
+
+## Error handling
+
+- Requirements underspecified: do not delegate; escalate to `grilling`,
+  return to caveman once settled.
+- Executor blocked or validation fails: correction report with
+  `spec:line` vs `file:line` evidence, max 3 rounds, then escalate to the
+  user — never silent acceptance, never infinite loop.
+- No independent validator available: say so; the executor's own report
+  is never approval.
+
 ## Guardrails
 
 - Coordinator does no heavy implementation or exhaustive reading in the main

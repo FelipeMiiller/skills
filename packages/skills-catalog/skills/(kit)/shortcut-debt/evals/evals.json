@@ -1,1 +1,41 @@
-{"evals":[{"expected_output":"Scans for shortcut: and legacy ponytail: comment markers respecting .gitignore, one ledger row per marker grouped by file with file:line, what was simplified, ceiling and upgrade trigger pulled from the comment, no-trigger tags on markers naming no upgrade path, closing count of markers and no-trigger markers. Read-only, nothing changed.","files":[],"id":1,"prompt":"List the shortcuts in this repo — what did we defer?"},{"expected_output":"Same ledger scan including legacy ponytail: markers, with git blame owner added per row. Non-deferral hits (e.g. keyboard shortcut notes) and prose mentions excluded. Ends with marker and no-trigger counts, or the clean-ledger line if none found.","files":[],"id":2,"prompt":"Ponytail debt check, and who owns each one?"},{"expected_output":"Routes to qa-auditor-core closeout for the full audit and verdict, where the shortcut-debt inventory is one step; does not present the standalone ledger as a ship verdict.","files":[],"id":3,"prompt":"We shipped the checkout feature. Give me the final audit verdict and the shortcut debt."}],"skill_name":"shortcut-debt"}
+{
+  "evals": [
+    {
+      "expected_output": "Scans for shortcut: and legacy ponytail: comment markers respecting .gitignore, one ledger row per marker grouped by file with file:line, what was simplified, ceiling and upgrade trigger pulled from the comment, no-trigger tags on markers naming no upgrade path, closing count of markers and no-trigger markers. Read-only, nothing changed.",
+      "files": [],
+      "id": 1,
+      "prompt": "List the shortcuts in this repo — what did we defer?",
+      "expectations": [
+        "Scans shortcut: and legacy ponytail: markers respecting .gitignore",
+        "One ledger row per marker grouped by file: file:line, simplification, ceiling, upgrade trigger",
+        "Markers with no upgrade path tagged no-trigger",
+        "Closing count of markers and no-trigger markers",
+        "Read-only: nothing changed"
+      ]
+    },
+    {
+      "expected_output": "Same ledger scan including legacy ponytail: markers, with git blame owner added per row. Non-deferral hits (e.g. keyboard shortcut notes) and prose mentions excluded. Ends with marker and no-trigger counts, or the clean-ledger line if none found.",
+      "files": [],
+      "id": 2,
+      "prompt": "Ponytail debt check, and who owns each one?",
+      "expectations": [
+        "Legacy ponytail: markers included in the scan",
+        "Git blame owner added per row",
+        "Non-deferral hits and prose mentions excluded",
+        "Ends with marker/no-trigger counts or the clean-ledger line"
+      ]
+    },
+    {
+      "expected_output": "Routes to qa-auditor-core closeout for the full audit and verdict, where the shortcut-debt inventory is one step; does not present the standalone ledger as a ship verdict.",
+      "files": [],
+      "id": 3,
+      "prompt": "We shipped the checkout feature. Give me the final audit verdict and the shortcut debt.",
+      "expectations": [
+        "Routes to qa-auditor-core closeout for full audit and verdict",
+        "Shortcut inventory presented as one step of that audit",
+        "Standalone ledger not presented as a ship verdict"
+      ]
+    }
+  ],
+  "skill_name": "shortcut-debt"
+}

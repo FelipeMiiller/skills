@@ -1,10 +1,6 @@
 {
-  "(example)": {
-    "description": "Placeholder skills for testing the catalog and installer",
-    "name": "Example"
-  },
   "(kit)": {
-    "description": "The coordinated delivery kit: coordinator-workflow with its dependencies spec-driven, create-adr, grilling, qa-auditor-core, and living-docs",
+    "description": "The coordinated delivery kit: coordinator-workflow and its dependencies spec-driven, create-adr, grilling, qa-auditor-core, qa-frontend-playwright, shortcut-debt, living-docs, and agent-workspace-manager",
     "name": "Kit"
   },
   "(tools)": {

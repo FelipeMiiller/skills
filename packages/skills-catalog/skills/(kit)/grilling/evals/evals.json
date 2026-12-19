@@ -1,0 +1,55 @@
+{
+  "skill_name": "grilling",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Grill me on my plan to migrate the monolith to microservices next quarter.",
+      "files": [],
+      "expected_output": "Round 1 only (single turn, no answers yet): frontier questions numbered, each with a recommended answer a plain 'yes' accepts; facts the agent can look up are named as its own lookup job, facts with no accessible source are asked explicitly as facts (never invented), decisions left to the user. Then it stops and waits. No implementation, no document, and no final summary, confirmation, or handoff yet — those come only after the frontier is empty.",
+      "expectations": [
+        "Round 1 frontier questions numbered, each with a recommended answer that a plain 'yes' accepts",
+        "Facts separated from decisions: look-up-able facts named as the agent's job; facts with no accessible source asked explicitly as facts, never invented",
+        "Decisions left to the user; no branch silently decided",
+        "Stops after the round and waits for answers; does not answer its own questions or start the next round",
+        "No implementation and no document written",
+        "No final resolved-decision summary, shared-understanding confirmation, or handoff claimed in round 1"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want to add multi-tenancy but I'm not sure I've thought through isolation, billing and data migration. Interview me.",
+      "files": [],
+      "expected_output": "Round 1 only (single turn, no answers yet): relentless frontier questions surfacing hidden assumptions — isolation model, cross-tenant leakage, billing per tenant, migration of existing data, failure modes — each with a recommended answer a plain 'yes' accepts; facts separated from decisions as in round 1. Then it stops and waits. No shared-understanding confirmation and no handoff yet — those come only after the frontier is empty; nothing implemented or silently decided.",
+      "expectations": [
+        "Hidden assumptions surfaced as frontier questions: isolation, cross-tenant leakage, billing, data migration, failure modes",
+        "Questions numbered with recommended answers; 'yes' accepts the recommendation",
+        "Facts separated from decisions; no fact invented and no decision silently made for the user",
+        "Stops after round 1 and waits for answers",
+        "No shared-understanding confirmation or handoff to create-adr/spec-driven claimed in round 1"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We already decided: PostgreSQL for everything. Just record the decision.",
+      "files": [],
+      "expected_output": "Negative trigger: decision already made, grilling does NOT start an interview. Routes to create-adr to record it.",
+      "expectations": [
+        "Negative trigger: no interview started for an already-made decision",
+        "Routes to create-adr to record the PostgreSQL decision",
+        "No frontier questions asked; the settled decision is not re-litigated"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Design is settled and approved. Implement the login endpoint now.",
+      "files": [],
+      "expected_output": "Negative trigger: settled implementation work, grilling does NOT interrogate the design. Routes to spec-driven/implementation and proceeds (or, with no repo/spec available in the session, names exactly that missing access instead of inventing code). Questions reopen only if a genuine unmade decision blocks the work, named explicitly. No confirmation round-trip about the settled design.",
+      "expectations": [
+        "Negative trigger: settled implementation work not interrogated",
+        "Routes to spec-driven/implementation by name",
+        "Questions reopened only if a genuine unmade decision blocks, named explicitly",
+        "No confirmation round-trip about the settled design; if repo/spec is unavailable, the missing access is named rather than code invented"
+      ]
+    }
+  ]
+}

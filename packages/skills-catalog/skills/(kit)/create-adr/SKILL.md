@@ -93,9 +93,12 @@ one. File names are `NNNN-kebab-case-decision-title.md`.
    downsides. Pull what you can from the conversation, the code, and
    existing ADRs before asking; ask only for what is missing, in the
    user's language.
-2. **Check the glossary.** Use the project's canonical terms in the ADR.
-   If the decision introduces or renames a domain concept, update
-   `GLOSSARY.md` in the same pass (see below).
+2. **Check the glossary — and say so.** Use the project's canonical terms
+   in the ADR. If the decision introduces or renames a domain concept,
+   update `GLOSSARY.md` in the same pass (see below). Report the check
+   result explicitly in your reply even when nothing changes ("glossary
+   checked: no new canonical term — 'queue'/'job' are general
+   vocabulary"), so the check is never silently skipped.
 3. **Pick the format.** Default to the structured template in
    `references/adr-format.md`. Use the minimal template when the
    decision is simple and the alternatives carry no information worth
@@ -141,7 +144,8 @@ one. File names are `NNNN-kebab-case-decision-title.md`.
 Before saving, verify: title is a noun phrase, date and status present,
 context shows forces, decision tied to context, consequences include
 trade-offs, at least the real alternatives named, supersede links in
-place, file name and number follow the convention.
+place, file name and number follow the convention, and the glossary
+check result stated explicitly.
 
 ## Maintaining the glossary
 
@@ -216,3 +220,5 @@ project uses it.
 Adapted and rewritten by Felipe Miiller from Tech Leads Club's
 `create-adr` skill (CC-BY-4.0) and Matt Pocock's `domain-modeling`
 skill (MIT). See `NOTICE.md` in this folder.
+
+Deterministic check: `python3 scripts/lint-adr.py <adr-dir>` (Windows: `py -3 scripts/lint-adr.py <adr-dir>`) after writing or superseding an ADR.

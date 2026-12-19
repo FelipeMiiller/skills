@@ -222,7 +222,7 @@ Rule of thumb: **1 flow or concept per diagram**, short readable labels. The
 linter sanity-checks diagram type and bracket balance; rendering correctness
 is still yours to eyeball.
 
-## 10. Examples
+## Examples
 
 - Input: "Cart-recovery feature is done, consolidate the docs."
   Output: plugin `README.md` + parent map updated (1–2 sentences + link),
@@ -237,6 +237,18 @@ is still yours to eyeball.
   Output: docs describe the Postgres column only; ledger marks the cache
   requirement `superseded by delivered code`; conflict with the caching ADR
   reported with a superseding-ADR proposal via `create-adr`.
+
+## Error handling
+
+- Spec/ADR conflicts with delivered code: document the code, report the
+  conflict, propose a superseding ADR via `create-adr`; never silently
+  rewrite history.
+- Artifact only partially absorbed: name it partial, keep it, list what
+  remains; it is not a removal candidate.
+- Linter errors (broken links/anchors, ADR/spec citations, orphans): fix
+  before finishing, or report each remaining error with file and line.
+- Deletion requested vaguely ("clean up"): list fully absorbed files and
+  wait for explicit confirmation naming them.
 
 ## 11. Validation checklist before finishing
 

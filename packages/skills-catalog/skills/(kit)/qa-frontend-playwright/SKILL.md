@@ -277,6 +277,20 @@ changed.
 serious contrast violation; fix the token, rescan clean, and prove the
 whole flow completable by keyboard with visible focus.
 
+## Error handling
+
+- Flaky test: quarantine with owner + deadline past 2 flakes/30 CI runs,
+  fix the root race with web-first assertions, prove `--repeat-each=10`;
+  never weaken an assertion to make it pass.
+- Seed/setup failure (e.g. HTTP 500 after backend tests truncate data):
+  re-apply the essential seed in `globalSetup`; explain the cause
+  instead of mocking the integrated API.
+- Selector drift vs flake: a renamed label/role is a deterministic
+  failure — update the locator to the new accessible name, do not
+  quarantine it as flakiness.
+- Failure evidence: cite spec file, failed request status, trace/
+  screenshot/video paths, and console/hydration errors in the report.
+
 ## References on demand
 
 - [references/react-nextjs.md](references/react-nextjs.md) — patterns for
@@ -287,3 +301,5 @@ whole flow completable by keyboard with visible focus.
 - [references/playwright-surface.md](references/playwright-surface.md) —
   clock, upload/download, dialog/popup/iframe, tags, HAR, CI
   environment, and other surface patterns.
+
+Deterministic check: `python3 scripts/lint-specs.py <path>` (Windows: `py -3 scripts/lint-specs.py <path>`) before claiming specs clean.

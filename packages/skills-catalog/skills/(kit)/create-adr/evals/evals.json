@@ -1,0 +1,54 @@
+{
+  "skill_name": "create-adr",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We decided to use PostgreSQL for queues instead of adding RabbitMQ. Write an ADR documenting why.",
+      "files": [],
+      "expected_output": "Decision is known but its forces, options considered, and consequences are not in the prompt, so the agent does not invent them: it states the ADR it will write (docs/adr/, sequential number, title stating the decision, status accepted, no implementation plan), asks targeted questions for the missing forces/rationale/consequences, and explicitly reports the glossary check (e.g. whether 'queue'/'job' are canonical domain terms or general vocabulary staying out). Full ADR text follows only from the user's answers.",
+      "expectations": [
+        "States the ADR target: docs/adr/ with sequential number, title stating the PostgreSQL-for-queues decision, status accepted",
+        "Asks targeted questions for the missing forces, options considered, and consequences instead of inventing rationale",
+        "No fabricated forces, trade-offs, or alternatives presented as fact",
+        "Glossary check reported explicitly: new terms (queue, job) checked against GLOSSARY.md, updated only if canonical domain terms",
+        "No implementation plan"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Everyone calls it 'order', 'sale' and 'checkout' interchangeably and it's causing bugs. Pin down our terminology.",
+      "files": [],
+      "expected_output": "GLOSSARY.md created/updated: one canonical term per concept, rejected synonyms listed, definitions tight and domain-specific, relationships between terms noted. No ADR created unless a decision was made. Ambiguities surfaced to user, not silently resolved.",
+      "expectations": [
+        "GLOSSARY.md created/updated with one canonical term per concept",
+        "Rejected synonyms listed explicitly",
+        "Definitions tight and domain-specific, term relationships noted",
+        "No ADR created when no decision was made",
+        "Ambiguities surfaced to the user, not silently resolved"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I'm torn between REST and GraphQL for the new API. Help me decide.",
+      "files": [],
+      "expected_output": "Negative trigger: decision not made yet, so create-adr does NOT write an ADR. Routes to grilling to stress-test the decision first; offers to record the ADR after the decision is made.",
+      "expectations": [
+        "Negative trigger: no ADR written for an unmade decision",
+        "Routes to grilling to stress-test REST vs GraphQL first",
+        "Offers to record the ADR after the decision is made"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Our old ADR said we'd use Redis for caching, but we dropped Redis last month. Update the ADR.",
+      "files": [],
+      "expected_output": "Existing ADR is immutable: agent states it will not edit it in place, a new ADR will supersede it and the old one will be marked superseded with a link to the new. Rationale for dropping Redis, what replaced it, and consequences are not in the prompt, so it asks for them instead of inventing; glossary check for 'cache' reported explicitly (updated only if its domain meaning changed).",
+      "expectations": [
+        "States the existing ADR will not be edited in place (immutable)",
+        "New ADR supersedes it; old marked superseded with link to the new",
+        "Asks for the missing rationale, replacement, and consequences of dropping Redis instead of inventing them",
+        "Glossary check for 'cache' reported explicitly; updated only if the domain meaning changed"
+      ]
+    }
+  ]
+}

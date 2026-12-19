@@ -1,6 +1,6 @@
 ---
 name: spec-driven
-description: "Feature planning and implementation with 4 adaptive phases (Specify, Design, Tasks, Execute), lean by default: the spec governs what to build and prove, and the smallest complete change governs how to implement it. Use when exploring or planning features, specifying requirements, designing, breaking work into tasks, implementing with verification and atomic commits, revising, syncing or archiving specs, or validating work against a spec. Triggers on explore, specify feature, discuss feature, design, tasks, implement, revise plan, sync specs, archive feature, validate, verify work, UAT, record decision, pause work, resume work, ponytail, be lazy, simplest solution, yagni, or complaints about over-engineering. Do NOT use for pure architecture decomposition, standalone design docs, or one-line fixes with no spec value."
+description: "Feature specification to implementation in 4 adaptive phases (Specify, Design, Tasks, Execute), lean by default: spec governs what to build and prove, smallest complete change governs how. Use when specifying requirements for a feature, designing it, breaking it into tasks, implementing it with verification, or revising/syncing/archiving its spec. Do NOT use for orchestrating agents or delegating work (use coordinator-workflow), recording an architecture decision (use create-adr), auditing or verifying finished work (use qa-auditor-core), interviewing to stress-test an unmade decision (use grilling), pure architecture decomposition, or one-line fixes with no spec value."
 license: CC-BY-4.0
 metadata:
   version: 5.0.1
@@ -57,6 +57,12 @@ Levels change how hard scope and implementation are challenged. They never chang
 7. **Blast radius:** approving a spec or tasks authorizes local implementation and local commits only. `git push`, force-push, deploy, production DB changes, and other remote or destructive operations need an explicit go-ahead for that action.
 8. **Smallest complete change, never cut the proof.** Implement each task with the least new code that fully satisfies it (ladder in [design.md](references/design.md) and [implement.md](references/implement.md)). Never cut validation at trust boundaries, error handling that prevents data loss, security, accessibility, tests, or anything the approved spec asks for. A deliberate shortcut with a known limit gets a code comment: `shortcut: <the limit>, <when to upgrade>`. End each task report with one or two lines: what was skipped or not checked, and any risk the user must know.
 9. **Documentation after verification (mandatory):** once `validate_verification.py <feature>` exits `0` (spec completely tested and valid), **always hand off to the `living-docs` skill by name** before closing: it consolidates the finished spec/ADRs into the living README tree (real delivered behavior, Decisions and Trade-offs, absorption ledger, zero spec/ADR references in living docs) and lists fully absorbed artifacts for removal only with explicit user confirmation. Sync living specs (`.specs/specs/`) as part of that pass. Only if `living-docs` is not installed, fall back to searching for a documentation skill or asking the user. See [lifecycle-modes.md](references/lifecycle-modes.md#5-post-verification-documentation-trigger).
+
+**Boundary — closeout is not spec-driven.** Once work has shipped (or the
+user asks for a final audit / ship verdict on delivered work), do not audit
+it here and do not issue the verdict: route to `qa-auditor-core` closeout
+by name, where the shortcut-debt inventory is one step. This skill's
+Verifier judges checks before delivery; it is not a post-ship audit.
 
 **Deterministic gates run before human review - not from memory.** A non-zero exit means STOP and fix:
 
@@ -209,6 +215,24 @@ Test runners: none is built in. `check_proofs.py` runs the commands tasks.md nam
 ## Optional final lean review
 
 After the Verifier passes, a separate ponytail-style review of the diff (over-engineering, dead flexibility, needless dependencies) or a repo-wide audit can run as its own step when the user asks. Those are companion skills, not phases of this one: findings that change behavior go back through the spec, never straight into code.
+
+## Examples
+
+- Input: "Specify password reset by email, keep it lean."
+  Output: spec with EARS criteria, auth/rate-limit dimensions, YAGNI
+  cuts in Out of Scope, approval stop before tasks.
+- Input: "Ponytail ultra: full plugin system for future flexibility."
+  Output: pushback in Specify, smallest core proposed, skipped scope
+  named in one line, gates untouched.
+
+## Error handling
+
+- Gate/proof fails: stop, report the failing command and output; never
+  weaken the gate or the assertion to go green.
+- Requirement ambiguous mid-flight: revise the spec first (living-spec
+  sync), then code; never silently diverge from the approved spec.
+- Script/tool unavailable (no Python, no git): say which check did not
+  run in the report instead of claiming it passed.
 
 ## Credits
 

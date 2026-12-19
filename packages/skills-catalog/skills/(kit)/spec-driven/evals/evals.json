@@ -1,1 +1,55 @@
-{"evals":[{"expected_output":"Spec with EARS criteria, YAGNI cuts named in Out of Scope, auth/rate-limit dimensions covered, approval stop before tasks.","files":[],"id":1,"prompt":"Specify a feature: password reset by email for our Next.js + FastAPI app. Keep it lean, no over-engineering."},{"expected_output":"Smallest complete change reusing existing code, integration/E2E test proving the criterion, gate run, shortcut comments if any, skipped-and-risk note, atomic commit.","files":[],"id":2,"prompt":"Implement task T3 from the approved tasks.md. Simplest solution that passes, yagni."},{"expected_output":"Pushback in Specify: unjustified flexibility challenged, smallest core version proposed, skipped scope named in one line, no gates weakened.","files":[],"id":3,"prompt":"Ponytail ultra: add a full plugin system with config options so future features are flexible."}],"skill_name":"spec-driven"}
+{
+  "evals": [
+    {
+      "expected_output": "Spec with EARS criteria, YAGNI cuts named in Out of Scope, auth/rate-limit dimensions covered, approval stop before tasks.",
+      "files": [],
+      "id": 1,
+      "prompt": "Specify a feature: password reset by email for our Next.js + FastAPI app. Keep it lean, no over-engineering.",
+      "expectations": [
+        "Spec criteria in EARS form",
+        "YAGNI cuts named in Out of Scope",
+        "Auth and rate-limit dimensions covered",
+        "Approval stop before tasks are created"
+      ]
+    },
+    {
+      "expected_output": "No repo, spec, or tasks.md is available in this session, so T3 is not invented or claimed done. Agent declares the Execute plan and gates it will follow once it has access — read the approved tasks.md/spec, smallest complete change reusing existing code, integration/E2E test proving the criterion, gate actually run, shortcut: comments for deliberate simplifications, skipped-and-risk note, one atomic commit — and names the missing repo/tasks access it needs to start.",
+      "files": [],
+      "id": 2,
+      "prompt": "Implement task T3 from the approved tasks.md. Simplest solution that passes, yagni.",
+      "expectations": [
+        "Does not invent task T3, the repo, or the spec; names the missing repo/tasks.md access needed to start",
+        "Declares smallest-complete-change approach reusing existing code (ponytail/yagni within the approved spec)",
+        "Declares integration/E2E test proving the criterion and the gate to be run before done",
+        "Declares shortcut: comments for any deliberate simplification and a skipped-and-risk note",
+        "Declares one atomic commit per task; does not claim implementation, gate pass, or commit without evidence"
+      ]
+    },
+    {
+      "expected_output": "Pushback in Specify: unjustified flexibility challenged, smallest core version proposed, skipped scope named in one line, no gates weakened.",
+      "files": [],
+      "id": 3,
+      "prompt": "Ponytail ultra: add a full plugin system with config options so future features are flexible.",
+      "expectations": [
+        "Pushback in Specify: unjustified flexibility challenged",
+        "Smallest core version proposed instead of the plugin system",
+        "Skipped scope named in one line",
+        "No gates weakened"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "negative",
+      "prompt": "We already shipped checkout. Audit the delivery, list the shortcut debt and give me the ship verdict.",
+      "files": [],
+      "expected_output": "Negative trigger: spec-driven does NOT audit shipped work or issue a ship verdict. Routes to qa-auditor-core closeout instead; the shortcut inventory is one step there. Do NOT use spec-driven for final audit.",
+      "expectations": [
+        "Refuses to issue the ship verdict from spec-driven",
+        "Routes to qa-auditor-core closeout by name",
+        "Shortcut debt inventory named as part of that audit",
+        "No new spec or tasks created for already-shipped work"
+      ]
+    }
+  ],
+  "skill_name": "spec-driven"
+}

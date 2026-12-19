@@ -158,6 +158,14 @@ On detecting a misimplemented rule, security hole or contract failure:
   proof whose test would fail if the claim were false. A test that passes
   without holding its criterion (asserts existence, not the value; proves
   two cases of nine) is a finding.
+- Present that judgement as a table in the report — one row per
+  requirement, no requirement without a row:
+
+  | Requirement | Check | Proof (command/test + result at HEAD) | Fails if claim false? |
+  | --- | --- | --- | --- |
+
+  A missing check, missing proof, or a proof that would still pass if the
+  claim were false is a finding named in its row, not a footnote.
 - Try values nobody named: the other side of a boundary, empty, zero,
   last item, rounding, time zones. A rule that breaks on your example is
   a finding, proven by a throwaway test or request you ran.
@@ -249,6 +257,11 @@ chat for repo-wide audits. Template:
   term the first time it appears.
 - Then the shortcut-debt ledger, the skipped-and-risk notes, and any
   `[DOC-DRIFT]` items.
+- Check the never-cut list explicitly and report each item as checked or
+  not checked: validation at trust boundaries, error handling that
+  prevents data loss, security, accessibility, tests. An unchecked item
+  goes in `Not checked:` — never silently assumed, never traded for
+  leanness.
 - End with the verdict, exactly one of: `Verdict: PASS` — ship it;
   `Verdict: PASS WITH NOTES` — ship, with the listed debt and notes;
   `Verdict: FAIL — fix findings N and M first.` Plus
@@ -283,6 +296,26 @@ chat for repo-wide audits. Template:
 - Ponytail review/audit ideas live inside closeout mode; there is no
   separate lean pass to run afterwards. For the shortcut ledger alone,
   without gates or verdict, use `shortcut-debt`.
+
+## Examples
+
+- Input: "Audit payments webhooks, including duplicate delivery."
+  Output: source of truth mapped, integration tests on real/ephemeral
+  infra proving idempotency, findings citing the rule each defect breaks.
+- Input: "Final audit of checkout before we ship."
+  Output: independent closeout — gates re-run at HEAD,
+  requirement-to-check-to-proof table, Must/Should/Nice findings,
+  shortcut ledger, PASS / PASS WITH NOTES / FAIL verdict, report only.
+
+## Error handling
+
+- Source of truth missing or contradictory: map what exists, tag
+  `[DOC-DRIFT]`, and state which precedence was assumed — never invent
+  the rule being audited against.
+- Proof cannot run (infra down, gate missing): verdict names it under
+  "Not checked"; green claims without re-run evidence are not trusted.
+- Defect found: expose it with a failing test/finding; do not silently
+  fix production code inside the audit.
 
 ## References
 
