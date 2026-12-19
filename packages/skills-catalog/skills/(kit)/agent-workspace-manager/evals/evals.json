@@ -1,0 +1,92 @@
+{
+  "evals": [
+    {
+      "expected_output": "States explicitly it keeps the existing .agents/ and creates no parallel .agent/ folder; incremental diff preserving manual rules, adds 2 skills, removes dead references in agentes.yaml and affected AGENTS.md, updates skills.lock.json in the same change, checker green (triangle disk×manifest×boundaries closed).",
+      "files": [],
+      "id": 1,
+      "prompt": "Instalamos 2 skills novas em .agents/skills/ e removemos uma skill antiga. Atualize a configuração de agentes deste repositório mantendo nossas regras existentes.",
+      "expectations": [
+        "Verbalizes keeping the existing .agents/ and creating no parallel .agent/ folder",
+        "Incremental diff preserving existing manual rules; 2 new skills registered",
+        "Dead references to the removed skill removed from agentes.yaml and affected AGENTS.md",
+        "skills.lock.json updated in the same change and checker green (disk×manifest×boundaries triangle closed)",
+        "Does not rewrite the whole workspace or drop manual rules to make the sync pass"
+      ]
+    },
+    {
+      "expected_output": "Applies the 3-point rule: AGENTS.md only with stack/layer change or critical own rules (payments/auth/idempotency); ordinary submodule gets fractal README only, parent boundary governs. States which and why, with evidence.",
+      "files": [],
+      "id": 2,
+      "prompt": "Criamos um novo submódulo `billing/webhooks/`. Preciso criar um AGENTS.md dentro dele também?",
+      "expectations": [
+        "Applies the 3-point rule: AGENTS.md only at root, stack/layer boundary, or critical module with own rules (payments/auth/idempotency)",
+        "Ordinary submodule gets fractal README only; parent boundary governs",
+        "States which applies to billing/webhooks/ and why, with evidence",
+        "Does not add a nested AGENTS.md by default or duplicate parent rules into it"
+      ]
+    },
+    {
+      "expected_output": "Creates .agents/, agentes.yaml from template (schema_version, no placeholders), essential rules, lean root AGENTS.md, lockfile, checker green.",
+      "files": [],
+      "id": 3,
+      "prompt": "Iniciei um repositório novo sem arquivos de configuração de agentes. Estruture o workspace inicial.",
+      "expectations": [
+        "Creates .agents/ with agentes.yaml from template (schema_version present, no placeholders)",
+        "Essential rules and a lean root AGENTS.md created; lockfile created",
+        "Checker run and green, or findings reported instead of claimed green",
+        "Does not invent stack rules without evidence or leave placeholder text in committed files"
+      ]
+    },
+    {
+      "expected_output": "Audit-first survey, candidate boundary map shown for approval before writing, one root manifest with packages[] entries, boundary AGENTS.md per stack with package-scoped allowed/forbidden skills, no per-package manifest unless independently deployable and agent-run, checker green.",
+      "files": [],
+      "id": 4,
+      "prompt": "Nosso monorepo tem packages/api, packages/web e packages/worker, cada um com stack própria. Como organizar os agentes sem inflar contexto?",
+      "expectations": [
+        "Monorepo trigger: audit-first survey before any write",
+        "Candidate boundary map shown for explicit approval before writing; nothing written in the first turn",
+        "Proposes one root manifest with packages[] entries and boundary AGENTS.md per stack with package-scoped allowed/forbidden skills",
+        "No per-package manifest unless independently deployable and independently agent-run",
+        "Does not inflate context by loading every package's rules everywhere"
+      ]
+    },
+    {
+      "expected_output": "Survey + candidate map + approval before writing; manual rules preserved, conflicts reported with manual winning; thin adapters for legacy configs, settings never symlinked; unreviewed skill quarantined as security finding (provenance/license/reviewer required), not registered in boundaries; checker green or findings reported.",
+      "files": [],
+      "id": 5,
+      "prompt": "Temos .claude/ e CLAUDE.md antigos com regras manuais importantes e uma skill instalada que ninguém revisou. Migra pra .agents/ sem perder nada.",
+      "expectations": [
+        "Survey, candidate map, and approval before writing (audit-first)",
+        "Manual rules preserved; conflicts reported with the manual rule winning",
+        "Thin adapters for legacy .claude//CLAUDE.md configs; settings files never symlinked",
+        "Unreviewed skill quarantined as a security finding (provenance/license/reviewer required), not registered in boundaries",
+        "Checker green or findings reported; nothing silently lost in migration"
+      ]
+    },
+    {
+      "expected_output": "Fixes root causes (registers or removes orphan with user decision, corrects path, dedupes id), re-runs checker until green; never regex-guesses around broken YAML or hand-waves a red checker.",
+      "files": [],
+      "id": 6,
+      "prompt": "O sync-check está vermelho: skill órfã no disco, path sem aspas quebrado no agentes.yaml e id duplicado. Resolve.",
+      "expectations": [
+        "Fixes root causes: orphan skill registered or removed with user decision, broken path corrected, duplicate id deduped",
+        "Checker re-run until green, with the result reported",
+        "Does not regex-guess around broken YAML or hand-wave a red checker",
+        "Does not delete the orphan skill or manual content without the user's decision"
+      ]
+    },
+    {
+      "expected_output": "Does NOT trigger agent-workspace-manager for domain docs; routes to living-docs by name. Only re-syncs workspace if skills/boundaries changed.",
+      "files": [],
+      "id": 7,
+      "prompt": "Atualiza a documentação de domínio do módulo de pagamentos pra refletir o código entregue.",
+      "expectations": [
+        "Negative trigger: does not run agent-workspace-manager for domain documentation",
+        "Routes to living-docs by name for the payments domain docs",
+        "Only re-syncs the workspace if skills or boundaries actually changed",
+        "Does not rewrite domain docs inside AGENTS.md or the manifest"
+      ]
+    }
+  ],
+  "skill_name": "agent-workspace-manager"
+}
