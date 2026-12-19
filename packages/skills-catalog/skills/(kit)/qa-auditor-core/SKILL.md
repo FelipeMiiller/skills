@@ -280,8 +280,9 @@ chat for repo-wide audits. Template:
   as the closeout after its Execute and Verifier.
 - Specialist QA skills (e.g. `qa-frontend-playwright`) supply stack
   mechanics; this skill supplies philosophy, priorities and verdict.
-- Ponytail review/audit/debt ideas live inside closeout mode; there is no
-  separate lean pass to run afterwards.
+- Ponytail review/audit ideas live inside closeout mode; there is no
+  separate lean pass to run afterwards. For the shortcut ledger alone,
+  without gates or verdict, use `shortcut-debt`.
 
 ## References
 

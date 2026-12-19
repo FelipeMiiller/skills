@@ -105,7 +105,7 @@
       ],
       "author": "Felipe Miiller",
       "version": "2.0.0\n  author: Felipe Miiller",
-      "contentHash": "33a9597ed2ade5c871fa6543b1ce4dca16bc49d399b0ae976fbdd844bc78e25c"
+      "contentHash": "b44d471d08b7538044bd2981382a39844887bb47d456cf7fe4c784420981fc18"
     },
     {
       "name": "qa-frontend-playwright",
@@ -122,6 +122,20 @@
       "author": "Felipe Miiller",
       "version": "1.1.0\n  author: Felipe Miiller",
       "contentHash": "a5d1f7efedc7a866aad9d6999d8cd5c55e9bc8069eab6591eae102e1665b1446"
+    },
+    {
+      "name": "shortcut-debt",
+      "description": "One-shot ledger of every deliberate shortcut marked in code: scan shortcut: and legacy ponytail: comments, report each with its ceiling and upgrade trigger, flag no-trigger rot risk. Use when the user says list the shortcuts, shortcut debt, ponytail debt, what did we defer, what shortcuts are in this repo, or asks which simplifications are waiting to be revisited. Do NOT use for a full delivery audit or verdict (use qa-auditor-core closeout), implementing or planning work (use spec-driven), or fixing the shortcuts themselves.",
+      "category": "kit",
+      "path": "(kit)/shortcut-debt",
+      "files": [
+        "NOTICE.md",
+        "SKILL.md",
+        "evals/evals.json"
+      ],
+      "author": "Felipe Miiller",
+      "version": "1.0.0\n  author: Felipe Miiller",
+      "contentHash": "d20f4c490cf9b5c60470e8f982353387be687b72def4798c2ac8a527e01895b3"
     },
     {
       "name": "skill-creator",
