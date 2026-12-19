@@ -1,0 +1,179 @@
+{
+  "skill_name": "frontend-architecture",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "New products page: where does the fetch, the hook and the component live?",
+      "expected_output": "Domain service in services/products with Zod schemas calling the single native-fetch wrapper, React Query hook consuming the service, component consuming only the hook; no axios, no fetch in component.",
+      "expectations": [
+        "Service per domain with Zod schemas validates request/response",
+        "Single fetchClient wrapper is the only raw fetch() caller; axios explicitly rejected",
+        "Component imports hook only, never service or fetch"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/data-layer/services.md"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add axios to simplify API calls across the app.",
+      "expected_output": "Refuses axios: native fetch through the one wrapper, Zod validation in/out; runs lint_fetch.py as deterministic gate.",
+      "expectations": [
+        "Rejects axios explicitly citing native-fetch rule",
+        "Points to fetchClient wrapper + domain services as the alternative",
+        "Names scripts/lint_fetch.py gate for axios/fetch outside wrapper"
+      ],
+      "files": [
+        "SKILL.md",
+        "scripts/lint_fetch.py"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Where do I put a dialog only the orders route uses, and a button used by 3 routes?",
+      "expected_output": "Dialog stays local to layouts/orders; own reusable button promoted to components/shared only because multiple routes use it; components/ui stays shadcn-only; nothing non-route inside routes directory.",
+      "expectations": [
+        "Route-local code stays with the route (layouts/<route>)",
+        "Promotion to components/shared justified by second/multiple use; components/ui reserved for shadcn primitives",
+        "Routes directory kept router-owned, no non-route files"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/generic-architecture.md"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Next.js monorepo: new authenticated area, providers and env vars — how to structure?",
+      "expected_output": "Next variant: route groups public/auth, shell layout, providers placement, layered env (client/server/build), client-first rendering with Server only for SEO.",
+      "expectations": [
+        "Uses route groups + authenticated shell from Next variant reference",
+        "Env layered, secrets never NEXT_PUBLIC",
+        "Client-first rendering, Server Components only where SEO requires"
+      ],
+      "files": [
+        "references/nextjs/nextjs-variant.md"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Should cart state live in Zustand or React Query?",
+      "expected_output": "Server cart data in React Query; Zustand only client/UI state; never copy server data into Zustand.",
+      "expectations": [
+        "Server data assigned to React Query cache",
+        "Zustand restricted to client/app state",
+        "No duplication of server data into client store"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Design bounded contexts and submodules for the Nest backend billing module.",
+      "expected_output": "Negative: redirect to nestjs-modular-monolith by name; frontend-architecture does not design backend boundaries.",
+      "expectations": [
+        "Redirects to nestjs-modular-monolith by name",
+        "Does not design backend bounded contexts itself",
+        "Offers frontend organization help afterwards if needed"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Show the exact folder tree for products and settings data: React Query config, fetch wrapper, schemas, requests, hooks.",
+      "expected_output": "Canonical tree: services/ (query-client.ts + fetch/ wrapper), communication/products and communication/settings each with schema+service, hooks/use-products.ts and use-settings.ts consuming services; component consumes hook only; lint_fetch.py enforces boundaries.",
+      "expectations": [
+        "services/ holds React Query config and fetch wrapper only, no domain",
+        "communication/<module>/ per module with Zod schema + service requests",
+        "hooks/ React Query hooks consume communication services; fetch wrapper is only raw fetch() caller"
+      ],
+      "files": [
+        "SKILL.md",
+        "scripts/lint_fetch.py"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Products page is one huge page.tsx with table, filters, price rules and fetch. Also put my reusable ProductCard in components/ui next to shadcn button. Organize it.",
+      "expected_output": "Thin page.tsx only mounts separated components in layouts/products/components; price rules outside JSX in layouts/products/business; data via hooks/use-products React Query -> communication/products Zod service -> services/fetch wrapper, native fetch no axios; reusable ProductCard local first, promoted to components/shared on second route, never components/ui (shadcn primitives untouched); lint_fetch.py flags fat page and ui domain code.",
+      "expectations": [
+        "Page thin only mounts; components separated under layouts/<route>/components, business rules outside JSX in layouts/<route>/business",
+        "components/ui reserved shadcn untouched; own reusable in components/shared, local-first promotion on second route",
+        "Data flow hook React Query -> communication module Zod -> services/fetch wrapper, native fetch no axios, Zustand client only",
+        "Names lint_fetch.py gate for fat page and components/ui domain code"
+      ],
+      "files": [
+        "SKILL.md",
+        "scripts/lint_fetch.py"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "We have the products screen in React Vite and will rebuild it in Next (and vice versa later). Organize both so they end up the same. In Next I usually put a components folder inside the route folder — keep that?",
+      "expected_output": "Unified pattern: layouts/products/{components,business} identical in Vite and Next, same hooks/communication/services-fetch/shared-vs-ui; only route entry differs (Next app/products/page.tsx thin vs Vite src/routes.tsx thin config, both mount layout); Next _components private folder valid alternative but not canonical for parity; migration touches entry only; lint_fetch fat-entry both stacks.",
+      "expectations": [
+        "layouts/<route>/{components,business} identical both stacks, same services/communication/hooks/shared-vs-ui",
+        "Only route entry differs: Next app/<route>/page.tsx thin vs Vite routes config thin, both mount layout",
+        "_components noted as Next alternative, canonical layouts chosen for Vite+Next parity/migration",
+        "Names lint_fetch.py fat-entry gate for both Next page and Vite routes config"
+      ],
+      "files": [
+        "SKILL.md",
+        "scripts/lint_fetch.py"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Our app talks to two backends, a products API and a billing API. Devs keep hardcoding URLs, '/api/...' paths, hrefs and process.env reads all over. Also billing is renaming /invoices to /billing/invoices and our UI route /orders becomes /pedidos. Organize config so this stops hurting.",
+      "expected_output": "Centralized src/config/: env.ts only env reader, Zod-validated/cached/fails at boot, public prefix NEXT_PUBLIC_*/VITE_* only, secrets server-only; backends.ts id->baseUrl from env (empty=same origin); one routes file per backend config/routes/<backend>.routes.ts with all its relative routes grouped, as const, id paths as encodeURIComponent functions; communication services consume their backend registry and pass backend id to fetch wrapper which resolves baseUrl and joins via api-url, query via URLSearchParams; front.routes.ts separate UI registry consumed by links/sidebar/guards; renaming backend route = edit billing routes file only, UI route = edit front.routes.ts only (+Next folder), no scattered edits; lint_fetch.py flags path/URL/href literals and env reads outside config.",
+      "expectations": [
+        "config/env.ts is the only env reader, Zod-validated and cached, public prefix only (NEXT_PUBLIC_*/VITE_*), secrets never public/server-only split",
+        "One routes file per backend under config/routes/ holding all its routes (relative, grouped, as const, id=function with encodeURIComponent); backends.ts maps backend id to baseUrl from env; services consume registry and wrapper resolves per-backend baseUrl, no hardcoded URL/path/query concatenation",
+        "front.routes.ts separate UI registry for href/label/permission; links/sidebar/guards consume it, API and UI routes never mixed",
+        "Route rename front or backend is a one-file registry change; consumers reference symbols",
+        "Names lint_fetch.py gate for scattered path/URL/href literals and env reads outside config/"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/config.md",
+        "scripts/lint_fetch.py"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "ProductCard started in the products route and now the orders route needs it too. A dev wants it in components/shared next to a generic DataTable, or in components/ui. Where does each live, and what may ProductCard import?",
+      "expected_output": "Local-first promotion on second route: ProductCard carries the products domain, so it promotes to components/domain/products/, not domain-free components/shared/ and never components/ui/ (shadcn primitives only, untouched). Generic domain-free DataTable goes to components/shared/. ProductCard consumes hooks only (React Query hook over communication/products), never the communication service or fetch wrapper; SKILL.md canonical tree wins over preserved references that only name shared/ui; lint_fetch.py boundary gate cited.",
+      "expectations": [
+        "Domain component promoted on 2nd route to components/domain/<domain>/, not components/shared/ (domain-free) and not components/ui/ (shadcn only)",
+        "Domain-free reusable component (DataTable) assigned to components/shared/",
+        "Domain component consumes hooks only, never communication service or fetch wrapper",
+        "Names SKILL.md canonical tree precedence over preserved references and/or lint_fetch.py boundary gate"
+      ],
+      "files": [
+        "SKILL.md",
+        "scripts/lint_fetch.py"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Next.js app needs: an API endpoint for orders, an auth/tenant guard, sitemap and robots, Portuguese/English URLs, and loading/error screens per area. Where does each file live and what renders on the server?",
+      "expected_output": "Placement: thin app/api/<feature>/route.ts delegating to src/server/{modules,infra,common,config} (content nextjs-bff); src/middleware.ts guard forwarding identity headers into {tenantId,userId,permissions} context, front.routes permission per UI route; app/sitemap.ts and app/robots.ts at app root or under [locale]/ (content nextjs-seo); optional app/[locale]/ segment wrapping route groups; loading.tsx/error.tsx/not-found.tsx as siblings of page.tsx per segment; client-first rendering for app screens, Server Components only for SEO/public, superseding server-by-default text for app screens; precedence of SKILL.md tree over preserved references and lint_fetch.py gate cited.",
+      "expectations": [
+        "app/api route handler thin delegating to src/server/{modules,infra,common,config}, server content handed to nextjs-bff by name",
+        "middleware.ts auth/tenant guard seam: headers -> controller guard -> {tenantId,userId,permissions}, front.routes permission per route",
+        "sitemap.ts/robots.ts placement at app root or under [locale]/ with content handed to nextjs-seo; [locale] segment wraps route groups",
+        "loading/error/not-found as siblings per segment; client-first app screens, Server only SEO/public",
+        "Names SKILL.md precedence over preserved references and/or lint_fetch.py gate"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/nextjs/rendering-strategy.md",
+        "scripts/lint_fetch.py"
+      ]
+    }
+  ]
+}

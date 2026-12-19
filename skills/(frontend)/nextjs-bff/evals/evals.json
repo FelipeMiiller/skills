@@ -1,0 +1,98 @@
+{
+  "skill_name": "nextjs-bff",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a Next endpoint listing dashboard orders from Postgres.",
+      "expected_output": "Thin Route Handler -> controller (session + Zod query) -> service -> Drizzle; typed error envelope matching frontend wrapper; server-only boundary.",
+      "expectations": [
+        "Route Handler thin, logic in controller/service layers",
+        "Zod validates input, session/auth checked in controller/middleware",
+        "Drizzle access in infra/service, handler never queries DB directly"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/back-routes.md"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Call the payments provider API from the BFF.",
+      "expected_output": "Adapter in infra/external behind route registry, native fetch with timeout, Zod response schema, provider shape never leaks to modules.",
+      "expectations": [
+        "External adapter + registry entry, no scattered URLs",
+        "Timeout and typed error mapping for provider failure",
+        "Zod validates provider response before module use"
+      ],
+      "files": [
+        "references/external-routes.md"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Should we build the whole billing domain inside Next server modules instead of Nest?",
+      "expected_output": "BFF serves this frontend; standalone domain backend with bounded contexts goes to nestjs-modular-monolith/nestjs-expert; do not grow second backend in Next.",
+      "expectations": [
+        "Distinguishes BFF scope from standalone backend",
+        "Redirects bounded-context design to nestjs-modular-monolith by name",
+        "Keeps Next server modules to frontend-serving aggregation/session/shaping"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Server action to update profile, with validation and auth.",
+      "expected_output": "Server action validates with Zod, checks session server-side, delegates to service, returns typed result/error; no client-trusted ids.",
+      "expectations": [
+        "Zod validation inside the action, not only client",
+        "Session/auth verified server-side",
+        "Delegates to service layer, typed error result"
+      ],
+      "files": [
+        "references/server-actions.md"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Build the dashboard UI components and hooks consuming this endpoint.",
+      "expected_output": "Negative: redirect to react (and frontend-architecture for layers) by name; nextjs-bff is server-only.",
+      "expectations": [
+        "Redirects UI/hooks to react by name",
+        "Does not build client components itself",
+        "Offers the endpoint contract for the frontend to consume"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Add rate limiting and a tenant guard to the BFF API, plus OAuth login with Passport and a welcome e-mail.",
+      "expected_output": "Rate limit + tenant guard in middleware (envelope for API), controller re-checks tenant, Passport strategies in infra/auth, mail adapter in infra/mail, typed Exception never throw new Error.",
+      "expectations": [
+        "Rate limit and tenant guard in middleware, API gets envelope not redirect",
+        "Passport/OAuth in infra/auth, mail in infra/mail adapter",
+        "Never throw new Error, typed Exception with status"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/middleware.md"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "We now call a second backend (billing) besides the BFF. Where do its routes go, and what changes when billing renames /invoices?",
+      "expected_output": "One routes file per backend in config/routes/, backends.ts entry + env var; rename is one-file registry change; consumers reference symbol.",
+      "expectations": [
+        "config/routes/billing-api.routes.ts separate file, backends.ts + env entry",
+        "Rename touches registry only, consumers use symbol",
+        "Billing routes not in bff.routes.ts nor server external.routes.ts"
+      ],
+      "files": [
+        "references/back-routes.md"
+      ]
+    }
+  ]
+}

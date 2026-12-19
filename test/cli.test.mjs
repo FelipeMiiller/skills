@@ -9,7 +9,7 @@ const bin = new URL('../bin/skills.mjs', import.meta.url).pathname;
 const run = (args, cwd) => execFileSync('node', [bin, ...args], { cwd, encoding: 'utf8' });
 
 test('list shows catalog', () => {
-  assert.match(run(['list']), /14 skill\(s\)/);
+  assert.match(run(['list']), /16 skill\(s\)/);
 });
 test('search filters', () => {
   assert.match(run(['search', 'postgres']), /sql-expert/);

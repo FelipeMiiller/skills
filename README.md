@@ -13,7 +13,7 @@ npx github:FelipeMiiller/skills add grilling create-adr --target .muse/skills
 
 ## Structure
 
-- `skills/(category)/<name>/SKILL.md` — the 14 skills (kit, tools, architecture, database, backend, frontend)
+- `skills/(category)/<name>/SKILL.md` — the 16 skills (kit, tools, architecture, database, backend, frontend)
 - `bin/skills.mjs` — the whole CLI: one zero-dependency Node file (list / search / add)
 - `registry.json` — generated catalog the CLI reads
 - `tools/` — Python validators (stdlib only) + registry generator

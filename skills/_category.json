@@ -8,7 +8,7 @@
     "name": "Tools"
   },
   "(architecture)": {
-    "description": "Architecture skills: modular monolith design, bounded contexts, and module boundaries",
+    "description": "Architecture skills: modular monolith design, bounded contexts, module boundaries, and frontend organization (Vite + Next.js)",
     "name": "Architecture"
   },
   "(database)": {
@@ -20,7 +20,7 @@
     "name": "Backend"
   },
   "(frontend)": {
-    "description": "Frontend skills: React client-side composition, hooks, performance, forms, and state",
+    "description": "Frontend skills: React client-side composition, hooks, performance, forms, state, and Next.js BFF server modules",
     "name": "Frontend"
   }
 }
