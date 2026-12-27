@@ -79,6 +79,19 @@ mechanical, well-closed tasks. Before heavy dispatch, probe quota and
 health minimally when supported; on failure shrink, switch with user
 agreement, or escalate.
 
+## Token and quota guardrails
+
+Prevent token burn without proportional progress:
+
+| Red flag | Mandatory fix |
+| --- | --- |
+| Micro-turns per tiny file | Batch by cohesive phase/module; chain build + tests + commit |
+| Repeated full global builds | Run filtered tests while iterating; full global build once at phase close |
+| Re-reading whole files | Read only the needed line range once; keep compact notes |
+| Verbose logs in chat history | Redirect: `cmd > /tmp/gate.log 2>&1 && echo OK \|\| tail -n 30 /tmp/gate.log` |
+| Truncated output from `thinking` burn | Shrink batch, switch model/tier with user agreement, or use strict output cap; never resend blindly |
+| Unprobed external CLI / heavy batch | Run minimal health/quota probe first (e.g. tiny `--max-tokens` probe) before sending large payload |
+
 ## Anti-patterns
 
 | Anti-pattern | Why it fails | Fix |

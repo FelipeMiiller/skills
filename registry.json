@@ -50,7 +50,7 @@
     {
       "name": "nestjs-expert",
       "category": "backend",
-      "description": "NestJS backend expert (default Express adapter) — DI, request lifecycle, errors, validation, security, performance, microservices, build/runtime ESM-CJS pragmas, integration/E2E testing, and complete Swagger/OpenAPI documentation. Use when the user asks \"como faço X no NestJS\", \"NestJS best practices\", \"NestJS review\", \"build quebrou ERR_MODULE_NOT_FOUND\", \"criar testes backend\", \"completar o Swagger\", or implements/reviews any NestJS feature, DTO, controller, or test. Do NOT use for modular monolith / bounded context architecture design (use nestjs-modular-monolith), PostgreSQL schema/query/migration design (use sql-expert), feature specification before code (use spec-driven), final audit (use qa-auditor-core), or frontend/Next.js work.",
+      "description": "NestJS backend expert (default @nestjs/platform-node / NodeAdapter) — DI, request lifecycle, errors, validation, security, performance, microservices, build/runtime ESM-CJS pragmas, integration/E2E testing, and complete Swagger/OpenAPI documentation. Use when the user asks \"como faço X no NestJS\", \"NestJS best practices\", \"NestJS review\", \"build quebrou ERR_MODULE_NOT_FOUND\", \"criar testes backend\", \"completar o Swagger\", or implements/reviews any NestJS feature, DTO, controller, or test. Do NOT use for modular monolith / bounded context architecture design (use nestjs-modular-monolith), PostgreSQL schema/query/migration design (use sql-expert), feature specification before code (use spec-driven), final audit (use qa-auditor-core), or frontend/Next.js work.",
       "path": "skills/(backend)/nestjs-expert"
     },
     {

@@ -2,7 +2,7 @@
 name: coordinator-workflow
 description: Orchestrate multi-step work as Coordinator with minimalist caveman communication by default, deep grilling only when requirements need it, and strict Define, Execute, Validate separation. Use when the user wants work coordinated or delegated to agents, says "coordinate this", "delegate this task", "who should do this", "orchestrate the agents", or asks for a delegation brief, independent validation, a black-box critic, or which skill references an agent should receive. Do NOT use for doing a single settled task yourself without delegation, for writing a spec or ADR (use spec-driven or create-adr), or for terse chat style alone with no coordination.
 metadata:
-  version: 2.1.0
+  version: 2.2.0
   author: Felipe Miiller
 ---
 
@@ -125,9 +125,10 @@ Any "no" is a definition gap, not a delegation. Resolve it first:
   (for example `spec-driven`).
 - Durable decision unrecorded: load the ADR skill installed
   (for example `create-adr`).
-- Domain or tool rules missing: load that skill, or ask the user to provide
-  or install one. Reference the artifact it produces; never copy its method
-  into the brief, and never improvise it ad hoc.
+- Domain or tool rules missing: load that skill, search the skill catalog or
+  marketplace when available, or ask the user to provide or install one.
+  Reference the artifact it produces; never copy its method into the brief,
+  and never improvise it ad hoc.
 
 After delivery is accepted, consolidation is part of done: load
 `living-docs` to fold the finished spec/ADRs into the project's living
@@ -145,7 +146,9 @@ confirmation.
 
 Also read the project's agent manifest or root instructions first when they
 exist (for example `.agents/agentes.yaml` or `AGENTS.md`): roles, boundaries,
-installed skills. Do not scan the whole repository to find them.
+installed skills. Do not scan the whole repository to find them. If the agent
+workspace manifest or boundaries are missing or out of sync, route setup
+through `agent-workspace-manager`.
 
 ## The brief
 
@@ -168,11 +171,14 @@ and [references/brief-templates.md](references/brief-templates.md).
    quantitative measurements, `file:line` traceability, changed files,
    clean workspace confirmation.
 
-Batch by cohesive phase or module, not one call per small file. Before a
+Batch by cohesive phase or module, not one call per small file. Run filtered
+tests while iterating and the full global build once at phase close. Before a
 heavy dispatch, check quota and health of the chosen executor with a minimal
-probe when the environment supports it; on quota failure, shrink the batch,
-switch executor with the user's agreement, or escalate. Never resend the
-same oversized prompt blindly.
+probe when the environment supports it; on quota failure or output truncated
+by excessive internal reasoning (`thinking`), shrink the batch, switch
+model/tier or executor with the user's agreement, or escalate. Never resend
+the same oversized prompt blindly. Details:
+[references/delegation-contract.md](references/delegation-contract.md).
 
 ## Validation: independent, always
 
@@ -248,7 +254,10 @@ runner (`X passed`) is never acceptance by itself.
 - Coordinator does no heavy implementation or exhaustive reading in the main
   thread when an Executor was chosen; keep the main context lean.
 - No intermediate narration. Report at delivery, blocker, or user decision.
-- Verbose commands redirect output to a temp log; inspect only on failure.
+- Verbose commands (`build`, `test`, `lint`) redirect output to a temp log
+  (`cmd > /tmp/gate.log 2>&1 && echo OK || tail -n 30 /tmp/gate.log`);
+  inspect only on failure. Read only needed line ranges once; never re-read
+  whole files repeatedly.
 - Facts delegated to research; decisions escalated to the user. Never mix.
 - External, remote, destructive, or production actions need explicit user
   authorization, separate from task approval.

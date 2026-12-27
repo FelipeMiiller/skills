@@ -1,21 +1,22 @@
 ---
 name: nestjs-expert
-description: NestJS backend expert (default Express adapter) — DI, request lifecycle, errors, validation, security, performance, microservices, build/runtime ESM-CJS pragmas, integration/E2E testing, and complete Swagger/OpenAPI documentation. Use when the user asks "como faço X no NestJS", "NestJS best practices", "NestJS review", "build quebrou ERR_MODULE_NOT_FOUND", "criar testes backend", "completar o Swagger", or implements/reviews any NestJS feature, DTO, controller, or test. Do NOT use for modular monolith / bounded context architecture design (use nestjs-modular-monolith), PostgreSQL schema/query/migration design (use sql-expert), feature specification before code (use spec-driven), final audit (use qa-auditor-core), or frontend/Next.js work.
+description: NestJS backend expert (default @nestjs/platform-node / NodeAdapter) — DI, request lifecycle, errors, validation, security, performance, microservices, build/runtime ESM-CJS pragmas, integration/E2E testing, and complete Swagger/OpenAPI documentation. Use when the user asks "como faço X no NestJS", "NestJS best practices", "NestJS review", "build quebrou ERR_MODULE_NOT_FOUND", "criar testes backend", "completar o Swagger", or implements/reviews any NestJS feature, DTO, controller, or test. Do NOT use for modular monolith / bounded context architecture design (use nestjs-modular-monolith), PostgreSQL schema/query/migration design (use sql-expert), feature specification before code (use spec-driven), final audit (use qa-auditor-core), or frontend/Next.js work.
 metadata:
   author: Felipe Miiller
-  version: '1.0.0'
+  version: '1.1.0'
 ---
 
 # NestJS Expert
 
 One skill, four merged playbooks. This file is the decision index: pick the
 lane, load only that reference group, apply the cross-cutting rules.
-**Adapter: Nest's default — `@nestjs/platform-express`. Fastify is legacy
-only** (existing projects; never introduce `@nestjs/platform-fastify` in new
-code). Note: from Nest 12.3 the docs recommend the new NodeAdapter
-(`@nestjs/platform-node`, Nest's own runtime, planned default in v13) —
-evaluate it when the installed version supports it, but Express remains
-the default until the project decides otherwise.
+**Adapter: `@nestjs/platform-node` (`NodeAdapter` / `NestNodeApplication`) is
+the default.** Built directly on Node.js `node:http`, it is the fastest of
+Nest's three built-in platforms and exposes Express-style request/response
+helpers so standard middleware (`helmet`, `cors`, `compression`,
+`cookie-parser`) works seamlessly (`NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter())`).
+Both `@nestjs/platform-express` and `@nestjs/platform-fastify` are **legacy
+only** (existing projects; never introduce Express or Fastify in new code).
 
 **Versions: newest first, verified, never assumed.** Latest stable checked
 2026-12-19: **NestJS 12.7.3** (12.x line since 2026-08-27; 11.x security
@@ -43,8 +44,14 @@ upgrades use `nest upgrade` and the official migration guide.
 2. **Drizzle + PostgreSQL is the default.** Prisma/TypeORM/MikroORM content
    in `references/expert/database.md` is legacy/existing-codebase only;
    never introduce it in new code.
-3. **Zod is the validation layer** (`references/pragmas/zod-only-validation.md`);
-   DTOs carry Swagger decorators so OpenAPI stays complete.
+3. **Zod-only validation in controllers** (`references/pragmas/zod-only-validation.md`):
+   validate every `@Body()`, `@Query()`, and `@Param()` in controllers using
+   Zod (`nestjs-zod`: global `ZodValidationPipe` + `createZodDto()` / `@Z()`).
+   **Never** introduce `class-validator`, `class-transformer`, or Nest's
+   `ValidationPipe` in new code (legacy existing codebases only; this
+   overrides `references/expert/validation-and-dtos.md` where they conflict).
+   Keep Swagger/OpenAPI complete (`cleanupOpenApiDoc` / `@ApiProperty` where
+   needed).
 4. **Never invent versions or config.** Check the project's `package.json`,
    `nest-cli.json`, and `tsconfig` before prescribing; pragmas postmortems
    exist because assumed defaults broke real builds.
@@ -68,7 +75,8 @@ Load exactly one reference per topic; do not load the whole folder.
 - DI/providers, module wiring → `references/expert/di-and-providers.md`
 - Guards/interceptors/pipes/filters order → `references/expert/request-lifecycle.md`
 - Exception filters, error shape → `references/expert/errors.md`
-- DTOs, pipes, Zod/class-validator → `references/expert/validation-and-dtos.md`
+- DTOs, pipes, controller validation (Zod-only) → `references/pragmas/zod-only-validation.md`
+  (`references/expert/validation-and-dtos.md` for DTO separation concepts; its `class-validator` snippets are legacy only)
 - Auth, helmet, CORS, rate limit → `references/expert/security.md`
 - Caching, serialization, performance → `references/expert/performance.md`
   (`references/expert/fastify-plugins.md` is legacy-Fastify only)
@@ -103,8 +111,10 @@ decorators broken cross-package, manual `node_modules` symlinks.
   class-validator, entryFile without extension, drizzle-kit partial-index
   and config-path traps, flat-layout import depth).
 - Bootstrap detail: `references/pragmas/fastify-bootstrap.md` — **legacy
-  Fastify**; for Express translate: helmet, cors, compression, cookie-parser
-  middleware, SwaggerModule setup, health endpoint.
+  Fastify**; for `@nestjs/platform-node` (`NodeAdapter` /
+  `NestNodeApplication`), standard Express-style middleware (`helmet`,
+  `cors`, `compression`, `cookie-parser`) works seamlessly alongside
+  `SwaggerModule` setup and health endpoint.
 - Monorepo decision: `references/pragmas/when-to-monorepo.md` — but module
   boundaries inside it are `nestjs-modular-monolith` territory.
 - Validation: `references/pragmas/zod-only-validation.md`.
@@ -121,7 +131,7 @@ Canonical playbook: `references/tests/create-tests.md`; worked example:
 - Real PostgreSQL test database (name/port from `.env.test`), Drizzle
   migrations applied, atomic cleanup (truncate), `maxWorkers: 1` unless
   per-worker databases/testcontainers isolate specs.
-- Bootstrap E2E with the default Express adapter (same as prod) and the same ValidationPipe /
+- Bootstrap E2E with `@nestjs/platform-node` (`NodeAdapter`, matching prod) and the same `ZodValidationPipe` /
   ExceptionFilter / Guards / Interceptors as production `main.ts` — a test
   app that differs from prod validates a fiction.
 - No mocks of repositories, query builders, or the database. Factories with
@@ -174,7 +184,7 @@ example), 2 = usage/path error. Ported from the original
 - "ERR_MODULE_NOT_FOUND after adding a shared package" → Pragmas lane:
   check workspace `exports`, tsconfig paths, ESM/CJS mix in
   `references/pragmas/pragmas.md`; fix config, no symlinks.
-- "Test the checkout endpoint" → Tests lane: E2E on the default Express adapter +
+- "Test the checkout endpoint" → Tests lane: E2E on `@nestjs/platform-node` (`NodeAdapter`) +
   real test Postgres, factory data, assert DB state and response; no
   repository mocks.
 - "Completar o Swagger dos DTOs de usuário" → Swagger lane: decorate every
@@ -186,7 +196,7 @@ example), 2 = usage/path error. Ported from the original
 
 - Reference conflicts with cross-cutting rules → rules win (testing,
   Drizzle); note the conflict instead of silently following the reference.
-- Project stack differs (legacy Fastify, Prisma, class-validator-only) → adapt to
+- Project stack differs (legacy Express/Fastify, Prisma, class-validator-only) → adapt to
   the existing stack, flag the divergence, do not migrate unasked.
 - Build error not in the postmortems → read the real config + full error,
   reproduce with a clean build, fix smallest surface; add the trap to the

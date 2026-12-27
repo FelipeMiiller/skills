@@ -164,7 +164,7 @@ Phase 7: Assess       → Maturity against the 10 principles
 5. Define aggregates and entities per context; clarify scaling requirements
    and external integrations.
 
-**Stack questions to ask** (never assume): Fastify vs Express, Drizzle vs
+**Stack questions to ask** (never assume): `@nestjs/platform-node` (NodeAdapter, default) vs legacy Fastify/Express, Drizzle vs
 Prisma vs TypeORM, tRPC vs REST+Swagger, NX vs Turborepo, Biome vs ESLint,
 Passport vs Better Auth, simple services vs CQRS.
 
@@ -422,7 +422,7 @@ should stay private · ❌ access shared mutable state across modules ·
 Zod) · ❌ use winston (use pino) · ❌ override `ConfigService.get()` (add
 `validate()` helpers).
 
-**Stack defaults** (ask before assuming; present tradeoffs): Fastify adapter,
+**Stack defaults** (ask before assuming; present tradeoffs): `@nestjs/platform-node` (`NodeAdapter`),
 Prisma/TypeORM/Drizzle, tRPC or REST+Swagger, NX monorepo, Biome, Jest +
 Supertest, Passport/JWT or Better Auth, pino, Zod 3, simple services before
 CQRS. Original table preserved verbatim in

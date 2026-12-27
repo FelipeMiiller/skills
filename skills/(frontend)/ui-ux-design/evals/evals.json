@@ -82,6 +82,20 @@
         "SKILL.md",
         "reference/bolder.md"
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Quero sair das cores genéricas de SaaS e escolher uma harmonia de 3 cores do Sanzo Wada para o tema do app.",
+      "expected_output": "Queries search.py --domain sanzo, loads references/sanzo-wada-palettes.md, maps the chosen harmony onto neutral Light/Dark surfaces with verified WCAG AA contrast.",
+      "expectations": [
+        "Uses scripts/search.py with --domain sanzo to pick a real combination",
+        "Loads references/sanzo-wada-palettes.md to map accents onto neutral UI surfaces",
+        "Preserves WCAG AA >= 4.5:1 contrast and avoids #000000 in dark mode"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/sanzo-wada-palettes.md"
+      ]
     }
   ]
 }

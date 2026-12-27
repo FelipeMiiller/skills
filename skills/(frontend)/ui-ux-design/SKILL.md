@@ -4,7 +4,7 @@ description: UI/UX design direction and craft — visual identity, layout, typog
 license: Apache-2.0 AND MIT
 metadata:
   author: pbakaus (impeccable); Next Level Builder (UI/UX Pro Max); improvements by Felipe Miiller
-  version: '1.0.0'
+  version: '1.1.0'
 ---
 
 # UI/UX Design & Engineering
@@ -92,8 +92,9 @@ KEYBOARD_PRIORITY: [ 1 ── 5 ── 10 ]  (5: Standard web, 8–10: Power too
      Persist Master + per-page overrides: add `--persist --output-dir "<project-root>"` (creates `design-system/<slug>/MASTER.md` and `pages/`). Read existing `MASTER.md` before regenerating; never pass `--force` without explicit user approval.
    - **Focused UX / domain concern**:
      ```bash
-     python3 "<skill-base-dir>/scripts/search.py" "<2-5 terms>" --domain <product|style|color|typography|google-fonts|chart|ux|landing|icons|gsap|react|web>
+     python3 "<skill-base-dir>/scripts/search.py" "<2-5 terms>" --domain <product|style|color|sanzo|typography|google-fonts|chart|ux|landing|icons|gsap|react|web>
      ```
+     Use `--domain sanzo` for curated 2-, 3-, and 4-color harmonies from Sanzo Wada's *Dictionary of Color Combinations* (read [references/sanzo-wada-palettes.md](references/sanzo-wada-palettes.md) before mapping a harmony into Light/Dark UI tokens).
    - **Stack implementation**:
      ```bash
      python3 "<skill-base-dir>/scripts/search.py" "<2-5 terms>" --stack <react|nextjs|vue|svelte|astro|nuxtjs|nuxt-ui|angular|laravel|swiftui|react-native|flutter|jetpack-compose|html-tailwind|shadcn|threejs|...>
@@ -154,6 +155,7 @@ When the user requests (explicitly or implicitly) one of these workflows, load i
 - **Human-First Identifiers**: [references/human-first-identifiers.md](references/human-first-identifiers.md)
 - **Operational Ergonomics & Shortcuts**: [references/operational-ergonomics.md](references/operational-ergonomics.md)
 - **WCAG 2.2 & Semantic Tokens**: [references/wcag-accessibility-tokens.md](references/wcag-accessibility-tokens.md)
+- **Sanzo Wada Curated Color Harmonies** (read when using `--domain sanzo` to translate curated 2/3/4-color harmonies into WCAG-safe UI tokens): [references/sanzo-wada-palettes.md](references/sanzo-wada-palettes.md)
 - **Microcopy, Empty States & Design Dials**: [references/microcopy-design-dials.md](references/microcopy-design-dials.md)
 
 ---

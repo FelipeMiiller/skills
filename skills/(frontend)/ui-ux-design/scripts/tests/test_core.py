@@ -192,6 +192,16 @@ class TestSearchDomains(unittest.TestCase):
         )
         self.assertIn("Accessibility Risk", result["results"][0])
 
+    def test_sanzo_domain_finds_curated_combination_by_id_and_hue(self):
+        by_id = search("SW-125", domain="sanzo", max_results=1)
+        self.assertEqual(by_id["count"], 1)
+        self.assertEqual(by_id["results"][0]["Combination ID"], "SW-125")
+        self.assertIn("Violet Blue", by_id["results"][0]["Color Names"])
+
+        by_hue = search("blue slate 3-color", domain="sanzo", max_results=3)
+        self.assertGreater(by_hue["count"], 0)
+        self.assertEqual(by_hue["file"], "sanzo-wada.csv")
+
     def test_every_stack_file_exists_and_is_searchable(self):
         for stack in AVAILABLE_STACKS:
             with self.subTest(stack=stack):
@@ -235,6 +245,9 @@ class TestDomainDetection(unittest.TestCase):
 
     def test_native_drag_intent_beats_generic_react_token(self):
         self.assertEqual(detect_domain("drag reorder react native"), "web")
+
+    def test_router_prioritizes_sanzo_for_sanzo_wada_queries(self):
+        self.assertEqual(detect_domain("sanzo wada color harmony 3-color"), "sanzo")
 
     def test_every_router_term_is_searchable_or_has_a_corpus_rewrite(self):
         for domain, keywords in core._domain_keywords().items():
