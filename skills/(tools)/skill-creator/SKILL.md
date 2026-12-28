@@ -38,6 +38,13 @@ are part of done, not optional polish:
 
 - **English** for SKILL.md, references, and folder names, whatever
   language the conversation is in.
+- **Zero project references (project-agnostic skills):** never put
+  project-specific names, repository paths, app/module identifiers,
+  internal ADRs, or repo-only conventions inside a skill (`SKILL.md`,
+  `references/`, `scripts/`, or `evals/`). Skills are reusable across
+  projects; anything specific to a single repository belongs in that
+  project's rules directory (`.agents/rules/`), never inside a created
+  or updated skill.
 - **Category folder** that matches the skill's purpose
   (`skills/(<category>)/<name>/`); a new category only when none fits.
 - **Lean core, detail in references**: SKILL.md is a decision index,

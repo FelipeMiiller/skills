@@ -54,9 +54,16 @@ See [reference/new-work.md](reference/new-work.md) and [reference/operate.md](re
 | 5 | **Layout & Responsive** | HIGH | Mobile-first breakpoints, viewport meta, no horizontal scroll | Fixed-px containers causing overflow, disabled zoom |
 | 6 | **Dark Mode & Color** | MEDIUM | Semantic color tokens (`primary`, `background`, `card`, `muted`, `destructive`, `success`, `warning`); no pure `#000000` dark surfaces | Raw hex in components, `#000000` OLED smearing, gray-on-gray |
 | 7 | **Motion** | MEDIUM | Context-aware timing, `prefers-reduced-motion` respected, GPU-composited properties | Animating `width`/`height`, uniform duration everywhere |
-| 8 | **Forms & Feedback** | MEDIUM | Visible `<label>`, inline validation near field, active-voice CTAs, guided empty states | Placeholder-only labels, top-only error dumps |
+| 8 | **Forms & Feedback** | MEDIUM | Visible `<label>`, inline validation near field, active-voice CTAs, guided empty states, ATM cent-by-cent currency mask | Placeholder-only labels, top-only error dumps, raw `type="number"` float currency inputs |
 | 9 | **Navigation** | HIGH | Semantic `<Link>`/`<a>` for routes, predictable back behavior, deep linking | Div-onClick navigation, overloaded nav (>5 mobile tabs) |
 | 10 | **Charts & Data** | LOW | Legends, tooltips, accessible palettes, tabular numerals (`font-mono` / `tabular-nums`) | Color-only meaning |
+
+### 3.2 Monetary Inputs — ATM / Right-to-Left Mask (Mandatory)
+
+- **Component Discipline:** Every monetary input field MUST use an ATM-style right-to-left cent-by-cent input mask (e.g., `<CurrencyInput />`) — NEVER raw `<input type="number" step="0.01">` or free-form float text parsing.
+- **Behavior:** Digits enter right-to-left shifting decimal places by cents (`1` → `0,01`, `12` → `0,12`, `125` → `1,25`, `1250` → `12,50`, `125000` → `1.250,00`); `Backspace` deletes the rightmost digit (`12,50` → `1,25` → `0,12` → `0,01` → `0,00`).
+- **Data Contract:** State and form submission MUST remain in integer cents (`number`, zero IEEE-754 float arithmetic). Display formatted currency (e.g., `pt-BR` `1.250,00`) with a currency prefix (`R$` inside an adornment or label), `inputMode="numeric"`, `tabular-nums`, and right-aligned or crisp numeric/mono typography.
+- **Paste & Resilience:** Pasting formatted strings (`"R$ 12,50"`, `"12.50"`, `"1250"`) extracts digits/cents safely with zero `NaN` or negative values, clamped to a safe upper bound.
 
 ---
 
@@ -124,6 +131,7 @@ KEYBOARD_PRIORITY: [ 1 ── 5 ── 10 ]  (5: Standard web, 8–10: Power too
   - [ ] Async actions show loading indicators and disable duplicate submits.
   - [ ] Responsive with zero unintended horizontal scroll.
   - [ ] `prefers-reduced-motion` respected.
+  - [ ] Monetary inputs use an ATM right-to-left cent-by-cent mask (`<CurrencyInput />`) backed by integer cents (`inputMode="numeric"`, `tabular-nums`), never raw `type="number"`.
 
 ---
 
