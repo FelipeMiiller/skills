@@ -238,6 +238,16 @@ flags a fat route entry in either stack (Next `page.tsx`, Vite routes config).
     the server side with `nextjs-bff`, then the client side with
     `react` inside the decided placement. Never let implementation in
     either sibling silently re-decide folder ownership.
+14. **Zero fake in-memory BFF fallbacks:** Never catch API or BFF errors
+    and return hardcoded in-memory seed arrays; propagate real errors
+    (`ApiError`) to the hook/error boundary or render explicit empty states.
+15. **Edit-form hydration round-trip (`API -> Zod schema -> Form`):** Zod
+    `safeParse` silently strips undeclared fields; verify edit forms
+    hydrate every persisted field (options, weights, images, descriptions)
+    from the parsed API response instead of initializing empty defaults.
+16. **Route registry parity:** Keep client route constants 1:1 with
+    BFF/server route handlers and enforce path/method parity with an
+    automated test.
 
 Deterministic gate: `scripts/lint_fetch.py <src>` flags axios imports, raw
 `fetch()` outside the wrapper, boundary violations

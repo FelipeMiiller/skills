@@ -1,0 +1,62 @@
+{
+  "skill_name": "bounded-context-modeling",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We are designing the Product registration screen for an ERP/POS. Should we put stock quantity, acquisition cost, NCM/CEST tax codes, and marketing photos all in the same Product form?",
+      "expected_output": "No — decompose the polyseme Product across Bounded Contexts: Catalog owns merchandising data/variations/media/channels; Inventory owns stock balances/batches/inbound acquisition cost/reorder levels; Fiscal/Finance owns tax codes (NCM/CEST/ISS) and accounting cost/margin. Link via productId/variantId and integration events; use separate context screens or task-based actions with deep links instead of a monolithic CRUD form.",
+      "expectations": [
+        "Identifies Product as a polyseme spanning distinct Bounded Contexts (Catalog, Inventory, Fiscal/Finance)",
+        "Assigns stock and acquisition cost to Inventory and tax codes (NCM/CEST) to Fiscal/Finance, keeping Catalog focused on catalog/merchandising",
+        "Recommends linking contexts by stable IDs and domain/integration events rather than shared write tables",
+        "Proposes separate context screens, task-based UI, or composite read-only widgets with independent writes instead of one mega-form"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/polyseme-decomposition-examples.md",
+        "references/ui-and-integration-patterns.md"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our products table has 45 columns mixing descriptions, warehouse bin locations, expiration dates, and VAT/tax exemption flags. Services leave half the columns NULL. How do we fix this model?",
+      "expected_output": "Applies the 4-Step Field Ownership Test to split the God Entity into bounded models: CatalogItem (Catalog), StockItem/Batch (Inventory — physical items only, excluding services), and TaxableItem (Fiscal). Replaces shared write columns with ID references and event-driven projections.",
+      "expectations": [
+        "Calls out the God Entity / nullable-column smell caused by merging multiple contexts",
+        "Separates Catalog, Inventory (physical-only, excluding services), and Fiscal models cleanly",
+        "Explains how contexts synchronize via stable IDs and events without cross-context write coupling"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/polyseme-decomposition-examples.md"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Users want to see a product's photos, current stock level, and whether tax classification is complete on one overview screen, without coupling the write forms. What UI pattern should we use?",
+      "expected_output": "Use Composite UI for the unified read overview with independent widgets per context (Catalog, Inventory, Fiscal), paired with Task-Based UI or deep links to each context's own write flow — never a single cross-context Save button.",
+      "expectations": [
+        "Recommends Composite UI for unified read aggregation across contexts",
+        "Enforces independent writes per context (explicitly rejecting a single cross-context Save transaction)",
+        "Includes readiness indicators or deep links to each owning context's task/screen"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/ui-and-integration-patterns.md"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Scaffold a new NestJS module with Clean Architecture folders, controller, repository, and index.ts barrel for our backend.",
+      "expected_output": "Negative trigger: redirect to nestjs-modular-monolith by name; bounded-context-modeling is stack-agnostic domain and boundary decomposition, not NestJS module scaffolding.",
+      "expectations": [
+        "Redirects to nestjs-modular-monolith by name",
+        "Does not scaffold NestJS folder structure or boilerplate itself",
+        "Clarifies bounded-context-modeling covers stack-agnostic domain/field ownership and context boundaries"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

@@ -50,6 +50,14 @@ first, config knobs and indexes second.
    in `references/operations-safety.md`.
 7. **Read-only diagnosis first.** Never guess the slow query, never kill
    lock victims, never `VACUUM FULL` a live table.
+8. **Unique constraints with nullable columns:** Standard `UNIQUE (tenant_id, key)`
+   allows duplicate rows when `tenant_id IS NULL` (`NULL != NULL`); use
+   `UNIQUE NULLS NOT DISTINCT` (PostgreSQL 15+) or a partial unique index
+   (`WHERE tenant_id IS NULL`).
+9. **Test `FORCE ROW LEVEL SECURITY` under a non-superuser (`NOBYPASSRLS`) role:**
+   Running integration tests only as a DB superuser silently masks missing
+   transaction tenant context (`SET LOCAL app.tenant_id`) in background or
+   outbox workers, which fails in production with SQLSTATE `42501`.
 
 Full 18-point guide: `references/best-practices.md`. Twenty pitfalls with
 fixes (N+1, missing LIMIT, implicit casts, `= NULL`, DISTINCT band-aids,

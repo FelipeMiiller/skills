@@ -36,6 +36,12 @@
   },
   "skills": [
     {
+      "name": "bounded-context-modeling",
+      "category": "architecture",
+      "description": "Stack-agnostic DDD Bounded Context modeling — decomposing polysemic entities (Product, Customer, Order) so each context owns only its own data, language, write forms, and lifecycle, preventing God Entities and monolithic CRUD screens. Use when deciding which context owns a field or form (stock, cost, tax/fiscal codes, catalog attributes), splitting bloated entities or screens across contexts, mapping cross-context integration (IDs, events, ACL), or when the user mentions \"bounded context\", \"polyseme\", \"data ownership\", or Martin Fowler's Bounded Context. Do NOT use for NestJS module scaffolding (use nestjs-modular-monolith), frontend folder structure (use frontend-architecture), SQL tuning (use sql-expert), or recording settled decisions (use create-adr).",
+      "path": "skills/(architecture)/bounded-context-modeling"
+    },
+    {
       "name": "frontend-architecture",
       "category": "architecture",
       "description": "Frontend organization architecture — folder ownership, routes vs layouts, data layers (native fetch + Zod domain services, React Query hooks, pure business), state tiers, centralized config (env, per-backend + front route registries), shells/providers/dialogs, one Vite + Next.js organization, Next variant. Use when a component calls a service directly or duplicates a queryKey, code must move out of routes/ or app/, a Next monorepo needs turbopack/transpilePackages, or the app is multi-tenant, PWA/backoffice, needs loading/error boundaries, a Server-or-Client decision, parallel/intercepting routes, a [locale] i18n segment, or deciding where server code lives; also \"where should this component live\", \"should this be a hook or a service\", \"como organizo o front\". Do NOT use for React library/performance rules (use react), server-only BFF modules (use nextjs-bff), SEO metadata (use nextjs-seo), backend boundaries (use nestjs-modular-monolith), or E2E tests (use qa-frontend-playwright).",

@@ -57,6 +57,15 @@ upgrades use `nest upgrade` and the official migration guide.
    exist because assumed defaults broke real builds.
 5. **Boundaries are not decided here.** Module/submodule design, bounded
    contexts, and context maps belong to `nestjs-modular-monolith`.
+6. **RBAC permission decorator parity:** Every `@Permission(...)` key used
+   on a controller must exist in the role-to-permission map, verified by an
+   automated contract test so non-admin roles are never silently locked out
+   with `403`.
+7. **Static routes before parameterized routes + `ParseUUIDPipe`:** Declare
+   static routes (e.g., `GET /resource`) before parameterized routes
+   (`GET /resource/:id`) so static segments are never captured as `:id`, and
+   validate UUID params with `ParseUUIDPipe` (returning `400` instead of
+   leaking DB `22P02`).
 
 ## Handoffs (by name)
 
