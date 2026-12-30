@@ -23,9 +23,9 @@ Execute this task:
 - Outputs to save: <what the user cares about — e.g., "the .docx file", "the final CSV">
 ```
 
-**Baseline run** (same prompt, but the baseline depends on context):
-- **Creating a new skill**: no skill at all. Same prompt, no skill path, save to `without_skill/outputs/`.
-- **Improving an existing skill**: the old version. Before editing, snapshot the skill (`cp -r <skill-path> <workspace>/skill-snapshot/`), then point the baseline subagent at the snapshot. Save to `old_skill/outputs/`.
+**Baseline run(s)** (same prompt, fresh agents blind to expectations):
+- **Creating a new skill (2 arms)**: `without_skill` (no skill path) vs `with_skill`. Save baseline to `without_skill/outputs/`.
+- **Improving an existing skill (3 arms)**: `without_skill` (no skill path) AND `old_skill` (pre-edit snapshot via `cp -r <skill-path> <workspace>/skill-snapshot/`) vs `with_skill` (new version). Running all 3 proves both net lift over no-skill baseline and real improvement over the previous version. On iteration 2+, reuse cached `without_skill` and `old_skill` outputs for unchanged prompts to avoid burning tokens.
 
 Write an `eval_metadata.json` for each test case (assertions can be empty for now). Give each eval a descriptive name based on what it's testing — not just "eval-0". Use this name for the directory too. If this iteration uses new or modified eval prompts, create these files for each new eval directory — don't assume they carry over from previous iterations.
 
@@ -174,14 +174,41 @@ This is optional, requires subagents, and most users won't need it. The human re
 
 ## A/B tradeoff protocol (catalog rule)
 
-Every create and update is A/B benchmarked: improving an existing skill
-= old vs new; creating a new skill = with-skill vs without-skill
-baseline. Same scenarios, fresh agents blind to expectations, both
-arms. Score three axes — result quality (expectations passed),
-token/context consumption (core skill bytes loaded per trigger +
-references actually read + run tokens when captured), and time/tool
-calls. Report the tradeoff and a middle-ground option (e.g. slim core
-+ references loaded on demand) when one exists. Never auto-replace
-when there is a tradeoff: the user decides which axis wins. Only a
-strict win on all axes may be recommended outright, and still shown
-before repository entry. Never invent run-token numbers not captured.
+Every create and update is benchmarked with fresh agents blind to
+expectations across all required arms:
+- **New skill (2 arms):** `without_skill` vs `new_skill`.
+- **Existing skill update (3 arms):** `without_skill` vs `old_skill` vs
+  `new_skill` (proving both lift over no-skill and gain over the prior
+  version; reuse unchanged `without_skill`/`old_skill` baselines across
+  iterations).
+
+Score three axes — result quality (expectations passed), token/context
+consumption (core skill bytes loaded per trigger + references actually
+read + run tokens when captured), and time/tool calls. Report the
+tradeoff and a middle-ground option (e.g. slim core + references loaded
+on demand) when one exists. Never auto-replace when there is a tradeoff:
+the user decides which axis wins. Only a strict win on all axes may be
+recommended outright, and still shown before repository entry. Never
+invent run-token numbers not captured.
+
+### Post-benchmark improvement inspection
+
+Even when the new version wins overall, inspect the graded outputs and
+files-loaded telemetry for four concrete improvement signals before
+asking for repository approval:
+
+1. **Remaining or shared assertion failures:** assertions missed by the
+   new version (or by both old and new) and the single line that would
+   close them.
+2. **Reference over-loading:** references read when `SKILL.md` alone
+   already answered the turn, or templates loaded during planning —
+   signals missing negative conditions in the load table.
+3. **Output bloat or premature previews:** responses longer than the
+   prompt warrants, or extra plans/previews emitted after a stop gate.
+4. **Runtime/orchestration edge cases:** issues observed while executing
+   the benchmark itself (e.g. partial fan-out arrivals, noisy retries,
+   unclear handoff scope).
+
+Present any concrete findings in a short evidence-backed list alongside
+the benchmark table so the user decides whether to iterate or ship as
+is.

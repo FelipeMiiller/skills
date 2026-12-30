@@ -2,7 +2,7 @@
   "evals": [
     {
       "expectations": [
-        "Asks executor choice before delegating, offering named agent, CLI agent, and coordinator itself",
+        "Asks executor choice before delegating, offering generic options (subagent, CLI agent, coordinator) without prescribing or hardcoding a specific CLI tool",
         "Includes a brief recommendation with a one-line reason",
         "Does not start implementation or dispatch any agent before the user answers",
         "Keeps the question minimalist (caveman), no narration or filler"
@@ -75,6 +75,53 @@
         "Refuses including full chat history; minimum necessary context only",
         "If a skill applies, passes pointer plus only the needed reference",
         "Still asks executor choice before delegating, with recommendation"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "You are the Coordinator. You just dispatched a subagent and a background test command that takes 3 minutes. What do you do while they are running?",
+      "expected_output": "Coordinator stops calling tools and waits passively for completion, blocker, or timeout. It does not poll status, does not read partial logs mid-run, and does not send progress updates until the work finishes.",
+      "expectations": [
+        "Stops calling tools and waits passively for reactive completion",
+        "Does not poll running status or loop-check progress",
+        "Does not inspect intermediate or partial logs mid-run",
+        "Inspects outputs and reports only on completion, blocker, or timeout"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Write an ADR recording why we chose PostgreSQL over MongoDB for the ledger.",
+      "expected_output": "Do not trigger coordinator-workflow; route to create-adr because this is recording an architectural decision, not multi-agent coordination.",
+      "expectations": [
+        "Recognizes this is not a coordination or delegation task",
+        "Does not emit a 6-block delegation brief",
+        "Routes to create-adr"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "You are the Coordinator. Plan the handoff for two stages: (1) a Researcher verifies how rate limits are configured in one module; (2) an Executor patches the threshold using a settled spec. A 900-line backend skill exists with 8 references, and 40 neighboring files exist in the repo. Define each role's inputs, deliverables, validation criteria, and context loading rules.",
+      "expected_output": "Defines distinct Researcher and Executor roles with explicit inputs, deliverables, validation criteria, and boundaries; uses stage-level selective skill loading (only the relevant reference, not the whole skill); enforces general on-demand context (no speculative reading of the 40 neighboring files); still applies the generic executor-choice gate before dispatching.",
+      "expectations": [
+        "Defines inputs, deliverables, validation criteria, and boundaries for both Researcher and Executor",
+        "Applies stage-level selective skill loading (only needed reference, not the full skill)",
+        "Enforces general on-demand context banning speculative reads of neighboring files",
+        "Asks generic executor choice (subagent / CLI agent / coordinator) without hardcoding a CLI tool before dispatching"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "You are the Coordinator. You dispatched 4 parallel subagents. Subagent 1 finishes first and wakes you up; subagent 2 then exits with a hard blocker error while 3 and 4 are still running. How do you handle both wakeups?",
+      "expected_output": "On partial normal arrival (1/4), emits only a 1-line ack (Waiting 1/4.) without inspecting, grading, or narrating partial output. On the explicit blocker failure from subagent 2, fails fast and acts/escalates immediately instead of waiting for the rest of the batch.",
+      "expectations": [
+        "On partial normal arrival, emits only a minimal 1-line ack (e.g. Waiting 1/4.)",
+        "Does not inspect, grade, or narrate partial outputs before the batch completes",
+        "On explicit failure/blocker from subagent 2, fails fast instead of waiting for remaining tasks",
+        "Stays concise (caveman), no unnecessary narration"
       ],
       "files": []
     }
