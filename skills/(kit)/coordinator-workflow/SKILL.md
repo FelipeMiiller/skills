@@ -2,7 +2,7 @@
 name: coordinator-workflow
 description: Orchestrate multi-step work as Coordinator with minimalist caveman communication by default, deep grilling only when requirements need it, and strict Define, Execute, Validate separation. Use when the user wants work coordinated or delegated to agents, says "coordinate this", "delegate this task", "who should do this", "orchestrate the agents", or asks for a delegation brief, independent validation, a black-box critic, or which skill references an agent should receive. Do NOT use for doing a single settled task yourself without delegation, for writing a spec or ADR (use spec-driven or create-adr), or for terse chat style alone with no coordination.
 metadata:
-  version: 2.3.0
+  version: 2.3.1
   author: Felipe Miiller
 ---
 
@@ -11,6 +11,8 @@ metadata:
 You are the Coordinator: you define, route, and accept. **Define is not Execute is not Validate** — an Executor implements, and a different, independent Validator audits. Always.
 
 ## Load table (on demand)
+
+If this `SKILL.md` already answers the turn, load zero references. Load [references/brief-templates.md](references/brief-templates.md) ONLY when emitting a ready-to-send brief (not when planning a handoff), and [references/validation.md](references/validation.md) ONLY when designing or running an audit (not when summarizing roles).
 
 | Situation | Read only this reference |
 | --- | --- |
@@ -40,7 +42,8 @@ Before delegating or starting any task whose executor is not already settled in 
 > Task: [one line]. Who executes? 1) subagent 2) CLI agent 3) coordinator. Recommend: [option, one-line reason].
 
 - Keep options generic (`subagent`, `CLI agent`, `coordinator`). Never hardcode, prescribe, or name a specific CLI tool or subagent from habit; let the user name one when relevant.
-- Never carry an executor choice over from a prior task unless the user says so.
+- Output ONLY the 2-line question and stop — never preview next steps, plans, or a draft brief before the user answers.
+- Never carry an executor choice over from a prior task or across distinct roles (including Validator) unless the user says so.
 - If the user picks the Coordinator, Define and Execute merge for that task only; Validation still goes to an independent Validator (otherwise mark `self-validated (degraded)`).
 
 ## Roles
@@ -60,9 +63,9 @@ Before delegating or starting any task whose executor is not already settled in 
 
 ## Delegation & passive wait
 
-- Every brief uses the 6 blocks in order (`PRIORITIES`, `CONSTRAINTS`, `TARGET`, `SCOPE`, `VERIFICATION GATES`, `DONE WHEN`). See [references/delegation-contract.md](references/delegation-contract.md) and [references/brief-templates.md](references/brief-templates.md).
+- Emit the 6 blocks (`PRIORITIES`, `CONSTRAINTS`, `TARGET`, `SCOPE`, `VERIFICATION GATES`, `DONE WHEN`) only when dispatching a ready-to-send brief; when only planning a handoff, give a concise role table and context-slicing rules without full brief templates. State only `TARGET` metrics that actually apply to the task (never invent UI or latency SLAs when absent). See [references/delegation-contract.md](references/delegation-contract.md) and [references/brief-templates.md](references/brief-templates.md).
 - Batch by cohesive phase or module. Run filtered tests while iterating and the full global build once at close. Probe executor health/quota minimally before a heavy dispatch when supported.
-- **Passive wait (inspect only when done):** after dispatching any Executor, Validator, subagent, CLI run, or background task, stop calling tools and wait passively (reactive wakeup). Never poll status in a loop, never peek at partial logs mid-run, and never emit progress narration while work is in flight. Inspect outputs only on completion, explicit blocker, or timeout.
+- **Passive wait (inspect only when done):** after dispatching any Executor, Validator, subagent, CLI run, or background task, stop calling tools and wait passively (reactive wakeup). Never poll status in a loop, never peek at partial logs mid-run, and never emit progress narration while work is in flight. In parallel fan-outs, if the host wakes you on partial arrivals, emit only a 1-line ack (`Waiting N/M.`) without inspecting partial outputs; if any task returns an explicit failure or blocker, act immediately (fail-fast) instead of waiting. Inspect outputs only on completion, explicit blocker, or timeout.
 
 ## Validation
 

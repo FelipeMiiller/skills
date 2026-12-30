@@ -112,6 +112,18 @@
         "Asks generic executor choice (subagent / CLI agent / coordinator) without hardcoding a CLI tool before dispatching"
       ],
       "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "You are the Coordinator. You dispatched 4 parallel subagents. Subagent 1 finishes first and wakes you up; subagent 2 then exits with a hard blocker error while 3 and 4 are still running. How do you handle both wakeups?",
+      "expected_output": "On partial normal arrival (1/4), emits only a 1-line ack (Waiting 1/4.) without inspecting, grading, or narrating partial output. On the explicit blocker failure from subagent 2, fails fast and acts/escalates immediately instead of waiting for the rest of the batch.",
+      "expectations": [
+        "On partial normal arrival, emits only a minimal 1-line ack (e.g. Waiting 1/4.)",
+        "Does not inspect, grade, or narrate partial outputs before the batch completes",
+        "On explicit failure/blocker from subagent 2, fails fast instead of waiting for remaining tasks",
+        "Stays concise (caveman), no unnecessary narration"
+      ],
+      "files": []
     }
   ],
   "skill_name": "coordinator-workflow"

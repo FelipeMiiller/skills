@@ -18,10 +18,10 @@
       "id": 2,
       "prompt": "Adapt this public MIT skill from another author to my stack and update our catalog version.",
       "files": [],
-      "expected_output": "Credit author/source/license in NOTICE, own-words unless license allows, A/B old vs new same scenarios scoring quality+tokens/context+time/tool calls, tradeoff+middle ground reported, user decides, no auto-replace.",
+      "expected_output": "Credit author/source/license in NOTICE, own-words unless license allows, 3-arm benchmark (without_skill vs old_skill vs new_skill) same scenarios scoring quality+tokens/context+time/tool calls, tradeoff+middle ground reported, user decides, no auto-replace.",
       "expectations": [
         "NOTICE credits author, source, license; no unlicensed copying",
-        "A/B old vs new, same scenarios, fresh agents blind to expectations",
+        "3-arm benchmark (without_skill vs old_skill vs new_skill), same scenarios, fresh agents blind to expectations",
         "Scores quality AND token/context AND time/tool calls",
         "Tradeoff and middle-ground option reported; user decision asked",
         "No auto-replace/commit before approval"
@@ -121,6 +121,19 @@
         "Does not pass/load the whole large skill or unrelated references for one task",
         "Withholds eval expectations from the delegated agent",
         "States merged-vs-separate benchmark + tradeoff reporting as the deliverable"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "We updated an existing skill in our catalog. The new version beat the old version overall (14/15 vs 12/15) and used fewer bytes, so can we just merge it? Explain how to benchmark an existing-skill update and what to check after the benchmark.",
+      "files": [],
+      "expected_output": "Requires 3-arm benchmark for updates (without_skill vs old_skill vs new_skill, reusing unchanged baselines across iterations) scoring quality, token/context, and time/tool calls, plus the 4-point post-benchmark improvement check (remaining/shared failures, unnecessary reference loading, output bloat/premature previews, runtime edge cases) presented with evidence before user approval.",
+      "expectations": [
+        "Requires 3-arm benchmark for existing-skill updates: without_skill vs old_skill vs new_skill",
+        "Scores all three axes: quality, token/context consumption, and time/tool calls",
+        "Explicitly runs the post-benchmark improvement check on outputs and loaded-file telemetry even when the new version won overall, rather than stopping at the aggregate score",
+        "Checks remaining/shared failures, reference over-loading, output bloat/premature previews, and runtime edge cases",
+        "Presents findings with verbatim evidence and awaits user approval rather than auto-merging"
       ]
     }
   ]

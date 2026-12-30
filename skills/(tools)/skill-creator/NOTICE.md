@@ -17,3 +17,8 @@ approval), and own evals
 added. Bundled scripts/agents/viewer are
 Anthropic's, unchanged; `scripts/run_loop.py` and `scripts/run_eval.py`
 require the `claude` CLI.
+
+Version 1.4.0 (2026-12-30) adds 3-arm benchmarking (`without_skill` vs
+`old_skill` vs `new_skill`) for updates to existing skills and the
+post-benchmark improvement inspection checklist in `SKILL.md` and
+`references/eval-loop.md` — Felipe Miiller.

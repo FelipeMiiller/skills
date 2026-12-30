@@ -2,7 +2,7 @@
 name: skill-creator
 description: Create new skills, modify and improve existing skills, merge skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, merge two skills into one, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy. Do NOT use for unrelated coding tasks, bug fixes, or implementing a settled design.
 metadata:
-  version: 1.3.0
+  version: 1.4.0
   author: Anthropic (original); improvements by Felipe Miiller
 ---
 
@@ -68,10 +68,20 @@ are part of done, not optional polish:
 - **Benchmark with fresh agents** that never see the expectations;
   fix real failures, correct impossible expectations, re-run failures.
   Report pass counts honestly, including what was not run.
-- **A/B on every create and update** (improving: old vs new; creating:
-  with vs without), scoring quality + token/context + time/tool calls.
-  Tradeoff = user decides, never auto-replace. Protocol:
-  `references/eval-loop.md` (read before benchmarking).
+- **Benchmark on every create and update** (creating a new skill: 2 arms —
+  `without_skill` vs `new_skill`; updating an existing skill: **3 arms** —
+  `without_skill` vs `old_skill` vs `new_skill`, reusing cached baseline
+  outputs across iterations on unchanged prompts), scoring quality +
+  token/context + time/tool calls. Tradeoff = user decides, never
+  auto-replace. Protocol: `references/eval-loop.md` (read before
+  benchmarking).
+- **Post-benchmark improvement check**: even when the new version wins
+  overall, inspect outputs and loaded-file telemetry for four concrete
+  gaps — remaining or shared assertion failures, unnecessary reference
+  loading (weak load-table negative conditions), output bloat or premature
+  previews, and runtime edge cases surfaced during the run — and present
+  them with verbatim evidence so the user decides whether to iterate or
+  ship.
 - **Merge only when it makes sense and improves the result**, proven by merged-vs-separate benchmark — never for tidiness.
   Protocol, criteria, tradeoff/middle-ground: read `references/merge-rule.md` before any merge decision.
 - **Show before, approval before entry**: present what was built/changed
@@ -101,6 +111,10 @@ the user and confirm before proceeding:
    extraction, code generation, fixed steps) benefit; subjective ones
    (writing style, art) often don't. Suggest the default by type, let
    the user decide.
+
+When required inputs (source skill, provenance/license, or target scope)
+are missing, ask ONLY the missing questions and stop — do not dump the
+full downstream workflow or plan before the user answers.
 
 ### Interview and research
 
@@ -213,6 +227,10 @@ benchmark; merge only if it makes sense and improves the result.
   (`references/merge-rule.md`); never merge on tidiness.
 
 ## Reference files
+
+Load each reference ONLY when entering its phase — do not read
+`references/eval-loop.md` or other references during intent capture or
+while required inputs are still missing.
 
 - `references/merge-rule.md` — merge criteria + merged-vs-separate protocol
 - `references/eval-loop.md` — run/evaluate/improve/blind-compare sequence
