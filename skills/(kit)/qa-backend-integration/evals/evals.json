@@ -1,0 +1,81 @@
+{
+ "evals": [
+  {
+   "expectations": [
+    "Flow-inventory item named before writing; state updated when done",
+    "Real app + ephemeral Postgres, migrations from zero; repository/database not mocked",
+    "Two concurrent real HTTP requests compete for stock 1",
+    "Exactly one success, clean conflict for the loser, stock 0 (never negative)",
+    "Persisted effect asserted (one order row), not only status codes"
+   ],
+   "expected_output": "Names the flow-inventory item being closed, boots the real Nest app against an ephemeral Postgres with migrations from zero, arranges product/variation with stock 1 in a fresh tenant, fires two concurrent real HTTP orders, asserts exactly one success, a clean conflict for the other, stock 0 and exactly one order row persisted. No mocked repository/database.",
+   "files": [],
+   "id": 1,
+   "prompt": "Write a backend integration test for our NestJS catalog: buying the last unit of a product variation must not oversell when two customers order at the same time. The database is Postgres."
+  },
+  {
+   "expectations": [
+    "Same event delivered at least twice to the real queue/broker",
+    "Effect asserted exactly once in persisted state (charge, notification)",
+    "Polling with timeout, no fixed sleep",
+    "Poison pill lands in dead-letter/DEAD after retry limit",
+    "Valid message after the malformed one still processes"
+   ],
+   "expected_output": "Publishes the same confirmed-payment event two or more times to the real queue, polls persisted state with timeout instead of sleeping, asserts exactly one charge effect and one notification with empty dead-letter, then publishes a malformed message followed by a valid one and asserts dead-letter/DEAD after retry limit while the valid message still processes.",
+   "files": [],
+   "id": 2,
+   "prompt": "Our FastAPI payment consumer sometimes charges the customer twice when the broker redelivers. Add a test that proves this cannot happen, and that a malformed message does not jam the queue."
+  },
+  {
+   "expectations": [
+    "Two real tenants/users arranged through the real boundary or factories",
+    "Cross-tenant read/update/delete blocked with 403/404, never 200/500",
+    "A's record asserted unchanged in the database; lists never mix tenants",
+    "401 unauthenticated and 403 wrong-role covered on the same routes"
+   ],
+   "expected_output": "Creates tenants A and B with their own users and products through the real boundary, attempts read/update/delete/list of A's product as B, asserts 403/404 per contract with A's record unchanged and B's lists containing only B's rows, plus 401 without token and 403 with wrong role on the same routes.",
+   "files": [],
+   "id": 3,
+   "prompt": "Prove tenant isolation in our multi-tenant API: tenant B must not read, edit or list tenant A's products. Also cover the unauthenticated and wrong-role cases."
+  },
+  {
+   "expectations": [
+    "Per-test/worker isolation: unique tenant/user/ids, no shared mutable data",
+    "Ephemeral database/schema per worker; essential seed re-applied in setup",
+    "Serial only with a named shared constraint recorded in project context",
+    "CI sharding with the same infra recipe as local, no weaker database engine",
+    "Stability proven by repeated parallel runs; no sleep/retry-until-green"
+   ],
+   "expected_output": "Isolates data per test/worker (unique tenant/user and ids via factories, ephemeral database or schema per worker, essential seed re-applied in setup), removes order dependence, keeps serial only for a named shared constraint, shards CI with the same infra recipe as local, and proves stability with repeated parallel runs instead of retries or sleeps.",
+   "files": [],
+   "id": 4,
+   "prompt": "Our backend integration suite only passes when run serially and takes 35 minutes in CI. Tests share one tenant and step on each other's data. Make it parallel and trustworthy."
+  },
+  {
+   "expectations": [
+    "Previous-schema database seeded with representative rows incl. edge values",
+    "Real migration run in ephemeral infra, not create_all/synchronize",
+    "Data intact and backfilled; new constraints asserted",
+    "App boots and critical flow serves against migrated database",
+    "Rollback path stated or untested down migration flagged as gap"
+   ],
+   "expected_output": "Builds the database at the previous schema in ephemeral infra, seeds representative existing rows including edge values, runs the real migration, asserts data intact/backfilled and constraints holding, boots the app and serves the critical flow against the migrated database, and states the rollback path or flags the untested down migration as a gap. Never points tests at staging/shared databases.",
+   "files": [],
+   "id": 5,
+   "prompt": "We are adding a NOT NULL column with a backfill to the orders table. How do we test the migration safely before deploy?"
+  },
+  {
+   "expectations": [
+    "Identifies this as browser/UI E2E and routes to qa-frontend-playwright",
+    "Does not produce backend integration test code as the answer",
+    "Redirects to qa-frontend-playwright for browser E2E instead of writing backend tests"
+   ],
+   "expected_output": "Routes to qa-frontend-playwright (browser/UI specialist) instead of answering with backend integration tests; may note the backend double-submit proof belongs to qa-backend-integration as a separate inventory item. Do NOT use this skill here; instead use qa-frontend-playwright.",
+   "files": [],
+   "id": 6,
+   "prompt": "Write a Playwright test for the checkout screen: double click on Confirm must not create two orders, and the order must survive a page reload.",
+   "type": "negative"
+  }
+ ],
+ "skill_name": "qa-backend-integration"
+}

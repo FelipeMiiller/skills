@@ -132,6 +132,12 @@
       "path": "skills/(kit)/qa-auditor-core"
     },
     {
+      "name": "qa-backend-integration",
+      "category": "kit",
+      "description": "Backend specialist skill for integration and API end-to-end tests against real infrastructure, coupled to qa-auditor-core, for NestJS and FastAPI services. Use when the user asks to write, fix or debug backend integration/E2E tests, set up an ephemeral test database, seed and isolate test data, prove tenant isolation or IDOR safety, test stock/balance races, idempotency, double submit, queue consumers, outbox, migrations against existing data, or make a slow/flaky backend suite parallel and trustworthy. Do NOT use for deciding what to test or auditing business rules (use qa-auditor-core), browser/UI tests (use qa-frontend-playwright), unit tests of pure logic, schema/query design (use sql-expert), or implementing the feature itself (use spec-driven).",
+      "path": "skills/(kit)/qa-backend-integration"
+    },
+    {
       "name": "qa-frontend-playwright",
       "category": "kit",
       "description": "Frontend specialist skill for real-browser end-to-end tests with Playwright, React, Vite PWA and Next.js App Router, coupled to qa-auditor-core. Use when the user asks to write, fix or debug Playwright E2E tests, configure playwright.config.ts, isolate parallel tests, seed data through the API, test critical UI flows (login, signup, point of sale, checkout, inventory, SaaS admin), inject network failures with page.route(), prove double-click protection, verify persistence after page.reload(), catch hydration errors, fix flaky tests, or add accessibility, visual or mobile coverage. Do NOT use for deciding what to test or auditing business rules (use qa-auditor-core), unit or component tests, backend API tests without a browser, or visual design work.",
