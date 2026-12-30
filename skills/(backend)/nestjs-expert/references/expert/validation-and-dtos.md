@@ -1,3 +1,5 @@
+> **Rule override (see `SKILL.md` rule 3):** Zod (`nestjs-zod` — global `ZodValidationPipe` + `createZodDto()` / `@Z()`) is the default validation layer in controllers. See `references/pragmas/zod-only-validation.md`. All `class-validator` / `class-transformer` / `ValidationPipe` snippets below are **legacy only** for existing codebases; keep the DTO separation principles, translate the validation to Zod.
+
 # Validation & DTOs
 
 DTOs define the contract at the edge. Validation runs before business logic.

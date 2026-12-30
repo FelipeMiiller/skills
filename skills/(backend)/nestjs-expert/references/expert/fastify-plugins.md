@@ -1,5 +1,5 @@
 > **Legacy note (merged skill):** Felipe no longer uses the Fastify
-> adapter. Default is `@nestjs/platform-express` (evaluate NodeAdapter on
+> adapter. Default is `@nestjs/platform-node` (`NodeAdapter`); Express and Fastify are legacy only (
 > Nest >= 12.3). This reference is preserved for existing Fastify projects;
 > translate plugin/middleware specifics to Express equivalents in new code.
 

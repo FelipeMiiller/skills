@@ -4,7 +4,7 @@ description: UI/UX design direction and craft — visual identity, layout, typog
 license: Apache-2.0 AND MIT
 metadata:
   author: pbakaus (impeccable); Next Level Builder (UI/UX Pro Max); improvements by Felipe Miiller
-  version: '1.0.0'
+  version: '1.1.0'
 ---
 
 # UI/UX Design & Engineering
@@ -50,13 +50,20 @@ See [reference/new-work.md](reference/new-work.md) and [reference/operate.md](re
 | 1 | **Accessibility** | CRITICAL | Contrast ≥ 4.5:1 (3:1 large, 7:1 critical numbers), keyboard nav, `focus-visible` rings, `aria-label` on icon-only controls | Removing focus outlines, icon buttons without labels |
 | 2 | **Touch & Interaction** | CRITICAL | Min 44×44px targets (48–56px for touch terminals), 8px+ gap, explicit loading feedback | Hover-only affordances, 0ms instant state jumps |
 | 3 | **Performance & CLS** | HIGH | `CLS < 0.1`, `<Skeleton>` matching final dimensions, fixed `aspect-ratio`, WebP/AVIF, lazy loading | Blank flashes, layout thrashing, shifting content |
-| 4 | **Human-First Identifiers** | HIGH | Resolve internal IDs/UUIDs to human labels (Name, Code, Email, SKU); actionable error copy | Exposing raw UUIDs, SQL/stack traces, or bare "Error 500" |
+| 4 | **Human-First Identifiers** | HIGH | Resolve internal IDs/UUIDs to human labels (Name, Code, Email, SKU); plain user-facing copy | Exposing raw UUIDs, internal engineering jargon (ADR numbers, HTTP headers like `x-tenant-id`, framework decorators, internal theme codenames), SQL/stack traces, or bare "Error 500" |
 | 5 | **Layout & Responsive** | HIGH | Mobile-first breakpoints, viewport meta, no horizontal scroll | Fixed-px containers causing overflow, disabled zoom |
 | 6 | **Dark Mode & Color** | MEDIUM | Semantic color tokens (`primary`, `background`, `card`, `muted`, `destructive`, `success`, `warning`); no pure `#000000` dark surfaces | Raw hex in components, `#000000` OLED smearing, gray-on-gray |
 | 7 | **Motion** | MEDIUM | Context-aware timing, `prefers-reduced-motion` respected, GPU-composited properties | Animating `width`/`height`, uniform duration everywhere |
-| 8 | **Forms & Feedback** | MEDIUM | Visible `<label>`, inline validation near field, active-voice CTAs, guided empty states | Placeholder-only labels, top-only error dumps |
+| 8 | **Forms & Feedback** | MEDIUM | Visible `<label>`, inline validation near field, active-voice CTAs, guided empty states, ATM cent-by-cent currency mask | Placeholder-only labels, top-only error dumps, raw `type="number"` float currency inputs |
 | 9 | **Navigation** | HIGH | Semantic `<Link>`/`<a>` for routes, predictable back behavior, deep linking | Div-onClick navigation, overloaded nav (>5 mobile tabs) |
 | 10 | **Charts & Data** | LOW | Legends, tooltips, accessible palettes, tabular numerals (`font-mono` / `tabular-nums`) | Color-only meaning |
+
+### 3.2 Monetary Inputs — ATM / Right-to-Left Mask (Mandatory)
+
+- **Component Discipline:** Every monetary input field MUST use an ATM-style right-to-left cent-by-cent input mask (e.g., `<CurrencyInput />`) — NEVER raw `<input type="number" step="0.01">` or free-form float text parsing.
+- **Behavior:** Digits enter right-to-left shifting decimal places by cents (`1` → `0,01`, `12` → `0,12`, `125` → `1,25`, `1250` → `12,50`, `125000` → `1.250,00`); `Backspace` deletes the rightmost digit (`12,50` → `1,25` → `0,12` → `0,01` → `0,00`). Lock the caret at the end on `ArrowLeft`/`ArrowUp`/`ArrowDown`/`Home` so mid-string cursor moves cannot scramble cent order.
+- **Data Contract:** State and form submission MUST remain in integer cents (`number`, zero IEEE-754 float arithmetic). Display formatted currency (e.g., `pt-BR` `1.250,00`) with a currency prefix (`R$` inside an adornment or label), `inputMode="numeric"`, `tabular-nums`, and right-aligned or crisp numeric/mono typography.
+- **Paste & Resilience:** Parse pasted values with pure integer-string parsing (NEVER `parseFloat` or blind `\D` stripping that turns `"12.5"` into `125` or `"-10,00"` into `+1000`). Reject negative signs anywhere, avoid `NaN`, and clamp to a safe upper bound.
 
 ---
 
@@ -92,8 +99,9 @@ KEYBOARD_PRIORITY: [ 1 ── 5 ── 10 ]  (5: Standard web, 8–10: Power too
      Persist Master + per-page overrides: add `--persist --output-dir "<project-root>"` (creates `design-system/<slug>/MASTER.md` and `pages/`). Read existing `MASTER.md` before regenerating; never pass `--force` without explicit user approval.
    - **Focused UX / domain concern**:
      ```bash
-     python3 "<skill-base-dir>/scripts/search.py" "<2-5 terms>" --domain <product|style|color|typography|google-fonts|chart|ux|landing|icons|gsap|react|web>
+     python3 "<skill-base-dir>/scripts/search.py" "<2-5 terms>" --domain <product|style|color|sanzo|typography|google-fonts|chart|ux|landing|icons|gsap|react|web>
      ```
+     Use `--domain sanzo` for curated 2-, 3-, and 4-color harmonies from Sanzo Wada's *Dictionary of Color Combinations* (read [references/sanzo-wada-palettes.md](references/sanzo-wada-palettes.md) before mapping a harmony into Light/Dark UI tokens).
    - **Stack implementation**:
      ```bash
      python3 "<skill-base-dir>/scripts/search.py" "<2-5 terms>" --stack <react|nextjs|vue|svelte|astro|nuxtjs|nuxt-ui|angular|laravel|swiftui|react-native|flutter|jetpack-compose|html-tailwind|shadcn|threejs|...>
@@ -116,13 +124,14 @@ KEYBOARD_PRIORITY: [ 1 ── 5 ── 10 ]  (5: Standard web, 8–10: Power too
 ### Step 4: Verify & Pre-Delivery QA Gate
 - Inspect the rendered result at shipped viewports (mobile 375px, tablet 768px, desktop 1440px; or `<skill-base-dir>/scripts/impeccable shot <page>`).
 - **Pre-Delivery Checklist**:
-  - [ ] No raw UUIDs or internal technical IDs exposed to end users.
+  - [ ] No raw UUIDs, internal technical IDs, or internal engineering jargon (ADR numbers, HTTP headers like `x-tenant-id`, framework decorators, internal theme codenames) exposed in visible UI copy.
   - [ ] Contrast verified in Light & Dark modes (no `#000000` dark surfaces).
   - [ ] Full keyboard navigation (`Tab` / `Shift+Tab`, `Esc`, visible focus rings) and `aria-label` on icon-only buttons.
   - [ ] `<Skeleton>` placeholders and fixed `aspect-ratio` prevent layout shift (`CLS < 0.1`).
   - [ ] Async actions show loading indicators and disable duplicate submits.
   - [ ] Responsive with zero unintended horizontal scroll.
   - [ ] `prefers-reduced-motion` respected.
+  - [ ] Monetary inputs use an ATM right-to-left cent-by-cent mask (`<CurrencyInput />`) backed by integer cents (`inputMode="numeric"`, `tabular-nums`), never raw `type="number"`.
 
 ---
 
@@ -154,6 +163,7 @@ When the user requests (explicitly or implicitly) one of these workflows, load i
 - **Human-First Identifiers**: [references/human-first-identifiers.md](references/human-first-identifiers.md)
 - **Operational Ergonomics & Shortcuts**: [references/operational-ergonomics.md](references/operational-ergonomics.md)
 - **WCAG 2.2 & Semantic Tokens**: [references/wcag-accessibility-tokens.md](references/wcag-accessibility-tokens.md)
+- **Sanzo Wada Curated Color Harmonies** (read when using `--domain sanzo` to translate curated 2/3/4-color harmonies into WCAG-safe UI tokens): [references/sanzo-wada-palettes.md](references/sanzo-wada-palettes.md)
 - **Microcopy, Empty States & Design Dials**: [references/microcopy-design-dials.md](references/microcopy-design-dials.md)
 
 ---

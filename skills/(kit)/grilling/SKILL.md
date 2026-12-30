@@ -47,6 +47,25 @@ frontier outward and unlock new questions. Recompute the frontier before
 every round. Keep going until the frontier is empty — every branch
 visited, nothing left silently assumed.
 
+## Research references before Round 1
+
+Before drafting Round 1 on any product feature, UX flow, domain model, or
+architectural topic where established market or technical benchmarks exist:
+
+1. **Look up the best external references first** (via web search or official
+   documentation when tools are available): study how leading products,
+   standards, or frameworks solve the same problem — common fields, proven
+   flows, trade-offs, and known pitfalls. Bring a brief summary of those
+   references into Round 1 so every recommendation is grounded in real
+   evidence, not guesswork.
+2. **Ask the user for their own references in Round 1:** explicitly ask if
+   they already have favorite reference links, competitor examples,
+   screenshots, or docs they want the design anchored to.
+
+If web/external tools are unavailable in the session, state that plainly in
+the Round 1 intro and rely on accessible repo/doc facts plus user-provided
+references.
+
 ## Format of a round
 
 Ask the whole frontier in one round. Open each round with a one-line
@@ -158,6 +177,9 @@ the user confirms. If they want the decisions recorded, hand off to the
 - Asking questions whose answers depend on other open questions.
 - Questions without a recommended answer.
 - Asking the user for facts you could look up.
+- Jumping into Round 1 recommendations on a product/domain topic without
+  researching real external references first or asking the user for their
+  preferred reference links/examples.
 - Softening the challenge to be polite; the user asked to be grilled.
 - Declaring shared understanding before the frontier is empty, or
   starting implementation without explicit confirmation.

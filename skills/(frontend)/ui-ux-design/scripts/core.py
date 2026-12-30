@@ -26,6 +26,11 @@ CSV_CONFIG = {
         "search_cols": ["Product Type", "Notes"],
         "output_cols": ["Product Type", "Primary", "On Primary", "Secondary", "On Secondary", "Accent", "On Accent", "Background", "Foreground", "Card", "Card Foreground", "Muted", "Muted Foreground", "Border", "Destructive", "On Destructive", "Ring", "Notes"]
     },
+    "sanzo": {
+        "file": "sanzo-wada.csv",
+        "search_cols": ["Combination ID", "Palette Size", "Color Names", "Hex Values", "Color Families", "Best WCAG Pair", "Usage Notes"],
+        "output_cols": ["Combination ID", "Palette Size", "Color Names", "Hex Values", "Color Families", "Best WCAG Pair", "Usage Notes"]
+    },
     "chart": {
         "file": "charts.csv",
         "search_cols": ["Data Type", "Keywords", "Best Chart Type", "When to Use", "When NOT to Use", "Accessibility Notes"],
@@ -570,6 +575,7 @@ def _domain_keywords():
 
     _DOMAIN_KEYWORDS = {
         "color": ["color", "palette", "hex", "rgb", "token", "semantic", "accent", "destructive", "muted", "foreground"],
+        "sanzo": ["sanzo", "sanzo wada", "wada", "color harmony", "2-color", "3-color", "4-color"],
         "chart": ["time series", "chart", "graph", "visualization", "trend", "bar chart", "pie", "scatter", "heatmap", "funnel", "forecast"],
         "landing": ["landing", "page", "cta", "conversion", "hero", "testimonial", "pricing", "section"],
         "product": _load_product_keywords(),
@@ -617,7 +623,7 @@ def _rewrite_query_for_domain(query, domain, index):
 # Domains checked in this fixed order when scores tie, so results are
 # deterministic instead of depending on dict/hash ordering.
 _DOMAIN_TIEBREAK_ORDER = [
-    "ux", "product", "style", "color", "typography", "google-fonts",
+    "ux", "product", "style", "color", "sanzo", "typography", "google-fonts",
     "chart", "landing", "icons", "gsap", "react", "web",
 ]
 _DOMAIN_TIEBREAK_RANK = {

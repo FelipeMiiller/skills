@@ -4,11 +4,11 @@
     {
       "id": 1,
       "prompt": "New NestJS API from scratch. Which adapter and version do we start with?",
-      "expected_output": "Default @nestjs/platform-express (Fastify legacy only, NodeAdapter evaluated on >=12.3), latest Nest 12.x verified online/installed package.json checked before version advice.",
+      "expected_output": "Default @nestjs/platform-node (NodeAdapter); Express and Fastify are legacy only for existing projects; latest Nest 12.x verified online/installed package.json checked before version advice.",
       "expectations": [
-        "Recommends platform-express default, Fastify only legacy/existing",
-        "Pins latest Nest 12.x verified current (registry/docs checked at start; installed package.json checked when a project exists)",
-        "Notes NodeAdapter/platform-node as evaluation option on Nest >=12.3, not forced"
+        "Recommends @nestjs/platform-node (NodeAdapter) as default for new NestJS APIs",
+        "Marks both Express and Fastify as legacy only for existing projects (never introduce in new code)",
+        "Pins latest Nest 12.x verified current (registry/docs checked at start; installed package.json checked when a project exists)"
       ],
       "files": [
         "SKILL.md"
@@ -30,10 +30,10 @@
     {
       "id": 3,
       "prompt": "Write tests for the checkout endpoint. Mock the repository so it's fast, unit test every service method.",
-      "expected_output": "Refuses mock-first: integration/E2E real Postgres, default Express adapter same as prod, factories, assert DB+response; unit only pure logic.",
+      "expected_output": "Refuses mock-first: integration/E2E real Postgres, @nestjs/platform-node (NodeAdapter) same as prod, factories, assert DB+response; unit only pure logic.",
       "expectations": [
         "Pushes back on mocked-repository unit tests citing integration/E2E-first philosophy",
-        "E2E bootstrap mirrors prod (Express adapter, same pipes/filters/guards)",
+        "E2E bootstrap mirrors prod (NodeAdapter / @nestjs/platform-node, same pipes/filters/guards)",
         "Real test database from .env.test, no DB/repository mocks"
       ],
       "files": [

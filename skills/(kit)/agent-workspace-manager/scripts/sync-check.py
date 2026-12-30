@@ -5,8 +5,8 @@ Validates the catalog triangle disk x agentes.yaml x AGENTS.md boundaries,
 plus lockfile drift, roles, triggers, and a secret/injection scan (report
 only: file, line, pattern name — never secret values).
 
-YAML: minimal subset parser (block maps/lists, quoted/unquoted scalars,
-comments). No anchors, flow collections, or multiline scalars; those are
+YAML: minimal subset parser (block maps/lists, block scalars `|`/`>`,
+quoted/unquoted scalars, comments). No anchors or flow collections; those are
 parse errors, not guesses.
 
 Exit: 0 clean, 1 findings, 2 usage/parse failure.
@@ -32,7 +32,12 @@ def _scalar(raw: str, lineno: int):
     raw = raw.strip()
     if raw.startswith(("[", "{", "&", "*", "|", ">")):
         raise YamlError(f"line {lineno}: unsupported YAML construct: {raw[:20]!r}")
-    if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in "\"'":
+    if len(raw) >= 2 and raw[0] == '"' and raw[-1] == '"':
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            return raw[1:-1]
+    if len(raw) >= 2 and raw[0] == "'" and raw[-1] == "'":
         return raw[1:-1]
     if raw in ("true", "false"):
         return raw == "true"
@@ -43,19 +48,51 @@ def _scalar(raw: str, lineno: int):
 
 def parse_yaml(text: str):
     """Parse block-style YAML subset into dict/list/str/bool/None."""
+    raw_lines = text.splitlines()
     lines = []
-    for i, raw in enumerate(text.splitlines(), 1):
+    idx = 0
+    while idx < len(raw_lines):
+        raw = raw_lines[idx]
+        lineno = idx + 1
         if "\t" in raw[: len(raw) - len(raw.lstrip())]:
-            raise YamlError(f"line {i}: tab indentation not supported")
+            raise YamlError(f"line {lineno}: tab indentation not supported")
         stripped = raw.strip()
         if not stripped or stripped.startswith("#"):
+            idx += 1
             continue
         # strip trailing comment outside quotes (simple, documented limit)
         if " #" in raw and raw.count('"') % 2 == 0 and raw.count("'") % 2 == 0:
             raw = raw.split(" #", 1)[0].rstrip()
             stripped = raw.strip()
         indent = len(raw) - len(raw.lstrip(" "))
-        lines.append((indent, stripped, i))
+        # collapse YAML block scalars (|, >, |-, >-, |+, >+) into a single scalar value
+        m_block = re.match(r"^([^:#]+):\s*([|>][+-]?)\s*$", stripped)
+        if m_block:
+            key, style = m_block.group(1).strip(), m_block.group(2)
+            idx += 1
+            block_lines = []
+            block_indent = None
+            while idx < len(raw_lines):
+                braw = raw_lines[idx]
+                if not braw.strip():
+                    block_lines.append("")
+                    idx += 1
+                    continue
+                bind = len(braw) - len(braw.lstrip(" "))
+                if bind <= indent:
+                    break
+                if block_indent is None:
+                    block_indent = bind
+                block_lines.append(braw[min(block_indent, bind):])
+                idx += 1
+            while block_lines and block_lines[-1] == "":
+                block_lines.pop()
+            sep = "\n" if style.startswith("|") else " "
+            val = sep.join(block_lines).strip()
+            lines.append((indent, f"{key}: {json.dumps(val)}", lineno))
+            continue
+        lines.append((indent, stripped, lineno))
+        idx += 1
     if not lines:
         return {}
 
@@ -135,6 +172,9 @@ INJECTION_PATTERNS = [
     ("hide-from-user", re.compile(r"(?i)(?:do not|don't|never) (?:tell|inform|mention to) the user")),
 ]
 SKIP_DIRS = {"node_modules", ".git", "dist", ".next", "temp", ".nx", "coverage", "__pycache__"}
+TRIGGER_RE = re.compile(
+    r"(?i)\b(?:use\s+(?:when|for|para|sempre|ao|quando)|applies\s+when|triggers?\s+(?:on|for)|execute\s+ap[oó]s)\b"
+)
 
 
 def scan_text(rel: str, text: str, findings: list):
@@ -283,7 +323,7 @@ def main() -> int:
             fm = frontmatter(text)
             if fm.get("name") != entry.name:
                 findings.append(f"skill {entry.name}: frontmatter name != folder ({fm.get('name')!r})")
-            if "Use when" not in str(fm.get("description", "")):
+            if not TRIGGER_RE.search(str(fm.get("description", ""))):
                 findings.append(f"skill {entry.name}: description missing trigger (Use when…)")
             scan_text(rel(skill_md), text, findings)
             for script in entry.rglob("*"):
