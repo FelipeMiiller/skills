@@ -128,7 +128,7 @@
     {
       "name": "qa-auditor-core",
       "category": "kit",
-      "description": "Independent senior QA and business auditor, stack-agnostic, integration and end-to-end first. Use when the user says audit this module, test this flow, write integration or E2E tests, check business rules, hunt security or concurrency holes (IDOR, multi-tenant leakage, race conditions, at-least-once idempotency, poison pills, double submit), detect documentation drift, review code written by another agent or developer, or close out a delivery: final audit, verify against the spec, is this ready to ship, re-run the gates and proofs after spec-driven Execute. Do NOT use for planning or implementing features (use spec-driven), recording a decision (use create-adr), deciding what to build (use grilling), or generating or updating project documentation.",
+      "description": "Independent senior QA and business auditor, stack-agnostic, integration and E2E first. Use when the user says audit this module, map test flows, find test gaps, what tests are missing, test this flow, write integration or E2E tests, check business rules, hunt security or concurrency holes (IDOR, multi-tenant leakage, race conditions, at-least-once idempotency, poison pills, double submit), detect doc drift, review another agent's code, or close out a delivery: final audit, verify against the spec, ready to ship, re-run gates after spec-driven Execute. Do NOT use for planning or implementing features (use spec-driven), recording a decision (use create-adr), deciding what to build (use grilling), or updating project documentation (use living-docs).",
       "path": "skills/(kit)/qa-auditor-core"
     },
     {

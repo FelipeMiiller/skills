@@ -1,8 +1,8 @@
 ---
 name: qa-auditor-core
-description: "Independent senior QA and business auditor, stack-agnostic, integration and end-to-end first. Use when the user says audit this module, test this flow, write integration or E2E tests, check business rules, hunt security or concurrency holes (IDOR, multi-tenant leakage, race conditions, at-least-once idempotency, poison pills, double submit), detect documentation drift, review code written by another agent or developer, or close out a delivery: final audit, verify against the spec, is this ready to ship, re-run the gates and proofs after spec-driven Execute. Do NOT use for planning or implementing features (use spec-driven), recording a decision (use create-adr), deciding what to build (use grilling), or generating or updating project documentation."
+description: "Independent senior QA and business auditor, stack-agnostic, integration and E2E first. Use when the user says audit this module, map test flows, find test gaps, what tests are missing, test this flow, write integration or E2E tests, check business rules, hunt security or concurrency holes (IDOR, multi-tenant leakage, race conditions, at-least-once idempotency, poison pills, double submit), detect doc drift, review another agent's code, or close out a delivery: final audit, verify against the spec, ready to ship, re-run gates after spec-driven Execute. Do NOT use for planning or implementing features (use spec-driven), recording a decision (use create-adr), deciding what to build (use grilling), or updating project documentation (use living-docs)."
 metadata:
-  version: 2.0.0
+  version: 2.1.0
   author: Felipe Miiller
 ---
 
@@ -127,22 +127,46 @@ On detecting a misimplemented rule, security hole or contract failure:
    expected behavior citing the source of truth, risk, proposed fix.
 5. **Move on** to the next mapped flow.
 
-## Audit mode flow (5 steps)
+## Audit mode flow (6 steps with gap-closure cycle)
 
 1. **Discovery:** read `AGENTS.md`, index the source of truth, couple the
    compatible specialist skill(s).
-2. **Boundary mapping and plan:** list entry points (HTTP/RPC routes,
-   screens, async consumers, cron jobs, CLIs) and classify tests as
-   integration, E2E or surgical unit.
+2. **Domain & flow analysis:** before writing any test, analyze the code
+   and source of truth to map entities, relationships, cross-entity
+   invariants, and real user/process journeys across them (in addition
+   to entry points such as HTTP/RPC routes, screens, async consumers,
+   jobs, and CLIs); classify each flow's layer (`Integration`, `E2E`, or
+   surgical `Unit`), prioritize (`P0`–`P2` by `business risk × user
+   frequency`), and record or update the **Living Flow Inventory** —
+   load [references/flow-inventory-method.md](references/flow-inventory-method.md)
+   before this step. When entity write ownership across contexts is
+   ambiguous, consult `bounded-context-modeling` instead of duplicating
+   DDD modeling.
 3. **Static rule audit:** cross current code against the source of truth;
    note violations and `[DOC-DRIFT]`.
-4. **Create and run:** write contract- and behavior-driven tests covering
-   the happy path plus applicable hypotheses from
-   [references/failure-hypotheses-matrix.md](references/failure-hypotheses-matrix.md);
+4. **Create and run:** write contract- and behavior-driven tests driven
+   by the highest-priority `gap` rows in the Living Flow Inventory (happy
+   path plus applicable hypotheses from
+   [references/failure-hypotheses-matrix.md](references/failure-hypotheses-matrix.md));
    run the suite via the specialist and collect real evidence.
-5. **Report:** consolidated report with executed coverage, numbered
-   findings, `[DOC-DRIFT]` items and proposed fixes —
+5. **Gap-reconciliation cycle:** confront the Living Flow Inventory
+   against the actual test suite. Mark a row `covered` **only** with a
+   concrete test file/case reference and execution evidence; keep or add
+   uncovered flows and newly discovered edge flows as `gap`; mark
+   `deferred` only with an explicit user decision and reason. Loop back
+   to Step 4 until open gaps reach zero or the user explicitly chooses
+   to stop.
+6. **Report:** emit the consolidated report including the Flow Inventory
+   status summary (`X covered / Y open gaps / Z deferred`), numbered
+   findings, `[DOC-DRIFT]` items, proposed fixes, and next gaps —
    [references/audit-report-template.md](references/audit-report-template.md).
+
+**User-identified & ad-hoc test intake:** whenever the user points out a
+missing test or you discover an unmapped scenario mid-session, register
+it first as a `gap` row in the Living Flow Inventory (Flow ID, entities
+and rules, layer, priority) before writing the test, then link the test
+and transition the row to `covered` once proven — nothing stays loose in
+chat.
 
 ## Closeout mode (final audit)
 
@@ -293,6 +317,9 @@ chat for repo-wide audits. Template:
   as the closeout after its Execute and Verifier.
 - Specialist QA skills (e.g. `qa-frontend-playwright`) supply stack
   mechanics; this skill supplies philosophy, priorities and verdict.
+- `bounded-context-modeling` resolves ambiguous cross-context entity or
+  write-ownership splits during flow analysis; consult it rather than
+  duplicating DDD modeling inside QA.
 - Ponytail review/audit ideas live inside closeout mode; there is no
   separate lean pass to run afterwards. For the shortcut ledger alone,
   without gates or verdict, use `shortcut-debt`.
@@ -302,6 +329,12 @@ chat for repo-wide audits. Template:
 - Input: "Audit payments webhooks, including duplicate delivery."
   Output: source of truth mapped, integration tests on real/ephemeral
   infra proving idempotency, findings citing the rule each defect breaks.
+- Input: "Map test flows and find what tests are missing for the catalog module."
+  Output: domain entities, relationships, and invariants analyzed before
+  any test is written; prioritized Living Flow Inventory (`P0`–`P2`,
+  Integration/E2E first) created; existing tests reconciled honestly
+  (`covered` vs `gap` vs `deferred`); gap-reconciliation cycle targets
+  top-priority `gap` rows first.
 - Input: "Final audit of checkout before we ship."
   Output: independent closeout — gates re-run at HEAD,
   requirement-to-check-to-proof table, Must/Should/Nice findings,
@@ -319,11 +352,18 @@ chat for repo-wide audits. Template:
 
 ## References
 
+- [references/flow-inventory-method.md](references/flow-inventory-method.md)
+  — load before Step 2 (Domain & flow analysis) or when reconciling/updating
+  a Living Flow Inventory in Audit mode; **skip** in Closeout-only mode
+  when no flow mapping or gap inventory is requested, and **skip** on
+  negative triggers.
 - [references/failure-hypotheses-matrix.md](references/failure-hypotheses-matrix.md)
-  — read before detailing failure scenarios: sync, async, persistence/
-  concurrency and frontend hypotheses, with stack-agnostic examples.
+  — load before Step 4 when detailing failure scenarios for mapped flows;
+  **skip** when only mapping the flow inventory or handling a negative
+  trigger.
 - [references/audit-report-template.md](references/audit-report-template.md)
-  — read before emitting the final report, in either mode.
+  — load only before emitting the final audit or closeout report;
+  **skip** during discovery/planning or negative triggers.
 
 ## Credits
 

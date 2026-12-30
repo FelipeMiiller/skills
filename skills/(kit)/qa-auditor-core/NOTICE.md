@@ -19,6 +19,9 @@ combined:
 - **spec-driven** (Felipe Miiller, CC-BY-4.0 lineage): the gates and
   proofs re-run at `HEAD`, requirement-to-check-to-proof traceability,
   author-is-not-verifier, and the skipped-and-risk closing note.
+- **v2.1.0 update** (Felipe Miiller): flow-first domain analysis,
+  living flow inventory, user-identified test intake rule, and the
+  gap-reconciliation cycle.
 
 Testing philosophy (integration/end-to-end first, few unit tests for
 isolated risky logic): Felipe Miiller.

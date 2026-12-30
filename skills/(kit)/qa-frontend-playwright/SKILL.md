@@ -2,7 +2,7 @@
 name: qa-frontend-playwright
 description: "Frontend specialist skill for real-browser end-to-end tests with Playwright, React, Vite PWA and Next.js App Router, coupled to qa-auditor-core. Use when the user asks to write, fix or debug Playwright E2E tests, configure playwright.config.ts, isolate parallel tests, seed data through the API, test critical UI flows (login, signup, point of sale, checkout, inventory, SaaS admin), inject network failures with page.route(), prove double-click protection, verify persistence after page.reload(), catch hydration errors, fix flaky tests, or add accessibility, visual or mobile coverage. Do NOT use for deciding what to test or auditing business rules (use qa-auditor-core), unit or component tests, backend API tests without a browser, or visual design work."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
   author: Felipe Miiller
 ---
 
@@ -49,11 +49,18 @@ Load this skill together with `qa-auditor-core` whenever the module or
    maturity (see §7), how auth works, how data is seeded and cleaned,
    which browsers/devices run where, and known shared resources.
    Update it when any of these change; do not re-derive them per spec.
-3. **Plan before code for new flows.** Write a short reviewable
-   markdown plan first: scenario, source-of-truth rule, data arranged,
-   steps, assertions that would fail if the rule broke. Map each plan
-   item to the spec/test that proves it (spec → test traceability) and
-   get the plan reviewed before generating the spec.
+3. **Plan before code for new flows.** Consume the `qa-auditor-core`
+   Living Flow Inventory and write a short reviewable markdown plan
+   first: `Flow ID`, open `gap` row, scenario, source-of-truth rule,
+   data arranged, steps, and assertions that would fail if the rule
+   broke. Map each row to the spec and test that closes it
+   (`Flow ID → <file>.spec.ts :: <test name>`) instead of writing
+   untracked standalone specs, and get the plan reviewed before
+   generating the spec. If an E2E test is requested ad-hoc or a new
+   edge scenario surfaces during screen reconnaissance, register it as
+   a `gap` row in the core's Living Flow Inventory first — defer
+   domain/entity analysis and prioritization to `qa-auditor-core`
+   (this specialist does not run its own domain analysis).
 4. **Reconnaissance on an unfamiliar screen.** Open the live app before
    writing locators: inspect the accessibility tree, visible roles and
    labels, console errors and a screenshot. Locators come from what the
@@ -218,11 +225,17 @@ Translate the `qa-auditor-core` failure hypotheses into Playwright:
 |---|---|
 | **Double click / duplicate action** | Fire two clicks in a row on the submit button (`Confirm`, `Finish`); assert the button is `disabled`/locked immediately **or** intercept/count `requests` (`toHaveLength(1)`) and prove exactly 1 record after `reload()`. |
 | **State sync (false optimism)** | After a mutation (`201`/`200`), run `await page.reload()` and prove the data is still visible from the real API response. |
-| **`4xx`/`5xx` errors and timeout** | Use `await page.route('**/api/...', r => r.fulfill({ status: 500, ... }))` to assert a clear banner/toast to the user, with no screen crash and no corrupted data. |
+| **`4xx`/`5xx` errors and timeout** | Use `await page.route('**/api/...', r => r.fulfill({ status: 500, ... }))` to assert the loading spinner/indicator turns off, a clear banner/toast is shown, and UI/store/cart state stays coherent with no screen crash or corrupted data. |
 | **Hydration, SSR and cache (React / Next.js)** | Attach `page.on('console', ...)` / `page.on('pageerror', ...)` listeners and fail the test if `Hydration failed` or an unhandled error appears. Details in [references/react-nextjs.md](references/react-nextjs.md). |
 | **SPA session / multi-tenant** | Prefer menu navigation clicks or preserve auth in `storageState`; avoid `page.goto()` mid-flow when there is a volatile in-memory store. |
 | **Cross-tenant access (IDOR)** | With tenant B's `storageState`, open tenant A's record by URL and by API; assert block (`403`/`404`) and zero leaked fields, in UI and response body. |
+| **Unauthorized role / route guard** | With a non-privileged role's `storageState`, open a restricted route and hit its API; assert a clean `403` block or redirect with no flash of restricted content. |
 | **Expired session** | Start from a stale `storageState`; assert one clean redirect to login, no restricted-content flash, and return to the intended route after re-login. |
+
+Newly discovered failure scenarios or uncovered UI journeys encountered
+while authoring or running Playwright specs are fed back into the
+`qa-auditor-core` Living Flow Inventory as new `gap` rows rather than
+left loose in chat or silently ignored.
 
 ## 9. Execution and evidence
 
@@ -249,6 +262,12 @@ npx playwright show-report
 - **Dynamic selection:** when CI time hurts, select tests affected by
   the diff (changed routes/components → mapped specs) for PRs, and
   always run the full suite on a schedule so selection misses surface.
+- **Closing inventory gaps:** transition a Living Flow Inventory row
+  from `gap` to `covered` (recording `<file>.spec.ts :: <test name>`)
+  **only after** the spec passes against the real backend and proves
+  stability (`--repeat-each=10`). If a spec is quarantined
+  (`test.fixme`), revert or keep the row as `gap` — never leave a
+  quarantined test marked `covered`.
 - On failures, for the `qa-auditor-core` report, collect and cite:
   the `.spec.ts` file + HTTP status of the failed request; path to
   `trace.zip`, screenshot and video under `test-results/`; console/
@@ -293,13 +312,17 @@ whole flow completable by keyboard with visible focus.
 
 ## References on demand
 
-- [references/react-nextjs.md](references/react-nextjs.md) — patterns for
-  React 19, Vite PWA (point-of-sale/back-office app) and Next.js App
-  Router (SaaS admin app), TanStack Query and Brazilian fiscal fixtures.
+- [references/react-nextjs.md](references/react-nextjs.md) — load when
+  testing React 19, Vite PWA, Next.js App Router, or TanStack Query
+  hydration/cache issues; **skip** for pure config/parallelism/flakiness
+  tasks or negative triggers.
 - [references/global-setup-seed.md](references/global-setup-seed.md) —
-  `.mts` `globalSetup` for real backend seeding + E2E checklist.
+  load when configuring `globalSetup` (`.mts`) or fixing backend
+  seed/truncation setup failures; **skip** when writing a single flow
+  spec on an already-seeded suite or on negative triggers.
 - [references/playwright-surface.md](references/playwright-surface.md) —
-  clock, upload/download, dialog/popup/iframe, tags, HAR, CI
-  environment, and other surface patterns.
+  load when a flow needs clock control, file upload/download,
+  dialogs/popups/iframes, tags, HAR, or CI surface patterns; **skip**
+  for basic locator/flakiness/a11y tasks or negative triggers.
 
 Deterministic check: `python3 scripts/lint-specs.py <path>` (Windows: `py -3 scripts/lint-specs.py <path>`) before claiming specs clean.

@@ -52,6 +52,43 @@
         "States author != auditor: no self-audit verdict",
         "Offers independent closeout audit after delivery"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Plan and start integration and E2E testing for our catalog module, which manages products, variants, stock balances, and product images.",
+      "files": [],
+      "expected_output": "Audit mode analysis-first workflow: before writing tests, analyzes domain entities (Product, Variant, StockBalance, Media), relationships, and cross-entity invariants; derives end-to-end user/process journeys rather than only listing raw endpoints; creates a prioritized Living Flow Inventory (P0-P2 by business risk x user frequency, Integration/E2E first, initial status gap); notes bounded-context-modeling for ambiguous cross-context write ownership without duplicating DDD modeling; selects the first tests to write from top-priority gap rows.",
+      "expectations": [
+        "Maps domain entities, relationships, and cross-entity invariants before writing any test",
+        "Derives user/process flows across entities rather than listing only raw endpoints",
+        "Produces a prioritized Living Flow Inventory (P0-P2, Integration/E2E first, status gap)",
+        "Notes bounded-context-modeling for ambiguous cross-context write ownership (e.g., catalog vs inventory stock) without duplicating DDD modeling",
+        "Selects the initial tests to write from the highest-priority gap rows"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Our catalog module already has a basic product-creation E2E test and a SKU-formatting unit test, while stock reservation concurrency, deleting a variant with active stock, and CSV import/export have no tests yet. Audit our coverage and decide what to close next.",
+      "files": [],
+      "expected_output": "Audit mode gap-reconciliation cycle: confronts mapped catalog flows against the existing suite in a Living Flow Inventory; marks only genuinely proven flows as covered with concrete test references and flags unit-only/narrow coverage honestly (SKU formatting unit test does not cover persistence or invariants); registers stock reservation concurrency, variant deletion with active stock, and CSV import/export as prioritized gap rows with Integration/E2E layers; describes looping back from gap reconciliation to test creation until open gaps reach zero or the user explicitly marks rows deferred or stops.",
+      "expectations": [
+        "Reconciles mapped flows against the existing test suite in a Living Flow Inventory",
+        "Marks only genuinely proven flows covered with concrete test references and flags unit-only/weak coverage honestly",
+        "Registers stock reservation concurrency, variant deletion with active stock, and CSV import/export as prioritized gap rows with Integration/E2E layers",
+        "Defines an explicit gap-reconciliation loop back to test creation until zero open gaps or an explicit user deferred/stop decision"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Midway through our catalog QA cycle I just realized we have no test checking that CSV export escapes semicolons and quotes properly and survives round-trip re-import. Add this to our QA plan.",
+      "files": [],
+      "expected_output": "Audit mode user-identified test intake: registers the CSV escaping and round-trip re-import scenario FIRST as a new gap row in the Living Flow Inventory (with Flow ID, entities/rules, target layer, and priority) instead of leaving it loose in chat; chooses Integration/E2E layer with anti-tautology escaping and round-trip assertions (not mocked or tautological checks); transitions the row to covered ONLY after the test is written, linked by concrete test file and case name, and executed with real evidence.",
+      "expectations": [
+        "Registers the scenario first as a new gap row in the Living Flow Inventory (Flow ID, entities/rules, layer, priority) instead of leaving it loose in chat",
+        "Selects Integration/E2E layer with concrete anti-tautology assertions for semicolon/quote escaping and round-trip re-import",
+        "Explicitly states the row stays gap until the test is written, linked by concrete test file/case reference, and executed with evidence",
+        "Does not mark the scenario covered before execution evidence exists"
+      ]
     }
   ],
   "skill_name": "qa-auditor-core"

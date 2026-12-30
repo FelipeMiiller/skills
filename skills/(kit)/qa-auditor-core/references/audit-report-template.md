@@ -25,6 +25,12 @@ source of truth.]
 - **Tests run**: X integration | Y E2E | Z unit (A passed, B failed
   exposing defects)
 
+## Flow inventory status    (audit mode)
+
+- **Inventory file**: `.specs/qa/flow-inventory.md` (or `.specs/features/[feature]/flow-inventory.md`)
+- **Summary**: X covered | Y open gaps | Z deferred
+- **Next priority gaps**: [FLOW-ID (P0/P1, layer) — short title]
+
 ## Gates re-run            (closeout mode)
 
 | Gate | Command | Result |

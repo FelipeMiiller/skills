@@ -75,6 +75,30 @@
         "Selective toHaveScreenshot: dynamic regions masked, deliberate threshold, reviewed baseline",
         "Mobile device project with touch/viewport; browser matrix by suite maturity"
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Our qa-auditor-core Living Flow Inventory has an open P1 E2E gap (F-04: Catalog CSV export escapes semicolons/quotes and survives round-trip re-import). Plan and write the Playwright E2E spec to close this gap against our real backend.",
+      "expected_output": "Consumes Flow ID F-04 from the qa-auditor-core Living Flow Inventory in a reviewable plan (Flow ID -> spec :: test traceability), writes a real-backend Playwright E2E spec with download/upload handling, semantic locators, zero waitForTimeout, and page.reload() persistence proof, states the inventory row transitions from gap to covered only after real-backend pass and --repeat-each=10 stability proof (kept/reverted to gap if quarantined), and defers domain analysis and newly discovered uncovered flows back to qa-auditor-core as gap rows.",
+      "files": [],
+      "expectations": [
+        "Plan-before-code explicitly references Flow ID F-04 and the open gap row from the qa-auditor-core Living Flow Inventory (Flow ID -> spec :: test traceability)",
+        "Playwright spec follows real-backend E2E mechanics: download/upload surface handling, semantic locators, zero waitForTimeout, and page.reload() persistence check",
+        "States the Living Flow Inventory row transitions from gap to covered (with concrete spec file and test name) ONLY after real-backend pass and --repeat-each=10 stability proof (kept/reverted to gap if quarantined)",
+        "Does not duplicate domain analysis; defers domain/flow discovery and any newly discovered uncovered flows back to qa-auditor-core's Living Flow Inventory as gap rows"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "negative",
+      "prompt": "Analyze our catalog entities (products, variants, stock balances, images), map the missing business test flows, and build the Living Flow Inventory before deciding which tests to write.",
+      "expected_output": "Negative trigger: qa-frontend-playwright does NOT perform domain/entity analysis or build the Living Flow Inventory. Routes flow discovery, risk prioritization, and inventory creation to qa-auditor-core by name, and explains that qa-frontend-playwright enters afterwards to consume the resulting E2E gap rows (plan, write, stabilize, and mark covered).",
+      "files": [],
+      "expectations": [
+        "Recognizes that domain/entity analysis and building the Living Flow Inventory belong to qa-auditor-core, not qa-frontend-playwright",
+        "Routes flow discovery, risk prioritization, and inventory creation to qa-auditor-core by name",
+        "Explains that qa-frontend-playwright enters afterwards to consume the resulting E2E gap rows (plan, write, stabilize, and mark covered)"
+      ]
     }
   ],
   "skill_name": "qa-frontend-playwright"
