@@ -11,3 +11,10 @@ gates — is Felipe Miiller's design.
 Version 2.1.0 adds skill context slicing (lean core + references on demand,
 coordinator passes minimum necessary) — Felipe Miiller's design rule,
 2026-12-19.
+
+Version 2.3.0 refactors `SKILL.md` into a lean decision index with an
+on-demand load table, adds stage-level selective skill loading, general
+on-demand context, per-role validation criteria and boundaries, the
+passive-wait (inspect-only-on-completion, zero-polling) guardrail, and
+the tool-agnostic executor-choice gate — Felipe Miiller's design rule,
+2026-12-30.
