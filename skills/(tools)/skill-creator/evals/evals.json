@@ -135,6 +135,18 @@
         "Checks remaining/shared failures, reference over-loading, output bloat/premature previews, and runtime edge cases",
         "Presents findings with verbatim evidence and awaits user approval rather than auto-merging"
       ]
+    },
+    {
+      "id": 12,
+      "prompt": "Our subagent runtime does not include total_tokens or duration_ms in completion notifications, though it writes per-subagent JSONL transcript files. Also, iteration-2 ran with a warmer prompt cache than iteration-1. How should we capture and report token and duration telemetry for our 3-arm benchmark?",
+      "files": [],
+      "expected_output": "Extract real telemetry from the JSONL transcripts using scripts/extract_timing.py (--runs with --out-summary, or --transcript with --out), emit telemetry_available: false / source: unavailable without fabricating numbers if a transcript lacks token fields, report total_context_tokens = input_tokens + cache_read_tokens alongside total_tokens, and explicitly flag warm prompt-cache bias on iteration-2+ re-runs for fair cross-arm comparison.",
+      "expectations": [
+        "Extracts real telemetry from per-subagent JSONL transcripts via scripts/extract_timing.py (--runs/--out-summary or --transcript/--out)",
+        "Handles missing transcripts or absent token fields by recording telemetry_available: false / source: unavailable and never fabricating numbers",
+        "Reports total_context_tokens = input_tokens + cache_read_tokens alongside total_tokens (and duration)",
+        "Explicitly flags warm prompt-cache bias on iteration-2+ re-runs when comparing arms"
+      ]
     }
   ]
 }

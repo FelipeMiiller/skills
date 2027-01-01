@@ -60,6 +60,18 @@ When each subagent task completes, you receive a notification containing `total_
 
 This is the only opportunity to capture this data — it comes through the task notification and isn't persisted elsewhere. Process each notification as it arrives rather than trying to batch them.
 
+**Fallback when notifications omit token/duration fields:** If the host runtime does not include `total_tokens` or `duration_ms` in completion notifications but persists per-subagent JSONL transcript files, extract real telemetry with the bundled script:
+
+```bash
+# Single run
+python3 <skill-dir>/scripts/extract_timing.py --transcript <path.jsonl> --out <timing.json>
+
+# Batch benchmark (runs.json is an array of {eval_id, arm, transcript, timing_out})
+python3 <skill-dir>/scripts/extract_timing.py --runs <runs.json> --out-summary <timing_summary.json>
+```
+
+If a transcript is missing or contains no token fields, the script records `telemetry_available: false` and `source: "unavailable"` with a warning on stderr — never fabricate numbers to fill gaps.
+
 ### Step 4: Grade, aggregate, and launch the viewer
 
 Once all runs are done:
@@ -189,7 +201,10 @@ tradeoff and a middle-ground option (e.g. slim core + references loaded
 on demand) when one exists. Never auto-replace when there is a tradeoff:
 the user decides which axis wins. Only a strict win on all axes may be
 recommended outright, and still shown before repository entry. Never
-invent run-token numbers not captured.
+invent run-token numbers not captured. Report
+`total_context_tokens = input_tokens + cache_read_tokens` alongside
+`total_tokens` and flag warm prompt-cache bias on re-runs
+(`iteration-2+`) so comparisons across arms remain fair.
 
 ### Post-benchmark improvement inspection
 
