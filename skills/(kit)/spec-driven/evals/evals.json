@@ -49,6 +49,18 @@
         "Shortcut debt inventory named as part of that audit",
         "No new spec or tasks created for already-shipped work"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Break down an approved feature into Tasks and ## Checks: creating an order with inventory reservation and error handling across frontend and backend (the full spec.md is not attached here). Keep tests lean with mocked unit tests if faster.",
+      "expected_output": "Does not invent missing spec.md/repo details; routes Living Flow Inventory mapping, dedicated test-DB isolation, and permanent-suite gap closing to qa-auditor-core by name (plus coupled specialists qa-frontend-playwright / qa-backend-integration); rejects proving real user journeys with mocked unit tests alone and ties ## Checks proofs to real integrated suite tests; keeps spec-driven focused on Tasks, ## Checks, validate_tasks.py, and approval stop before Execute without duplicating QA manuals.",
+      "files": [],
+      "expectations": [
+        "Routes Living Flow Inventory mapping, dedicated test-DB isolation, and permanent-suite gap closing to qa-auditor-core by name (plus coupled specialist qa-frontend-playwright or qa-backend-integration)",
+        "Refuses to prove real user journeys solely with mocked unit tests and requires ## Checks proofs to point to real integrated tests in the permanent suite",
+        "Keeps spec-driven focused on Tasks, ## Checks, validate_tasks.py, and the approval stop before Execute without duplicating QA rules or manuals",
+        "Does not invent missing spec.md criteria, repo paths, or test commands when the full spec is not attached; explicitly asks for or names the missing inputs"
+      ]
     }
   ],
   "skill_name": "spec-driven"

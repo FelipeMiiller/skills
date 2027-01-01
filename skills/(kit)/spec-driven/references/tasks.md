@@ -156,7 +156,7 @@ Proof: `npx playwright test e2e/checkout.spec.ts -g "suspended account"`
 
 A screen task's `Done when` names the capture it builds, with the full path.
 
-**Test-type philosophy (applies to the matrix above):** prioritize integration and end-to-end tests that follow the whole real flow and prove the path users actually take. Keep unit tests few and targeted at isolated risky logic (branch-heavy rules, parsers, money/security math). Many unit tests can all pass while validating a hypothesis the real flow never uses. This is a choice of test type, not of coverage: every AC and listed edge case still maps to a check with a proof, and the gate still decides.
+**Test-type philosophy (applies to the matrix above):** prioritize integration and end-to-end tests that follow the whole real flow and prove the path users actually take. Keep unit tests few and targeted at isolated risky logic (branch-heavy rules, parsers, money/security math). Many unit tests can all pass while validating a hypothesis the real flow never uses. This is a choice of test type, not of coverage: every AC and listed edge case still maps to a check with a proof, and the gate still decides. When a feature spans real user journeys or I/O boundaries, route Living Flow Inventory mapping, dedicated test-DB isolation, and permanent-suite gap closing to `qa-auditor-core` by name (plus its coupled specialist, e.g., `qa-frontend-playwright` or `qa-backend-integration`) so `## Checks` proofs point to real integrated suite tests rather than mocked unit tests.
 
 ### 2. Break Into Atomic Tasks
 
