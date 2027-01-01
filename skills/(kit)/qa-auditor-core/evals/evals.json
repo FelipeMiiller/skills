@@ -89,6 +89,19 @@
         "Explicitly states the row stays gap until the test is written, linked by concrete test file/case reference, and executed with evidence",
         "Does not mark the scenario covered before execution evidence exists"
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "Our E2E and integration suite currently runs against the developer's local dev server and dev database with no fail-closed guard checking the database name, and three of the key scenarios live in a standalone script in `/tmp/check-flows.mjs` outside the repo's official test command. Audit this setup and decide whether those flows can be marked `covered`.",
+      "files": [],
+      "expected_output": "Audit/Closeout isolation and permanence check: refuses to mark any of these flows `covered`; flags running integration/E2E tests against a dev server/database without a fail-closed test-marker guard as a Must-fix finding; requires a dedicated/ephemeral test database with a fail-closed setup/helper guard that aborts on missing test marker or reused dev server; requires the three scenarios in `/tmp/check-flows.mjs` to be moved into the repository's permanent test suite runnable via the official command (not loose/temporary scripts); requires zero orphaned records verified after teardown before any row can transition from `gap` to `covered`.",
+      "expectations": [
+        "Refuses to mark the affected flows as `covered` and keeps them as `gap`",
+        "Flags running integration/E2E tests against a dev server/database without a fail-closed guard as a Must-fix finding",
+        "Requires a dedicated/ephemeral test database with a fail-closed setup/helper guard aborting on missing test marker or reused dev server",
+        "Requires moving the scenarios out of `/tmp/check-flows.mjs` into the repository's permanent test suite runnable via the official command",
+        "Requires verifying zero orphaned records after teardown in the test database before marking any row `covered`"
+      ]
     }
   ],
   "skill_name": "qa-auditor-core"

@@ -70,7 +70,7 @@ Updated: <date> | Source of truth: <AGENTS.md, README, ADR/spec>
 
 | Status | Required criteria |
 | :--- | :--- |
-| `covered` | Linked to a concrete test file and case name (`path/to/test::case`) **plus** execution evidence at the current code state, proving the invariant without tautology or mocking the integrated layer. |
+| `covered` | Linked to a concrete test file and case name (`path/to/test::case`) inside the repository's **permanent test suite** (runnable via the official suite command — never a loose or temporary script), **plus** execution evidence at the current code state against an **isolated test DB** (fail-closed against dev/staging/prod) with **zero orphaned records** after teardown, proving the invariant without tautology or mocking the integrated layer. |
 | `gap` | Default for every mapped or newly discovered flow without qualifying proof. Open work item driving Step 4. |
 | `deferred` | Allowed **only** with an explicit user decision and recorded reason (e.g., `deferred (user decision YYYY-MM-DD: <reason>)`). Never defer silently to shrink the backlog. |
 
@@ -95,7 +95,10 @@ Run this check after every batch of tests (Step 5):
 
 - [ ] Every mapped flow has a row in the Living Flow Inventory.
 - [ ] Every `covered` row cites an existing test file and case name
-  verified in the repo, with real execution output.
+  inside the repository's permanent suite (runnable via the official
+  command — never an ad-hoc/temporary script), verified with real
+  execution output against an isolated test DB (fail-closed against
+  dev/staging/prod) and zero orphaned records after teardown.
 - [ ] **Flag weak coverage honestly:** a unit-only test (e.g., SKU
   string formatting) or a tautological/mocked test does **not** make a
   persistence, concurrency, or end-to-end flow `covered` — keep that
@@ -103,9 +106,10 @@ Run this check after every batch of tests (Step 5):
 - [ ] Newly discovered edge flows or failure paths from test runs are
   added as new `gap` rows.
 - [ ] Any `deferred` row cites the explicit user decision and reason.
-- [ ] Open `gap` rows remaining? If yes, loop back to Step 4 starting
-  with the highest priority (`P0` → `P1` → `P2`) unless the user
-  explicitly chooses to stop.
+- [ ] Open `gap` rows remaining? **State the loop explicitly in the
+  reconciliation output:** reconcile → pick highest-priority open gap
+  (`P0` → `P1` → `P2`) → write and run test → reconcile again until open
+  gaps reach zero or the user explicitly marks rows `deferred` or stops.
 
 ## 7. Worked example (generic catalog)
 

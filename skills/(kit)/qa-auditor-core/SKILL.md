@@ -2,7 +2,7 @@
 name: qa-auditor-core
 description: "Independent senior QA and business auditor, stack-agnostic, integration and E2E first. Use when the user says audit this module, map test flows, find test gaps, what tests are missing, test this flow, write integration or E2E tests, check business rules, hunt security or concurrency holes (IDOR, multi-tenant leakage, race conditions, at-least-once idempotency, poison pills, double submit), detect doc drift, review another agent's code, or close out a delivery: final audit, verify against the spec, ready to ship, re-run gates after spec-driven Execute. Do NOT use for planning or implementing features (use spec-driven), recording a decision (use create-adr), deciding what to build (use grilling), or updating project documentation (use living-docs)."
 metadata:
-  version: 2.1.0
+  version: 2.2.0
   author: Felipe Miiller
 ---
 
@@ -60,6 +60,8 @@ boundaries between layers, not in isolated functions with mocks.
 
 A pile of unit tests can validate a hypothesis the real flow never uses.
 One good test that fails when the claim breaks beats coverage percentage.
+Integration/E2E tests require a dedicated/ephemeral test DB (never dev,
+staging, or prod) with a fail-closed guard (see Hard Guardrail #6).
 
 ## Source of truth and precedence
 
@@ -144,18 +146,23 @@ On detecting a misimplemented rule, security hole or contract failure:
    DDD modeling.
 3. **Static rule audit:** cross current code against the source of truth;
    note violations and `[DOC-DRIFT]`.
-4. **Create and run:** write contract- and behavior-driven tests driven
-   by the highest-priority `gap` rows in the Living Flow Inventory (happy
-   path plus applicable hypotheses from
+4. **Create and run:** write contract- and behavior-driven tests into
+   the repo's permanent suite (runnable via its official command, never
+   loose/temporary scripts), driven by the highest-priority `gap` rows in
+   the Living Flow Inventory (happy path plus applicable hypotheses from
    [references/failure-hypotheses-matrix.md](references/failure-hypotheses-matrix.md));
-   run the suite via the specialist and collect real evidence.
+   run against the isolated test DB, verify zero orphaned records after
+   teardown, and collect real evidence.
 5. **Gap-reconciliation cycle:** confront the Living Flow Inventory
    against the actual test suite. Mark a row `covered` **only** with a
-   concrete test file/case reference and execution evidence; keep or add
-   uncovered flows and newly discovered edge flows as `gap`; mark
-   `deferred` only with an explicit user decision and reason. Loop back
-   to Step 4 until open gaps reach zero or the user explicitly chooses
-   to stop.
+   permanent suite reference, execution evidence on an isolated test DB
+   (fail-closed vs. dev/prod), and zero orphaned records after teardown;
+   keep uncovered flows, ad-hoc scripts, dev-DB runs, and new edge flows
+   as `gap`; mark `deferred` only with an explicit user decision and
+   reason. **In the reconciliation output, state the loop explicitly:**
+   reconcile → pick highest-priority open gap → write and run test →
+   reconcile again until open gaps reach zero or the user explicitly
+   marks rows `deferred` or stops.
 6. **Report:** emit the consolidated report including the Flow Inventory
    status summary (`X covered / Y open gaps / Z deferred`), numbered
    findings, `[DOC-DRIFT]` items, proposed fixes, and next gaps —
@@ -196,10 +203,12 @@ chat.
 
 ### 2. Judge test quality: prove the flow
 
-- Integration/E2E proofs must validate the whole real flow a criterion
-  promises against real or ephemeral infrastructure. Mocking the layer
-  being integrated invalidates the proof; only uncontrollable paid
-  providers at the extreme edge may be isolated.
+- Integration/E2E proofs must validate the whole real flow against a
+  dedicated/ephemeral test DB (fail-closed vs. dev/staging/prod, see
+  Hard Guardrail #6). Mocking the integrated layer invalidates the
+  proof; violating DB/server isolation is a **Must fix** finding and
+  blocks `covered` status. Only uncontrollable paid providers at the
+  extreme edge may be isolated.
 - Risky new logic — a branch, a parser, money, security, data writes, a
   bug fix — with no test that fails when it breaks is a Should-fix
   finding.
@@ -266,6 +275,10 @@ Write the report where the project keeps such records — by default
 `.specs/features/[feature]/final-audit.md` for closeout of feature work,
 chat for repo-wide audits. Template:
 [references/audit-report-template.md](references/audit-report-template.md).
+Render the actual Markdown tables and headings (`Requirement-to-Proof`
+table, `Must fix / Should fix / Nice to have` findings, and
+`Shortcut debt ledger`) instead of prose bullets — even when inputs or
+artifacts are missing or blocked.
 
 - Start with `What was delivered:` in two or three sentences, the load
   assumed, and the gates re-run with their results.
@@ -310,6 +323,10 @@ chat for repo-wide audits. Template:
    record the finding.
 5. **Never pollute production code during the audit:** auditor and
    developer roles stay strictly separate.
+6. **Never run integration/E2E tests against dev, staging, or prod:**
+   use a dedicated/ephemeral test DB with a fail-closed guard in
+   setup/helpers that aborts if the DB lacks a test marker or reuses a
+   dev server. Violations are **Must fix** findings and block `covered`.
 
 ## Boundaries with sibling skills
 
@@ -359,7 +376,8 @@ chat for repo-wide audits. Template:
   negative triggers.
 - [references/failure-hypotheses-matrix.md](references/failure-hypotheses-matrix.md)
   — load before Step 4 when detailing failure scenarios for mapped flows;
-  **skip** when only mapping the flow inventory or handling a negative
+  **skip** when only mapping the flow inventory, reconciling existing
+  coverage/inventory without writing tests yet, or handling a negative
   trigger.
 - [references/audit-report-template.md](references/audit-report-template.md)
   — load only before emitting the final audit or closeout report;
