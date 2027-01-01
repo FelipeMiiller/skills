@@ -2,7 +2,7 @@
 name: qa-frontend-playwright
 description: "Frontend specialist skill for real-browser end-to-end tests with Playwright, React, Vite PWA and Next.js App Router, coupled to qa-auditor-core. Use when the user asks to write, fix or debug Playwright E2E tests, configure playwright.config.ts, isolate parallel tests, seed data through the API, test critical UI flows (login, signup, point of sale, checkout, inventory, SaaS admin), inject network failures with page.route(), prove double-click protection, verify persistence after page.reload(), catch hydration errors, fix flaky tests, or add accessibility, visual or mobile coverage. Do NOT use for deciding what to test or auditing business rules (use qa-auditor-core), unit or component tests, backend API tests without a browser, or visual design work."
 metadata:
-  version: 1.2.0
+  version: 1.3.0
   author: Felipe Miiller
 ---
 
@@ -56,11 +56,15 @@ Load this skill together with `qa-auditor-core` whenever the module or
    broke. Map each row to the spec and test that closes it
    (`Flow ID → <file>.spec.ts :: <test name>`) instead of writing
    untracked standalone specs, and get the plan reviewed before
-   generating the spec. If an E2E test is requested ad-hoc or a new
-   edge scenario surfaces during screen reconnaissance, register it as
-   a `gap` row in the core's Living Flow Inventory first — defer
-   domain/entity analysis and prioritization to `qa-auditor-core`
-   (this specialist does not run its own domain analysis).
+   generating the spec. Include the explicit handback rule in the plan:
+   domain/entity analysis belongs to `qa-auditor-core`, and any newly
+   discovered flow or failure scenario returns to `qa-auditor-core`'s
+   Living Flow Inventory as a new `gap` row. If an E2E test is requested
+   ad-hoc or a new edge scenario surfaces during screen reconnaissance,
+   register it as a `gap` row in the core's Living Flow Inventory first
+   — defer domain/entity analysis and prioritization to
+   `qa-auditor-core` (this specialist does not run its own domain
+   analysis).
 4. **Reconnaissance on an unfamiliar screen.** Open the live app before
    writing locators: inspect the accessibility tree, visible roles and
    labels, console errors and a screenshot. Locators come from what the
@@ -87,7 +91,10 @@ Load this skill together with `qa-auditor-core` whenever the module or
    into the bottleneck. Design for parallel from the start:
    - Give each worker its own ephemeral tenant/user (worker-scoped
      fixture creates it once, test-scoped data lives inside it), so
-     tests never read or mutate another test's records.
+     tests never read or mutate another test's records. Pair parallel
+     multi-tenant isolation with a concrete `tenantB` IDOR test (§4.2)
+     proving tenant B cannot read or mutate tenant A's record by URL
+     or API (`403`/`404`).
    - Lock only the truly shared resource (a single fiscal sequence, a
      singleton config row) with a named lock around that step — never
      serialize the whole suite for one shared row.
@@ -97,7 +104,14 @@ Load this skill together with `qa-auditor-core` whenever the module or
    - Keep `workers: 1` only while a named shared-state constraint
      exists, and record that constraint in the project context with
      what would remove it.
-3. **Backend seed via `globalSetup` (`.mts`):**
+3. **Dedicated test database and backend seed via `globalSetup` (`.mts`):**
+   - Run E2E suites against a dedicated test database (`.env.test`, `*_test`,
+     or ephemeral DB), never dev/prod `.env`. Enforce a **fail-closed
+     guard** in `globalSetup` and DB helpers that aborts immediately if the
+     database name lacks an explicit test marker (e.g. `_test`).
+   - Isolated API/app ports are optional when you need to run the suite in
+     parallel with an already-running local dev server; do not require them
+     as a mandatory rule.
    - UI flows hitting the real API break with a misleading `500` when
      the database was truncated by backend tests.
    - Always re-apply essential system seeds (e.g.
@@ -125,9 +139,11 @@ Load this skill together with `qa-auditor-core` whenever the module or
 3. **Arrange through the API, assert through the UI.** Create the
    entities a test needs with API factories in the arrange step, then
    prove behavior in the browser. Teardown deletes what the test
-   created — or the whole ephemeral tenant is discarded. A test must
-   never depend on data another test created, on execution order, or
-   on leftover rows from a previous run.
+   created — or the whole ephemeral tenant is discarded — and verifies
+   **zero orphaned records, accounts, or tenants** remain in the test
+   database after `afterAll`. A test must never depend on data another
+   test created, on execution order, or on leftover rows from a
+   previous run.
 4. **Page objects vs fixtures — the position:** fixture first, plain
    helper function for a repeated action, page object only for a
    screen with its own state and behavior worth encapsulating. A page
@@ -203,8 +219,12 @@ breadth on a flaky base multiplies noise.
 1. **Accessibility:** run an axe scan (`@axe-core/playwright`) on
    critical flows, assert zero serious/critical violations, and keep
    an explicit, justified exception list — never a blanket disable.
-   Prove keyboard-only completion of the critical path: visible focus,
-   logical order, no keyboard trap. Use ARIA snapshots to pin the
+   Before running `AxeBuilder`, wait for active CSS transitions and
+   animations to finish (`await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))))`)
+   to avoid intermediate-frame `color-contrast` false positives —
+   never disable `color-contrast` or other Axe rules to make a scan
+   pass. Prove keyboard-only completion of the critical path: visible
+   focus, logical order, no keyboard trap. Use ARIA snapshots to pin the
    structure assistive tech perceives on key screens.
 2. **Visual regression, selectively:** `toHaveScreenshot` only on
    stable, high-value screens. Mask dynamic regions (dates, ids,
@@ -225,9 +245,9 @@ Translate the `qa-auditor-core` failure hypotheses into Playwright:
 |---|---|
 | **Double click / duplicate action** | Fire two clicks in a row on the submit button (`Confirm`, `Finish`); assert the button is `disabled`/locked immediately **or** intercept/count `requests` (`toHaveLength(1)`) and prove exactly 1 record after `reload()`. |
 | **State sync (false optimism)** | After a mutation (`201`/`200`), run `await page.reload()` and prove the data is still visible from the real API response. |
-| **`4xx`/`5xx` errors and timeout** | Use `await page.route('**/api/...', r => r.fulfill({ status: 500, ... }))` to assert the loading spinner/indicator turns off, a clear banner/toast is shown, and UI/store/cart state stays coherent with no screen crash or corrupted data. |
+| **`4xx`/`5xx` errors and timeout** | Use `await page.route('**/api/...', r => r.fulfill({ status: 500, ... }))` only for hard-to-provoke failures; for real or injected errors, assert the **actual HTTP status** via `page.waitForResponse(...)` (e.g. `409`/`403`/`500`) alongside the clear banner/toast, loading spinner off, and coherent UI/store/cart state with no crash or corrupted data. |
 | **Hydration, SSR and cache (React / Next.js)** | Attach `page.on('console', ...)` / `page.on('pageerror', ...)` listeners and fail the test if `Hydration failed` or an unhandled error appears. Details in [references/react-nextjs.md](references/react-nextjs.md). |
-| **SPA session / multi-tenant** | Prefer menu navigation clicks or preserve auth in `storageState`; avoid `page.goto()` mid-flow when there is a volatile in-memory store. |
+| **SPA session / multi-tenant** | Prefer menu navigation clicks or preserve auth in `storageState`; avoid `page.goto()` mid-flow when there is a volatile in-memory store. When proving cache invalidation on tenant or role switch, assert the update directly on the **mounted page without** `page.goto()` or full reload (which masks stale in-memory cache bugs). |
 | **Cross-tenant access (IDOR)** | With tenant B's `storageState`, open tenant A's record by URL and by API; assert block (`403`/`404`) and zero leaked fields, in UI and response body. |
 | **Unauthorized role / route guard** | With a non-privileged role's `storageState`, open a restricted route and hit its API; assert a clean `403` block or redirect with no flash of restricted content. |
 | **Expired session** | Start from a stale `storageState`; assert one clean redirect to login, no restricted-content flash, and return to the intended route after re-login. |
@@ -318,11 +338,13 @@ whole flow completable by keyboard with visible focus.
   tasks or negative triggers.
 - [references/global-setup-seed.md](references/global-setup-seed.md) —
   load when configuring `globalSetup` (`.mts`) or fixing backend
-  seed/truncation setup failures; **skip** when writing a single flow
-  spec on an already-seeded suite or on negative triggers.
+  seed/truncation setup failures; **skip** when configuring parallel
+  workers/sharding, writing a single flow spec on an already-seeded
+  suite, or on negative triggers.
 - [references/playwright-surface.md](references/playwright-surface.md) —
   load when a flow needs clock control, file upload/download,
   dialogs/popups/iframes, tags, HAR, or CI surface patterns; **skip**
-  for basic locator/flakiness/a11y tasks or negative triggers.
+  for basic locator/flakiness/a11y/visual/mobile tasks or negative
+  triggers.
 
 Deterministic check: `python3 scripts/lint-specs.py <path>` (Windows: `py -3 scripts/lint-specs.py <path>`) before claiming specs clean.

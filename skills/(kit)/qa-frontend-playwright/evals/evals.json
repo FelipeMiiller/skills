@@ -99,6 +99,19 @@
         "Routes flow discovery, risk prioritization, and inventory creation to qa-auditor-core by name",
         "Explains that qa-frontend-playwright enters afterwards to consume the resulting E2E gap rows (plan, write, stabilize, and mark covered)"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Audit and fix our Playwright E2E setup and spec: globalSetup currently falls back to loading `.env` (our dev database); an Axe scan intermittently fails `color-contrast` right after switching an animated tab and a teammate proposed disabling `color-contrast`; `afterAll` leaves test accounts behind; our conflict test checks only the UI message for a `409` error; and our tenant-switch test calls `page.goto()` to verify the new tenant's data loaded.",
+      "expected_output": "Requires `.env.test` (or dedicated test DB URL) with a fail-closed database guard (never falls back to `.env`), does not mandate separate API/app ports (optional note only if running alongside a local dev server), refuses to disable `color-contrast`/Axe rules and waits for active CSS animations (`document.getAnimations()`) before scanning, requires teardown to verify zero orphaned accounts/records/tenants after `afterAll`, asserts the real HTTP `409` status via `page.waitForResponse(...)` alongside the error UI, and verifies tenant-switch cache invalidation directly on the mounted page without `page.goto()` or full reload.",
+      "files": [],
+      "expectations": [
+        "Does not impose separate API/app ports as a mandatory rule (either omits them or notes them only as optional when running in parallel with a local dev server)",
+        "Replaces `.env` fallback with `.env.test` (or dedicated test DB URL) and enforces a fail-closed guard that aborts if the database lacks a test marker",
+        "Refuses to disable `color-contrast` or Axe rules and waits for `document.getAnimations()` before running AxeBuilder",
+        "Requires teardown to verify zero orphaned records, accounts, or tenants remain in the test database after `afterAll`",
+        "Asserts the real HTTP `409` status via `page.waitForResponse(...)` alongside the error banner/toast, and proves tenant-switch cache invalidation on the mounted page without `page.goto()` or full reload"
+      ]
     }
   ],
   "skill_name": "qa-frontend-playwright"

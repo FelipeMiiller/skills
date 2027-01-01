@@ -48,18 +48,39 @@ function findBackendRoot(start: string): string {
   throw new Error(`backend/ not found from ${start}`);
 }
 
+function assertTestDatabaseUrl(url: string): string {
+  const parsed = new URL(url);
+  const dbName = parsed.pathname.replace(/^\/+/, "");
+  if (!dbName || !/(^|[_-])test([_-]|$)/i.test(dbName)) {
+    throw new Error(
+      `Refusing to run E2E globalSetup against non-test database "${dbName || "(empty)"}". ` +
+        `Configure a dedicated test DB (e.g. *_test) in .env.test or E2E_DATABASE_URL.`,
+    );
+  }
+  return url;
+}
+
 export default async function globalSetup() {
   const backendRoot = findBackendRoot(path.dirname(fileURLToPath(import.meta.url)));
-  const envPath = existsSync(path.join(backendRoot, ".env.test"))
-    ? path.join(backendRoot, ".env.test")
-    : path.join(backendRoot, ".env");
+  let url = process.env.E2E_DATABASE_URL?.trim();
 
-  const line = readFileSync(envPath, "utf8")
-    .split(/\r?\n/)
-    .find((l) => l.startsWith("DATABASE_URL="));
-  const url = line?.slice("DATABASE_URL=".length).trim().replace(/^["']|["']$/g, "");
+  if (!url) {
+    const envPath = path.join(backendRoot, ".env.test");
+    if (!existsSync(envPath)) {
+      throw new Error(
+        `Missing ${envPath} and E2E_DATABASE_URL. Never fall back to dev/prod .env.`,
+      );
+    }
+    const line = readFileSync(envPath, "utf8")
+      .split(/\r?\n/)
+      .find((l) => l.startsWith("DATABASE_URL="));
+    url = line?.slice("DATABASE_URL=".length).trim().replace(/^["']|["']$/g, "");
+  }
 
-  if (!url) throw new Error(`DATABASE_URL not found in ${envPath}`);
+  if (!url) {
+    throw new Error("DATABASE_URL not found in .env.test or E2E_DATABASE_URL");
+  }
+  assertTestDatabaseUrl(url);
 
   execFileSync("npx", ["tsx", "scripts/seed-system-roles.ts"], {
     cwd: backendRoot,
@@ -74,8 +95,13 @@ or fixture; read it from the environment at runtime only.
 
 ## E2E checklist before running
 
+- [ ] Dedicated test database configured via `.env.test` or
+      `E2E_DATABASE_URL` with fail-closed guard (`assertTestDatabaseUrl`
+      aborts when DB name lacks a test marker; never falls back to `.env`).
 - [ ] Flow creates/reads seed data? System seed applied in `.mts`
       `globalSetup`; test data arranged per test via API factories.
+- [ ] Teardown deletes created records/accounts/tenants and verifies
+      zero orphaned rows remain in the test database after `afterAll`.
 - [ ] Each worker/test owns its tenant/user; no test reads another
       test's data. `workers: 1` only with a named shared constraint.
 - [ ] Locators follow `getByRole` → `getByLabel` → `getByText` →
