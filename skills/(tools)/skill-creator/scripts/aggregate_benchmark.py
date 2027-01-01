@@ -38,8 +38,57 @@ import argparse
 import json
 import math
 import sys
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
+
+CONFIG_PRIORITY = {
+    "new_skill": 0,
+    "with_skill": 1,
+    "old_skill": 2,
+    "without_skill": 3,
+}
+SUMMARY_META_KEYS = {"delta", "deltas"}
+
+
+def _to_number(value: Any) -> int | float | None:
+    """Return numeric value (excluding bool), or None otherwise."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return value
+    return None
+
+
+def order_configs(configs: list[str]) -> list[str]:
+    """Order config names by semantic priority, tie-breaking alphabetically."""
+    return sorted(configs, key=lambda name: (CONFIG_PRIORITY.get(name, len(CONFIG_PRIORITY)), name))
+
+
+def _format_label(config: str) -> str:
+    """Convert a config key like 'new_skill' to 'New Skill'."""
+    return config.replace("_", " ").title()
+
+
+def _compute_delta(primary: dict, baseline: dict) -> dict[str, str]:
+    """Compute formatted metric deltas comparing primary minus baseline."""
+    delta_pass_rate = primary.get("pass_rate", {}).get("mean", 0) - baseline.get("pass_rate", {}).get("mean", 0)
+    delta_time = primary.get("time_seconds", {}).get("mean", 0) - baseline.get("time_seconds", {}).get("mean", 0)
+    delta_tokens = primary.get("tokens", {}).get("mean", 0) - baseline.get("tokens", {}).get("mean", 0)
+    delta_context_tokens = (
+        primary.get("context_tokens", {}).get("mean", 0)
+        - baseline.get("context_tokens", {}).get("mean", 0)
+    )
+    delta_tool_calls = primary.get("tool_calls", {}).get("mean", 0) - baseline.get("tool_calls", {}).get("mean", 0)
+
+    return {
+        "pass_rate": f"{delta_pass_rate:+.2f}",
+        "time_seconds": f"{delta_time:+.1f}",
+        "tokens": f"{delta_tokens:+.0f}",
+        "context_tokens": f"{delta_context_tokens:+.0f}",
+        "tool_calls": f"{delta_tool_calls:+.1f}",
+    }
 
 
 def calculate_stats(values: list[float]) -> dict:
@@ -133,24 +182,91 @@ def load_run_results(benchmark_dir: Path) -> dict:
                     "total": grading.get("summary", {}).get("total", 0),
                 }
 
-                # Extract timing — check grading.json first, then sibling timing.json
-                timing = grading.get("timing", {})
-                result["time_seconds"] = timing.get("total_duration_seconds", 0.0)
+                # Extract timing — always inspect sibling timing.json when present
+                grading_timing = grading.get("timing")
+                if not isinstance(grading_timing, dict):
+                    grading_timing = {}
+                metrics = grading.get("execution_metrics")
+                if not isinstance(metrics, dict):
+                    metrics = {}
+
+                timing_data = None
                 timing_file = run_dir / "timing.json"
-                if result["time_seconds"] == 0.0 and timing_file.exists():
+                if timing_file.exists():
                     try:
                         with open(timing_file) as tf:
-                            timing_data = json.load(tf)
-                        result["time_seconds"] = timing_data.get("total_duration_seconds", 0.0)
-                        result["tokens"] = timing_data.get("total_tokens", 0)
-                    except json.JSONDecodeError:
-                        pass
+                            parsed = json.load(tf)
+                        if isinstance(parsed, dict):
+                            timing_data = parsed
+                    except (json.JSONDecodeError, OSError):
+                        timing_data = None
 
-                # Extract metrics if available
-                metrics = grading.get("execution_metrics", {})
-                result["tool_calls"] = metrics.get("total_tool_calls", 0)
-                if not result.get("tokens"):
-                    result["tokens"] = metrics.get("output_chars", 0)
+                timing_usable = (
+                    isinstance(timing_data, dict)
+                    and timing_data.get("telemetry_available") is not False
+                )
+                timing_explicitly_unavailable = (
+                    isinstance(timing_data, dict)
+                    and timing_data.get("telemetry_available") is False
+                )
+
+                grading_time = _to_number(grading_timing.get("total_duration_seconds"))
+                timing_time = (
+                    _to_number(timing_data.get("total_duration_seconds"))
+                    if timing_usable
+                    else None
+                )
+                if grading_time is not None and grading_time > 0:
+                    result["time_seconds"] = grading_time
+                elif timing_time is not None:
+                    result["time_seconds"] = timing_time
+                else:
+                    result["time_seconds"] = 0.0
+
+                timing_tokens = _to_number(timing_data.get("total_tokens")) if timing_usable else None
+                grading_tokens = (
+                    _to_number(grading_timing.get("total_tokens"))
+                    if not timing_explicitly_unavailable
+                    else None
+                )
+                if timing_tokens is not None:
+                    result["tokens"] = timing_tokens
+                elif grading_tokens is not None:
+                    result["tokens"] = grading_tokens
+                else:
+                    result["tokens"] = 0
+
+                timing_context_tokens = (
+                    _to_number(timing_data.get("total_context_tokens"))
+                    if timing_usable
+                    else None
+                )
+                grading_context_tokens = (
+                    _to_number(grading_timing.get("total_context_tokens"))
+                    if not timing_explicitly_unavailable
+                    else None
+                )
+                if timing_context_tokens is not None:
+                    result["context_tokens"] = timing_context_tokens
+                elif grading_context_tokens is not None:
+                    result["context_tokens"] = grading_context_tokens
+                else:
+                    result["context_tokens"] = 0
+
+                timing_tool_calls = (
+                    _to_number(timing_data.get("tool_calls")) if timing_usable else None
+                )
+                if timing_tool_calls is not None:
+                    result["tool_calls"] = timing_tool_calls
+                else:
+                    result["tool_calls"] = metrics.get("total_tool_calls", 0)
+
+                raw_model = timing_data.get("model") if timing_usable else None
+                result["model"] = (
+                    raw_model.strip()
+                    if isinstance(raw_model, str) and raw_model.strip()
+                    else None
+                )
                 result["errors"] = metrics.get("errors_encountered", 0)
 
                 # Extract expectations — viewer requires fields: text, passed, evidence
@@ -177,33 +293,41 @@ def aggregate_results(results: dict) -> dict:
     """
     Aggregate run results into summary statistics.
 
-    Returns run_summary with stats for each configuration and delta.
+    Returns run_summary with stats for each configuration, backward-compatible
+    delta between the first two ordered configs, and pairwise deltas when two
+    or more configs are present.
     """
     run_summary = {}
-    configs = list(results.keys())
+    configs = order_configs(list(results.keys()))
 
     for config in configs:
         runs = results.get(config, [])
 
         if not runs:
             run_summary[config] = {
-                "pass_rate": {"mean": 0.0, "stddev": 0.0, "min": 0.0, "max": 0.0},
-                "time_seconds": {"mean": 0.0, "stddev": 0.0, "min": 0.0, "max": 0.0},
-                "tokens": {"mean": 0, "stddev": 0, "min": 0, "max": 0}
+                "pass_rate": calculate_stats([]),
+                "time_seconds": calculate_stats([]),
+                "tokens": calculate_stats([]),
+                "context_tokens": calculate_stats([]),
+                "tool_calls": calculate_stats([]),
             }
             continue
 
         pass_rates = [r["pass_rate"] for r in runs]
         times = [r["time_seconds"] for r in runs]
         tokens = [r.get("tokens", 0) for r in runs]
+        context_tokens = [r.get("context_tokens", 0) for r in runs]
+        tool_calls = [r.get("tool_calls", 0) for r in runs]
 
         run_summary[config] = {
             "pass_rate": calculate_stats(pass_rates),
             "time_seconds": calculate_stats(times),
-            "tokens": calculate_stats(tokens)
+            "tokens": calculate_stats(tokens),
+            "context_tokens": calculate_stats(context_tokens),
+            "tool_calls": calculate_stats(tool_calls),
         }
 
-    # Calculate delta between the first two configs (if two exist)
+    # Calculate backward-compatible delta between the first two ordered configs
     if len(configs) >= 2:
         primary = run_summary.get(configs[0], {})
         baseline = run_summary.get(configs[1], {})
@@ -211,15 +335,20 @@ def aggregate_results(results: dict) -> dict:
         primary = run_summary.get(configs[0], {}) if configs else {}
         baseline = {}
 
-    delta_pass_rate = primary.get("pass_rate", {}).get("mean", 0) - baseline.get("pass_rate", {}).get("mean", 0)
-    delta_time = primary.get("time_seconds", {}).get("mean", 0) - baseline.get("time_seconds", {}).get("mean", 0)
-    delta_tokens = primary.get("tokens", {}).get("mean", 0) - baseline.get("tokens", {}).get("mean", 0)
+    run_summary["delta"] = _compute_delta(primary, baseline)
 
-    run_summary["delta"] = {
-        "pass_rate": f"{delta_pass_rate:+.2f}",
-        "time_seconds": f"{delta_time:+.1f}",
-        "tokens": f"{delta_tokens:+.0f}"
-    }
+    # Emit pairwise deltas only when >= 2 configs exist so single-config
+    # viewers do not mistake "deltas" for a second configuration key.
+    if len(configs) >= 2:
+        deltas = {}
+        for i in range(len(configs)):
+            for j in range(i + 1, len(configs)):
+                pair_key = f"{configs[i]}_vs_{configs[j]}"
+                deltas[pair_key] = _compute_delta(
+                    run_summary[configs[i]],
+                    run_summary[configs[j]],
+                )
+        run_summary["deltas"] = deltas
 
     return run_summary
 
@@ -230,11 +359,18 @@ def generate_benchmark(benchmark_dir: Path, skill_name: str = "", skill_path: st
     """
     results = load_run_results(benchmark_dir)
     run_summary = aggregate_results(results)
+    ordered_configs = order_configs(list(results.keys()))
 
     # Build runs array for benchmark.json
     runs = []
-    for config in results:
+    run_counts: Counter[tuple[str, int]] = Counter()
+    models: set[str] = set()
+    for config in ordered_configs:
         for result in results[config]:
+            run_counts[(config, result["eval_id"])] += 1
+            model = result.get("model")
+            if isinstance(model, str) and model.strip():
+                models.add(model.strip())
             runs.append({
                 "eval_id": result["eval_id"],
                 "configuration": config,
@@ -246,6 +382,7 @@ def generate_benchmark(benchmark_dir: Path, skill_name: str = "", skill_path: st
                     "total": result["total"],
                     "time_seconds": result["time_seconds"],
                     "tokens": result.get("tokens", 0),
+                    "context_tokens": result.get("context_tokens", 0),
                     "tool_calls": result.get("tool_calls", 0),
                     "errors": result.get("errors", 0)
                 },
@@ -256,19 +393,21 @@ def generate_benchmark(benchmark_dir: Path, skill_name: str = "", skill_path: st
     # Determine eval IDs from results
     eval_ids = sorted(set(
         r["eval_id"]
-        for config in results.values()
-        for r in config
+        for config in ordered_configs
+        for r in results[config]
     ))
+    runs_per_configuration = max(run_counts.values(), default=0)
+    executor_model = ", ".join(sorted(models)) if models else "<model-name>"
 
     benchmark = {
         "metadata": {
             "skill_name": skill_name or "<skill-name>",
             "skill_path": skill_path or "<path/to/skill>",
-            "executor_model": "<model-name>",
+            "executor_model": executor_model,
             "analyzer_model": "<model-name>",
             "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "evals_run": eval_ids,
-            "runs_per_configuration": 3
+            "runs_per_configuration": runs_per_configuration
         },
         "runs": runs,
         "run_summary": run_summary,
@@ -283,12 +422,26 @@ def generate_markdown(benchmark: dict) -> str:
     metadata = benchmark["metadata"]
     run_summary = benchmark["run_summary"]
 
-    # Determine config names (excluding "delta")
-    configs = [k for k in run_summary if k != "delta"]
-    config_a = configs[0] if len(configs) >= 1 else "config_a"
-    config_b = configs[1] if len(configs) >= 2 else "config_b"
-    label_a = config_a.replace("_", " ").title()
-    label_b = config_b.replace("_", " ").title()
+    # Determine config names in semantic order (excluding summary metadata keys)
+    configs = order_configs([k for k in run_summary if k not in SUMMARY_META_KEYS])
+    deltas = run_summary.get("deltas") if isinstance(run_summary.get("deltas"), dict) else {}
+    legacy_delta = run_summary.get("delta") if isinstance(run_summary.get("delta"), dict) else {}
+
+    if len(configs) >= 3:
+        primary = configs[0]
+        delta_entries = [
+            (
+                f"Δ vs {_format_label(other)}",
+                deltas.get(f"{primary}_vs_{other}")
+                or (legacy_delta if idx == 0 else {}),
+            )
+            for idx, other in enumerate(configs[1:])
+        ]
+    else:
+        delta_entries = [("Delta", legacy_delta)]
+
+    headers = ["Metric", *(_format_label(c) for c in configs), *(label for label, _ in delta_entries)]
+    separators = ["--------", *("------------" for _ in configs), *("-------" for _ in delta_entries)]
 
     lines = [
         f"# Skill Benchmark: {metadata['skill_name']}",
@@ -299,28 +452,46 @@ def generate_markdown(benchmark: dict) -> str:
         "",
         "## Summary",
         "",
-        f"| Metric | {label_a} | {label_b} | Delta |",
-        "|--------|------------|---------------|-------|",
+        f"| {' | '.join(headers)} |",
+        f"|{'|'.join(separators)}|",
     ]
 
-    a_summary = run_summary.get(config_a, {})
-    b_summary = run_summary.get(config_b, {})
-    delta = run_summary.get("delta", {})
+    def _row(metric_label: str, value_fn, delta_key: str, delta_suffix: str = "") -> str:
+        cells = [metric_label]
+        for config in configs:
+            stats = run_summary.get(config, {})
+            cells.append(value_fn(stats))
+        for _, delta_map in delta_entries:
+            val = delta_map.get(delta_key, "—")
+            cells.append(f"{val}{delta_suffix}" if val != "—" else "—")
+        return f"| {' | '.join(cells)} |"
 
-    # Format pass rate
-    a_pr = a_summary.get("pass_rate", {})
-    b_pr = b_summary.get("pass_rate", {})
-    lines.append(f"| Pass Rate | {a_pr.get('mean', 0)*100:.0f}% ± {a_pr.get('stddev', 0)*100:.0f}% | {b_pr.get('mean', 0)*100:.0f}% ± {b_pr.get('stddev', 0)*100:.0f}% | {delta.get('pass_rate', '—')} |")
-
-    # Format time
-    a_time = a_summary.get("time_seconds", {})
-    b_time = b_summary.get("time_seconds", {})
-    lines.append(f"| Time | {a_time.get('mean', 0):.1f}s ± {a_time.get('stddev', 0):.1f}s | {b_time.get('mean', 0):.1f}s ± {b_time.get('stddev', 0):.1f}s | {delta.get('time_seconds', '—')}s |")
-
-    # Format tokens
-    a_tokens = a_summary.get("tokens", {})
-    b_tokens = b_summary.get("tokens", {})
-    lines.append(f"| Tokens | {a_tokens.get('mean', 0):.0f} ± {a_tokens.get('stddev', 0):.0f} | {b_tokens.get('mean', 0):.0f} ± {b_tokens.get('stddev', 0):.0f} | {delta.get('tokens', '—')} |")
+    lines.append(_row(
+        "Pass Rate",
+        lambda s: f"{s.get('pass_rate', {}).get('mean', 0)*100:.0f}% ± {s.get('pass_rate', {}).get('stddev', 0)*100:.0f}%",
+        "pass_rate",
+    ))
+    lines.append(_row(
+        "Time",
+        lambda s: f"{s.get('time_seconds', {}).get('mean', 0):.1f}s ± {s.get('time_seconds', {}).get('stddev', 0):.1f}s",
+        "time_seconds",
+        "s",
+    ))
+    lines.append(_row(
+        "Tokens",
+        lambda s: f"{s.get('tokens', {}).get('mean', 0):.0f} ± {s.get('tokens', {}).get('stddev', 0):.0f}",
+        "tokens",
+    ))
+    lines.append(_row(
+        "Context Tokens",
+        lambda s: f"{s.get('context_tokens', {}).get('mean', 0):.0f} ± {s.get('context_tokens', {}).get('stddev', 0):.0f}",
+        "context_tokens",
+    ))
+    lines.append(_row(
+        "Tool Calls",
+        lambda s: f"{s.get('tool_calls', {}).get('mean', 0):.1f} ± {s.get('tool_calls', {}).get('stddev', 0):.1f}",
+        "tool_calls",
+    ))
 
     # Notes section
     if benchmark.get("notes"):
@@ -386,15 +557,19 @@ def main():
 
     # Print summary
     run_summary = benchmark["run_summary"]
-    configs = [k for k in run_summary if k != "delta"]
-    delta = run_summary.get("delta", {})
+    configs = order_configs([k for k in run_summary if k not in SUMMARY_META_KEYS])
+    deltas = run_summary.get("deltas")
 
     print(f"\nSummary:")
     for config in configs:
         pr = run_summary[config]["pass_rate"]["mean"]
-        label = config.replace("_", " ").title()
-        print(f"  {label}: {pr*100:.1f}% pass rate")
-    print(f"  Delta:         {delta.get('pass_rate', '—')}")
+        print(f"  {_format_label(config)}: {pr*100:.1f}% pass rate")
+    if isinstance(deltas, dict) and deltas:
+        for pair_key, pair_delta in deltas.items():
+            print(f"  Delta ({pair_key}): {pair_delta.get('pass_rate', '—')}")
+    else:
+        delta = run_summary.get("delta", {})
+        print(f"  Delta:         {delta.get('pass_rate', '—')}")
 
 
 if __name__ == "__main__":

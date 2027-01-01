@@ -2,7 +2,7 @@
 name: skill-creator
 description: Create new skills, modify and improve existing skills, merge skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, merge two skills into one, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy. Do NOT use for unrelated coding tasks, bug fixes, or implementing a settled design.
 metadata:
-  version: 1.5.0
+  version: 1.5.1
   author: Anthropic (original); improvements by Felipe Miiller
 ---
 
